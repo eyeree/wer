@@ -8,18 +8,22 @@ landed behavior. The current prototype is documented in
 [`world-model.md`](world-model.md); references to it below are comparisons and
 implementation guidance, not compatibility requirements.
 
-The design has four goals:
+The design has five goals:
 
 1. one compact point in Possibility denotes one complete world;
 2. nearby points usually denote perceptually and ecologically related worlds;
-3. Yearnings can be resolved into deterministic, order-independent motion; and
-4. a bounded neighborhood can be queried quickly enough for real-time travel.
+3. Yearnings can be resolved into deterministic, order-independent motion;
+4. Egress advances through small canonical steps that a Visualization can
+   present directly; and
+5. a bounded neighborhood can be queried quickly enough for real-time travel.
 
 The Model is a deterministic, lazy function. It does not materialize a planet,
 run weather, animate organisms, retain transition history, or render anything.
 Those are Visualization responsibilities. It supplies canonical fields,
 entities, time-independent ecological structure, temporal forcing, derivatives,
-and continuity-risk estimates from which a Visualization can do those jobs.
+continuity-risk estimates, and locally bounded Egress steps from which a
+Visualization can do those jobs. Cross-state blending is a fallback for the
+remaining discrete changes, not the primary continuity mechanism.
 
 The name **V1** identifies this proposed contract, not the current value of
 `WORLD_ALGORITHM_VERSION`.
@@ -73,9 +77,13 @@ existing canonical results. Every hash domain includes $M$ and a typed domain
 tag. Integer hashing is a specified portable permutation such as the current
 SplitMix64 fold or a future explicitly versioned replacement.
 
-No permanent identity is derived from a floating-point bit pattern. Canonical
-identities fold quantized Possibility, integer spatial addresses, entity type,
-and ordinal.
+No permanent identity is derived from a floating-point bit pattern. An exact
+state-local address folds quantized Possibility, integer spatial addresses,
+entity type, and ordinal. A correspondence identity for a lineage or other
+feature that persists across nearby Possibility points deliberately omits $q$;
+its manifestation at a particular state is addressed by the pair
+$(q,\operatorname{id})$. This distinction lets canonical content change
+smoothly during microstep Egress without sacrificing exact portable addresses.
 
 ### 2.2 Possibility coordinates
 
@@ -252,7 +260,8 @@ $$Q_r=A_r\,P_{\rm eff}\,(1-\eta_{\rm soil})$$
 with seasonal bounds. Lake level is the lowest spill saddle of the filled
 basin, limited by water balance. The Model returns both the continuous wetness
 potential and discrete river/lake entities. It also returns distance to the
-nearest routing tie so the Visualization can anticipate a topology change.
+nearest routing tie so the Egress step selector can isolate a topology change
+and the Visualization can prepare that bounded turnover.
 
 ### 3.4 Climate
 
@@ -296,13 +305,14 @@ Queries return all memberships, so a Visualization can blend boundaries.
 
 ### 3.6 Species pool and ecological assembly
 
-Each world owns a canonical global species pool of $S=4096$ lineages. Species
-$i$ has an integer genome
+The Model owns a canonical global pool of $S=4096$ lineage slots. Lineage $i$
+has an integer base genome
 
-$$g_i=H(M,q,i),$$
+$$g_i=H(M,\text{lineage},i),$$
 
-where $q$ is folded directly; genome decoding maps its bits and selected smooth
-world parameters to:
+which supplies stable random ancestry coefficients. Genome decoding combines
+those bits with smooth world parameters to produce the lineage's manifestation
+at $z$:
 
 - morphology and life-history traits;
 - environmental preference vector $m_i$ and tolerance covariance $\Sigma_i$;
@@ -310,12 +320,13 @@ world parameters to:
 - behavior and reproductive strategy; and
 - canonical observable attributes and relationship roles.
 
-Using the entire quantized world coordinate means exact species identities can
-change at a Possibility quantum. Continuous lineage correspondence is provided
-separately: lineage slot $i$ persists throughout Possibility and its phenotype
-is the smooth function $\psi_i(z)$. The integer `species_id` identifies the
-exact manifestation at $q$; `(model, lineage_slot)` identifies ancestry across
-nearby states.
+Lineage slot $i$ and its integer `lineage_id` persist throughout Possibility;
+its phenotype is the smooth function $\psi_i(z)$. The pair
+$(q,\text{lineage_id})$ addresses the exact species manifestation at a
+canonical state. Random coefficients do not re-seed at every Possibility
+quantum. This is essential for direct microstep presentation: nearby states
+normally contain recognizably corresponding species rather than unrelated
+genomes that a Visualization would have to disguise with a morph.
 
 At environmental vector $e(x,z)$, suitability is
 
@@ -347,23 +358,29 @@ $$o=(\text{cell},\text{lineage slot},\text{sample ordinal},t_{\rm epoch}).$$
 
 Their canonical age class, sex/reproductive mode where applicable, size,
 health envelope, and observable traits are hashed samples from the equilibrium
-distribution. Their instantaneous position and behavior belong to the
+distribution. The sample hash excludes $q$: changing $z$ changes the inverse
+distribution transform while retaining the sample's stable rank and lineage
+correspondence. Their instantaneous position and behavior belong to the
 Visualization.
 
 ### 3.7 Canonical entities
 
 The Model exposes entities only when they have durable meaning: plate,
 watershed, river reach, lake, biome membership maximum, lineage, and canonical
-organism manifestation. An id is
+organism manifestation. When an entity has a counterpart across nearby states,
+its correspondence id is
 
 $$
-\operatorname{id}=H(M,q,\text{kind},\text{canonical spatial key},
+\operatorname{id}=H(M,\text{kind},\text{stable feature or spatial key},
 \text{ordinal}).
 $$
 
-Every entity includes its defining attributes and a **margin**, the minimum
-change in its classifier before identity changes. Attributes without a robust
-margin should be captured by value rather than by entity id.
+The pair $(q,\operatorname{id})$ names its exact state-local manifestation.
+Entities created or destroyed by topology and classification events expose no
+false correspondence across that event. Every entity includes its defining
+attributes and a **margin**, the minimum change in its classifier before
+existence or correspondence changes. Attributes without a robust margin should
+be captured by value rather than by entity id.
 
 ## 4. Realization contract
 
@@ -387,18 +404,23 @@ pub trait Realization {
     fn entities(&self, request: &EntityRequest, out: &mut EntityBatch);
     fn ecology(&self, request: &EcologyRequest, out: &mut EcologyBatch);
     fn sensitivity(&self, request: &SensitivityRequest) -> Sensitivity;
+    fn egress_step(&self, request: &EgressStepRequest) -> EgressStep;
 }
 ```
 
 `SampleRequest` contains sorted positions, time or time interval, channel mask,
 accuracy level, and optional latent direction. Results retain input order.
 `TileRequest` names a cube-map quadtree cell, resolution, halo, and channel
-mask. All methods are pure: output depends only on the request and snapshot.
+mask. `EgressStepRequest` contains the Traveler's canonical World Space
+address, canonicalized Yearnings, and rounding accumulator; its result is the
+next admissible Model address, updated accumulator, Resonance, and transition
+descriptor. All methods are pure: output depends only on the request and
+snapshot.
 
 Capabilities are named and versioned. V1 requires geometry, climate moments,
-hydrology, soil, ecology, canonical attributes, sensitivity, and time forcing.
-Species meshes, audio, animations, and live weather are never capabilities of
-the Model.
+hydrology, soil, ecology, canonical attributes, sensitivity, canonical Egress
+microsteps, and time forcing. Species meshes, audio, animations, and live
+weather are never capabilities of the Model.
 
 Builds are also outside this contract. The Model can verify the Model State and
 World Space address to which a Build's Impression refers, and can provide
@@ -437,6 +459,15 @@ The Model can validate the address without a Visualization. The canonical
 attribute record is preferred for unstable classifiers and is sufficient for a
 Yearning even if a later compatible Visualization cannot depict the subject's
 original form.
+
+Every query result used for an Impression carries its complete Model address
+$(M,q)$ and dependency key. An Impression may be committed only when the
+subject being presented at its World Space address was resolved from the
+Traveler's active $q$. Content blended or retained from another Possibility
+point is not a valid capture source. The normal Egress protocol in Sections 5
+and 7 keeps the full Impression horizon (Section 5.5) single-state; if a
+Visualization temporarily cannot do so, it must defer capture at the affected
+address rather than record an Impression that does not match the observation.
 
 ## 5. Geometry and motion in Possibility
 
@@ -487,6 +518,11 @@ Quantized movement accumulates a continuous private navigator coordinate and
 rounds to $Q^{32}$ only when committing a new canonical state. Error-feedback
 rounding prevents small requested movement from being lost.
 
+Reachability does not license a host to jump between distant coordinates on a
+reachable path. Egress exposes that path as the sequence of canonical
+microsteps defined in Section 5.5. Travel speed changes how often those steps
+are requested, not how much canonical change may be hidden inside one commit.
+
 ### 5.3 Attribute map for Yearnings
 
 The Model publishes a schema of normalized canonical attributes. An attribute
@@ -532,14 +568,16 @@ where $C$ penalizes high continuity risk and $\bar w_i=w_i/\sum_jw_j$. Hold is
 a weighted resistance, not an absolute constraint; Model validity and the step
 bound always take precedence.
 
-One Egress intent step solves the trust-region problem
+The Yearning direction solve uses the trust-region problem
 
 $$
 v^*=\arg\min_v
 \left[\nabla L^Tv+\tfrac12v^T(H_L+\gamma G)v\right]
 $$
 
-subject to $v^TGv\le\Delta^2$ and cube bounds. V1 uses eight deterministic
+subject to $v^TGv\le\Delta_{\rm plan}^2$ and cube bounds. This planning radius
+finds a useful local direction; it is not the distance of a committed Egress
+step. V1 uses eight deterministic
 preconditioned conjugate-gradient iterations, then metric-normalizes and clips
 the result. The diagonal plus low-rank Hessian approximation is positive
 definite. Summations use canonical term order and compensated reduction.
@@ -549,7 +587,67 @@ priority from insertion order. If the gradient nearly vanishes, the Model
 returns a deterministic set of up to three eigen-directions representing
 meaningfully different compromises rather than inventing an arbitrary one.
 
-### 5.5 Attractors and exact destinations
+### 5.5 Canonical Egress microsteps
+
+The Model turns the chosen Yearning direction into a sequence
+$q_0,q_1,\ldots$ rather than returning a distant destination for the
+Visualization to interpolate. Each $q_{k+1}$ is a complete Model State and is
+queried and presented on its own.
+
+At the Traveler's current World Space address $x$, the Model constructs a
+versioned **Egress witness set** $X(x)$. It is a fixed multiscale pattern of
+surface and altitude samples covering the **Impression horizon**—the versioned
+World Space volume within which capture is permitted—the near field, and a
+sparse wider context. The horizon and witness construction depend only on the
+Model, gameplay contract, and canonical World Space coordinates, never on a
+camera, viewport, frame rate, hardware tier, or Visualization. Let $E(z;x)$ be
+the normalized vector of continuous fields, fuzzy memberships, productivity,
+lineage traits, and topology margins evaluated over this set.
+
+For a candidate displacement $\delta$, define the local realized-change bound
+
+$$
+D_E(z,\delta;x)=
+\left\|W_E\big(E(z+\delta;x)-E(z;x)\big)\right\|_\infty,
+$$
+
+including the declared query error. A canonical microstep is admissible only
+when
+
+$$
+\delta^TG(z)\delta\le\epsilon_P^2,
+\qquad D_E(z,\delta;x)\le\epsilon_E,
+\qquad \chi(z,\delta)\le\epsilon_\chi,
+$$
+
+and the number of classifier, topology, or unmatched lineage-occupancy changes
+inside the Impression horizon does not exceed a small versioned turnover budget
+$N_E$. Exact state-local ids changing from $(q_k,\operatorname{id})$ to
+$(q_{k+1},\operatorname{id})$ do not consume that budget when the
+correspondence id persists. The constants are perceptual Model constants in the
+parameter manifest, not settings that a Visualization may relax.
+
+The step selector tests a fixed descending sequence of dyadic scales along
+$v^*$. For each scale it integrates, applies error-feedback rounding, and tests
+the bounds against the actual quantized candidate, not merely the unrounded
+displacement. It chooses the largest admissible distinct $q_{k+1}$. If every
+candidate rounds to the current $q$, the private accumulator retains the
+progress and no new state is committed. The direction, witness set, scale
+selection, and rounding are deterministic, so identical Yearnings, World Space
+movement, and accumulator state produce the same microstep sequence on every
+conforming host. The Yearning objective is re-evaluated after every committed
+microstep; a long Egress therefore bends toward the Yearning as local geometry
+changes instead of following a precomputed chord.
+
+Some discrete boundary must occasionally be crossed. Shrinking a step cannot
+make the event continuous, but it can isolate it: the turnover budget prevents
+a single commit from replacing a broad local ecology or topology. When no
+dyadic scale can meet the budget, the Model reports that direction as blocked
+at the current address so navigation can choose a nearby compromise or Egress
+can pause. It does not delegate an arbitrarily large reconciliation to the
+Visualization.
+
+### 5.6 Attractors and exact destinations
 
 An exact Impression is simply a target $z_a$. A diffuse Attractor is a mean
 $\bar z$, covariance $\Sigma_a$, strength $w_a$, and Model identity. Its term is
@@ -593,6 +691,8 @@ threshold, but the Model's recommended canonical Egress rate is
 $v_P\mathcal R$. Low Resonance means the intent conflicts, has weak local
 sensitivity, or points through a discontinuity. This resolves the conceptual
 question without tying reachable worlds to local realized creature counts.
+The rate controls microstep cadence or accumulated progress; it never permits
+the host to merge several inadmissible microsteps into one larger commit.
 
 ## 7. Continuity and sensitivity
 
@@ -613,17 +713,28 @@ risks.
 
 For two committed states $z_0,z_1$, a `TransitionDescriptor` contains:
 
-- the metric displacement and recommended maximum interpolation step;
+- both exact canonical addresses and the Egress witness set used;
+- the metric displacement and realized-change bound;
 - matched lineage slots and entities whose ids remain robust;
 - changed river/lake/classification cells in requested World Space bounds;
 - conservative bounds on every requested continuous channel; and
-- a deterministic blend coordinate $s\in[0,1]$.
+- the exact turnover set in the Impression horizon.
 
 The descriptor does not make regional history part of Model State. A
-Visualization may retain the old realization near the Traveler, blend far
-fields, or delay entity replacement. The Traveler still has one canonical
-state $z(s)$, and an Impression always records that state rather than a local
-mixture.
+Visualization prepares $z_1$ while $z_0$ remains active, then atomically makes
+$z_1$ authoritative once its Impression horizon is ready. Because the
+Model bounds every microstep, the ordinary presentation is a direct succession
+of single-state Realizations; cross-state blending is not required for
+continuous fields and matched lineages.
+
+A Visualization may still smooth presentation-only effects, reconcile an
+isolated member of the turnover set, or temporarily retain distant detail that
+cannot be inspected or captured. It must not blend Impression-bearing content
+inside the Impression horizon across $z_0$ and $z_1$. If exceptional resource
+pressure causes such a mixture, the affected content remains stamped with its
+source state and Impression capture there is deferred until it agrees with the
+active state. The Traveler is always at one committed $q_k$, never at a
+synthetic blend coordinate between two Model States.
 
 ## 8. Real-time execution design
 
@@ -662,7 +773,7 @@ Recommended Interactive constants are:
 | Local climate correction | 4 stencil iterations | < 0.3 ms |
 | Soil/productivity | 4 algebraic iterations | < 0.2 ms |
 | Ecology per cell | 64 candidates, 8 sparse iterations | < 0.02 ms |
-| Metric and Yearning step | 256 probes, batched derivatives | < 2.0 ms |
+| Metric, Yearning direction, and microstep | 256 probes plus local witness set | < 2.0 ms |
 
 These are acceptance budgets, not claimed measurements. They must be replaced
 by benchmark results on native and wasm before implementation sign-off. The
@@ -671,10 +782,15 @@ surface area.
 
 A 60 Hz Visualization should use the Model asynchronously: complete near-field
 collision data first, then visible terrain, environmental shading, ecology,
-and entity detail. Model commits occur at a slower fixed navigation cadence
-(for example 10 Hz); interpolation is presentation-only. At fast travel speed,
-the requested spatial tolerance selects fewer octaves, so work follows screen
-error rather than meters traveled.
+and entity detail. It prepares the next microstate without changing the active
+Model address, then commits it when the Impression horizon is complete.
+A rendering frame may hold the current microstate for several frames; it need
+not interpolate between Possibility points. The navigation cadence may be
+slower than 60 Hz (for example 10 Hz), but every commit must satisfy the Model's
+microstep bounds. At fast travel speed, the host requests microsteps more often
+or accumulates less Egress per meter rather than increasing the permitted
+change per commit. The requested spatial tolerance may still select fewer
+octaves, so work follows screen error rather than meters traveled.
 
 ### 8.3 Data layout and Rust implementation
 
@@ -714,8 +830,9 @@ Four bounded caches are sufficient:
 4. species preference buckets keyed by $(M,q,$ environment band$)$.
 
 Eviction changes latency only. Results are immutable. Recomputing after
-eviction is exact at the selected accuracy. A Visualization may maintain its
-own continuity cache, but that is not Model authority.
+eviction is exact at the selected accuracy. A host may retain the active and
+next microstate concurrently for atomic activation, but this two-snapshot
+staging is not regional Model history and cannot alter either state.
 
 ## 9. Determinism contract
 
@@ -741,9 +858,10 @@ machine-readable.
 
 Required verification includes golden native/wasm samples; cube-face seam
 tests; analytic-versus-finite-difference Jacobians; metric positive-definiteness;
-solver contraction bounds; Yearning permutation tests; fixed-point topology
-tests; cache/schedule independence; error-bound containment; and performance
-plateaus under long travel.
+solver contraction bounds; Yearning permutation and microstep-sequence tests;
+fixed-point topology tests; witness-bound and turnover-budget tests;
+cache/schedule independence; error-bound containment; and performance plateaus
+under long travel.
 
 ## 10. Relationship to the current implementation
 
@@ -770,7 +888,7 @@ V1 deliberately changes the underlying semantics:
 | Scope | not represented as global prevalence | smooth planetary/species quantile target |
 | Distance | component differences | observable pullback Riemannian metric |
 | Resonance | realized near-organism and travel gate | model-only intent support and continuity confidence |
-| Continuity | region current/target history in runtime | sensitivity descriptor; history remains Visualization state |
+| Continuity | region current/target history in runtime | canonical locally bounded microsteps; two-snapshot staging only |
 | Ecology | habitat-signature roster of at most 12 species | global lineage pool plus bounded local assembly |
 | Species sharing | identity becomes portable at persistence boundary | canonical model identity and lineage correspondence |
 | Time | runtime/presentation concern | canonical orbital and environmental forcing only |
@@ -802,8 +920,13 @@ following without special cases:
 10. canonical topology and entity changes are preceded by a shrinking reported
     margin;
 11. schedules, cancellation, worker count, and cache capacity do not change
-    settled results; and
-12. measured Interactive queries meet a 60 Hz host's background work budget on
+    settled results;
+12. sustained Egress toward a distant Yearning produces a deterministic
+    sequence of canonical states, each satisfying the metric, witness, risk,
+    and turnover bounds;
+13. the full Impression horizon remains sourced entirely from the active Model
+    address during ordinary Egress, without cross-state content blending; and
+14. measured Interactive queries meet a 60 Hz host's background work budget on
     the supported native and browser reference machines.
 
 ## Appendix A: decoded parameter blocks
@@ -822,7 +945,7 @@ additional Model State.
 | Climate | transport, lapse, moisture, seasonal response | contractive solver matrices |
 | Soil | weathering, retention, nutrient response | bounded positive rates |
 | Ecology | energy efficiency, trait covariance, interaction strength | positive covariance, contractive interactions |
-| Navigation | observable weights, risk weights, trust radius | positive metric floor and bounds |
+| Navigation | observable weights, risk weights, trust radius, witness pattern, microstep and turnover limits | positive metric floor and bounds |
 
 The decoder matrices should initially be hand-designed and fitted from a corpus
 of accepted procedural worlds. Training or fitting is a development tool only:
@@ -840,21 +963,30 @@ fixtures rather than tunable runtime configuration.
 
 ## Appendix B: one navigation tick
 
-Given current canonical state $q_0$, active Yearnings $Y$, and maximum metric
-step $\Delta$:
+Given current canonical state $q_0$, current World Space address $x$, active
+Yearnings $Y$, and the versioned microstep limits:
 
 1. decode $q_0$ and retrieve or compute snapshot globals;
 2. canonicalize and combine semantic Yearning terms;
 3. batch-evaluate the fixed observable probes and requested derivatives;
 4. form $G$, $L$, the constrained direction $v^*$, risk $\chi$, and Resonance;
-5. reduce $\Delta$ until the risk bound holds;
-6. integrate one midpoint step in continuous latent coordinates;
-7. clamp to the cube and error-feedback-round to Q1.23;
-8. open the new immutable snapshot and emit a transition descriptor; and
-9. let the Visualization decide when and where to refine and blend the new
-   Realization.
+5. construct the canonical Egress witness set $X(x)$;
+6. integrate each dyadic candidate in continuous latent coordinates, clamp it,
+   and apply error-feedback rounding to Q1.23;
+7. evaluate the metric, realized-change, risk, and turnover limits for each
+   actual quantized displacement and select the largest admissible distinct
+   coordinate;
+8. if no candidate is distinct, retain accumulated progress without committing;
+   if distinct candidates exist but none is admissible, report the direction
+   blocked at this address;
+9. otherwise open the immutable selected snapshot and emit its
+   `TransitionDescriptor`; and
+10. let the Visualization prepare the candidate's Impression horizon and
+    atomically activate it, with direct presentation as the normal path.
 
-The tick is a pure function of its explicit inputs. The gameplay layer may
-multiply $\Delta$ by physical distance traveled, coordinate dual-space arrival,
-or refuse Egress while stationary. None of those policies changes the Model's
-definition of Possibility or Reachability.
+Steps 1–9 are a pure function of their explicit inputs. Readiness affects only
+when step 10 occurs, never which $q$ is selected. The gameplay layer may scale
+accumulated progress by physical distance traveled, coordinate dual-space
+arrival, or refuse Egress while stationary. It may not enlarge or skip the
+canonical microstep selected by the Model. None of those policies changes the
+Model's definition of Possibility or Reachability.

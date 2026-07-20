@@ -26,9 +26,12 @@ already exist.
 > of material, process, and ecological traits at every modeled scale. Possibility
 > is a glued, scale-extensible typed space of those constitutions, not a fixed
 > 32- or 48-dimensional latent manifold. Egress transports one constitution into
-> another. Realization solves the constitution's local-to-global constraints
-> against one shared, addressable source of procedural innovation. The transport
-> solve also supplies explicit correspondence between successive worlds.
+> another through a sequence of small, canonical Egress steps. Realization
+> solves each successive constitution's local-to-global constraints against one
+> shared, addressable source of procedural innovation. The transport solve also
+> supplies explicit correspondence between adjacent worlds, so the Visualization
+> can present the current point directly instead of manufacturing a long-lived
+> mixture of several Possibility points.
 
 The proposal is called **The World Loom** because it separates three things:
 
@@ -65,8 +68,9 @@ The main claims of the proposal are:
    plausibility than bounded generator knobs;
 4. projective refinement makes declared coarse summaries and their fine queries
    agree by construction, while other outputs carry narrowing intervals;
-5. a transition is a first-class correspondence plan rather than only a blend
-   amount;
+5. Egress advances through adaptive, impression-safe canonical steps, and each
+   adjacent transition is a first-class correspondence plan rather than only a
+   blend amount;
 6. a compiler-generated Model can exceed what anyone would tune matrix by
    matrix while keeping its semantic laws, bounds, and failures reviewable; and
 7. every bounded runtime query either returns a certified result, a deterministic
@@ -91,7 +95,7 @@ directly. V4 should be selected only if the following bets survive measurement:
 | Typed programs and measures can stay canonical | worlds may change regime or relational structure without becoming arbitrary scripts | a terminating, confluent bounded grammar fragment with injective packet normalization |
 | Transport and rewrite paths can resolve interactively | Yearnings can express prevalence, birth/death, split/merge, and relational change | Stage 0 latency **and resolved-rate** ledgers on representative and adversarial requests |
 | Projective realization can reconcile local detail with planetary promises | distant refinement does not contradict oceans, rivers, climate, or ecology already observed | seam, conservation, restriction, and error-bound gates through Stages 1--3 |
-| Transition correspondence is useful enough to justify its cost | change reads as migration, succession, and transformation rather than a global reload | playtests plus bounded match/event coverage and visible low-margin reporting |
+| Canonical Egress microsteps and transition correspondence are useful enough to justify their cost | each view is mostly one actual Possibility point, while change still reads as migration, succession, and transformation rather than a global reload | step-density ledgers, Impression/display agreement tests, playtests, bounded match/event coverage, and visible low-margin reporting |
 | Generated artifacts remain reviewable and bounded | a richer Model need not require runtime learning or an online service | reproducible package builds, independent witness checking, hard compiler caps, and useful failure diagnostics |
 
 A representative play sequence shows the intended difference. A Traveler might
@@ -100,10 +104,13 @@ become pervasive, and Hold the current river topology. V4 does not turn a
 "gliding" scalar upward. It transports trait and habitat mass, considers a
 bounded set of causal routes such as denser air, taller canopies, or cliff
 ecologies, and returns distinct feasible modes when those routes imply materially
-different worlds. Exploration commits one selected route. Its Transition Plan
-then tells the Visualization which species and landscape features persist,
-split, merge, appear, or disappear. The result can surprise the Traveler while
-remaining attributable to typed laws and explicit compromises.
+different worlds. Exploration commits one selected route in small canonical
+steps, replanning toward the Yearning after each step. Every step is a complete
+Possibility point, and its Transition Plan tells the Visualization which species
+and landscape features persist, split, merge, appear, or disappear between that
+point and the next. The result can surprise the Traveler while remaining
+attributable to typed laws and explicit compromises, without asking the
+Visualization to hide a large semantic jump by blending incompatible worlds.
 
 V4 is not a claim to reproduce Earth science, a license for arbitrary runtime
 code, or a runtime machine-learning system. It is a deterministic synthetic
@@ -143,29 +150,37 @@ Impressions + Influence + Scope + weight
                  +----> Resonance + alternate path modes
                  |
                  v
-      continuous constitution path
+      certified constitution path
+                 |
+       adaptive canonical step schedule
                  |
        Traveler supplies path-length budget
                  v
-       new canonical State Packet
+        next canonical State Packet
                  |
      +-----------+------------------+
      |                              |
      v                              v
 fixed innovation thread       Transition Plan
-     |                    (matches/births/deaths/risk)
+     |                  (adjacent matches/events/risk)
      v                              |
 typed multiscale constraints        v
-     |                         Visualization continuity
+     |                    prepare then atomically present
      v
-certified, lazy Realization
+certified, lazy Realization snapshot
 ```
 
 Egress planning is a pure Model operation. The Traveler/controller decides how
-much of a returned path may be committed from physical distance traveled. A
-Visualization receives immutable snapshots and transition descriptions. It may
-retain and blend old presentation near the Traveler, but that history never
-becomes a Model State.
+much of a returned path may be committed from physical distance traveled. The
+Model divides that prefix into adaptive **canonical Egress steps**, each ending
+at a complete representable State Packet and bounded by a model-side
+impression-safety contract. The next step is prepared before its packet becomes
+current; once ready, the Traveler changes the canonical packet and the
+Visualization's impression-bearing content together. A Visualization receives
+immutable adjacent snapshots and transition descriptions. It may use
+correspondence to carry transient simulation forward, but it does not need to
+retain a spatial blend of old and new canonical content to make ordinary Egress
+continuous.
 
 ## 2. The mathematical object
 
@@ -503,20 +518,42 @@ State closure, and reachability from a named source. A packet can be intrinsical
 valid while its required chunks or current checker evidence are unavailable;
 `open` then fails or continues explicitly rather than redefining Possibility.
 
-The package must bound the largest change in every declared **continuous
-channel or moment** caused by one packet quantum. That bound must fall below its
-declared continuity tolerance, or the format needs more precision and the
-package is unsupported. Discrete ids, active sets, and topology cannot satisfy
-such a Lipschitz promise; they instead require margins, explicit events,
-`Unresolved` status, and a Transition Plan. The certified continuous path
-remains available between packet crossings; quantization is not permission for
-a visible global step.
+The packet quantum is only a numerical representability limit; it is not an
+acceptable unit of player-facing change by itself. Each family therefore
+publishes at least one versioned **Egress Step Profile**. A profile declares:
+
+- a maximum directed length between adjacent committed packets;
+- a maximum certified change for every impression-eligible continuous
+  capability and observable, including pointwise or regional norms where the
+  capability can be captured spatially;
+- a per-locality budget and separation rule for births, deaths, splits, merges,
+  classifier crossings, and topology events; and
+- bounds on checkpoint count, proof work, Transition Plan closure, and the
+  coarsest fallback Realization that must be ready before a step can commit.
+
+These are Model-side semantic bounds over canonical queries, not pixel
+differences chosen by one renderer. The compiler must bound unresolved fine
+tail contributions as well as explicit packet channels. If one packet quantum
+can exceed a continuous bound, the format needs more precision and the profile
+is unsupported.
+
+The planner adaptively inserts packet checkpoints until each adjacent pair
+satisfies the selected Egress Step Profile. Discrete ids, active sets, and
+topology cannot satisfy a Lipschitz promise; they instead require margins,
+explicit pre/post event packets, `Unresolved` status, and an adjacent
+Transition Plan. A genuinely discontinuous event may still be perceptible, but
+it cannot be hidden inside a larger step or made capturable only by blending two
+worlds. Failure to construct a bounded representable step returns `Unresolved`.
+The certified continuous path remains useful for solving, rate accounting, and
+correspondence, but canonical microsteps—not arbitrary points on that path—are
+what the Traveler successively inhabits.
 
 Sub-quantum path length is a `NavigationAccumulator` owned by the Traveler. It
 is movement credit along a named Selected Egress Plan, not a partially realized
 local world or a second canonical coordinate. It belongs in an exact run-session
-snapshot but not in an Impression. Until the next packet boundary is crossed,
-canonical Realization remains at the current packet. Continuing the identical
+snapshot but not in an Impression. Until the next canonical Egress step is
+prepared and committed, both canonical Realization and impression-bearing
+presentation remain at the current packet. Continuing the identical
 `selected_plan_id` preserves credit; any replan that changes that id clears it.
 World Space arclength not yet converted when a boundary is crossed is handled by
 the event rule in Section 8.2 and is not discarded or double counted.
@@ -784,15 +821,18 @@ default or choose another returned `mode_id`; that choice becomes canonical
 request input. Choosing it
 mints a `SelectedEgressPlan` whose id commits to source root, normalized intent
 and Attractor digest, mode-specific certified path, Resonance/rate inputs, and
-length horizon. Only that selected plan can be advanced; a collection containing
-three alternatives is never itself an ambiguous path. Selection is enabled only
+the Egress Step Profile and length horizon. Only that selected plan can be
+advanced; a collection containing three alternatives is never itself an
+ambiguous path. Selection is enabled only
 after the top-three prefix is `Complete`, or when a certificate proves omitted
 pages cannot outrank the explicitly chosen mode.
 
-Long travel replans from committed states in model-predictive-control fashion.
-This does not make endpoint realization path-dependent: a State Packet always
-realizes identically. The path affects which endpoint is selected, just as two
-physical routes can reach different destinations.
+Long travel replans from every committed canonical Egress step in
+model-predictive-control fashion. A mode may preview a longer route, but only its
+next impression-safe step can become current before the Yearning is evaluated
+again. This does not make endpoint realization path-dependent: a State Packet
+always realizes identically. The path affects which endpoint is selected, just
+as two physical routes can reach different destinations.
 
 Runtime discoverability is therefore weaker than mathematical Reachability. A
 positive segment certificate proves a discovered admissible path; only a
@@ -808,6 +848,7 @@ A committed segment may emit a compact certificate containing:
 source and destination State roots plus required chunks
 normalized rewrite sequence
 quantized directed path length and length limit
+Egress Step Profile id and adjacent-change/event bounds
 hard-constraint primal residuals
 dual lower bound / optimality interval
 canonical solver and manifest versions
@@ -1319,6 +1360,7 @@ pub trait LoomModel {
         plan: &EgressPlan,
         mode: ModeId,
     ) -> Result<QueryStatus<SelectedEgressPlan>, ModelError>;
+    // Purely prepares at most the next profile-compliant canonical step.
     fn advance(
         &self,
         plan: &SelectedEgressPlan,
@@ -1349,6 +1391,12 @@ pub trait LoomRealization {
 
 Requests carry sorted World Space addresses, canonical time or interval,
 channel/capability ids, accuracy, tolerance, and optional transition direction.
+`EgressRequest` additionally names an `EgressStepProfileId`; the selected plan
+commits to that profile, and `AdvanceResult` contains at most one next
+`StateEnvelope`, its step certificate, its adjacent Transition Plan closure, the
+exact consumed path length, and retained sub-threshold credit when no step is
+yet earned. `advance` is pure preparation, not a mutation of the Traveler's
+current packet.
 Every collection request also carries an explicit item/work cap and optional
 continuation token. A token commits to the source root, normalized request,
 manifest, canonical cursor, and accumulated certified bounds; replaying it is
@@ -1391,6 +1439,22 @@ A Visualization declares the capability versions and error grades it consumes.
 The pair is compatible only if all required capabilities match. Optional
 capabilities may be absent or rendered by a declared fallback. A Visualization
 may reject the Model rather than reinterpret an unknown ecological relation.
+
+Compatibility also requires at least one shared Egress Step Profile. The
+Traveler/controller selects one explicit reviewed profile before forming the
+request; a Visualization only declares whether it can present that profile. It
+promises that impression-bearing content can be populated from the profile's
+required canonical fallback before a prepared step is presented, while the
+Model promises the profile's observable-delta and event bounds. This handshake
+does not let a renderer alter a path, endpoint, Resonance, or the meaning of an
+observable.
+
+Every canonical capability that a compatible Visualization uses to depict an
+Impression-capturable subject or attribute must be marked impression-eligible
+and covered by the profile. A renderer cannot evade the bound by relabeling
+terrain shape, organism morphology, or another semantic input as style. Purely
+stylistic pixels may vary across Visualizations, but an Impression makes no
+canonical claim about them unless a replay bundle is attached.
 
 Presentation assets, meshes, textures, animation, audio, input, UI, hardware
 tiers, and live simulation do not appear in a Model capability. Builds have a
@@ -1622,45 +1686,55 @@ small, an entity is unresolved, or the desired Yearning does not require entity
 identity. An Impression is an observation and address only; none of its fields
 affects Egress until the Traveler places it in a Yearning.
 
-During a continuity blend, the Visualization may show an old manifestation that
-has no exact current-world counterpart. Capture then uses the Transition Plan:
+The reference presentation contract is **impression-aligned**. While a canonical
+Egress step is being prepared, the current packet and its presentation remain
+unchanged. At commit, impression-bearing queries and visible subjects switch to
+the prepared packet together. Old simulation trajectories may seed new
+transient simulation through resolved Transition Plan correspondences, but an
+old canonical manifestation is never presented as a current capturable subject.
 
-- if a correspondence to a current canonical subject is resolved, the
-  Impression records that current subject and may attach a Visualization-only
-  snapshot of the blended appearance;
-- if no correspondence is resolved, canonical capture is delayed or records
-  attributes by value with `transition_unresolved`; and
-- it never records the old local effective world as though it were the
-  Traveler's current Possibility point.
+A Visualization may offer an explicitly marked cinematic interpolation between
+adjacent steps, but that mode is not impression-aligned: capture is unavailable
+until it presents one endpoint directly. It may not silently capture the nearer
+endpoint or attach a blended snapshot as if that repaired the semantic
+mismatch. Decorative effects that do not assert a canonical subject or
+attribute may continue across the boundary.
 
-This restriction is visible to the UI, but it preserves the stronger guarantee:
-another compatible Visualization can reproduce the same canonical Realization
-and subject from the Impression.
+If a current subject is unresolved after a step, capture records canonical
+attributes by value with `transition_unresolved` or waits for refinement; this
+is uncertainty within one current world, not a mixture of two worlds. Thus an
+Impression made whenever the capture control is available describes the content
+the Traveler is actually being shown, and another compatible Visualization can
+reproduce the same canonical Realization and subject.
 
 ## 8. Egress as constrained minimizing movement
 
-### 8.1 One navigation probe
+### 8.1 One small-step navigation probe
 
 Let $\omega_n$ be the current constitution, $\mathcal Y$ the aggregate Yearning
-energy, and $\mathcal A$ an optional Attractor potential. The manifest declares
-a hard per-plan directed-length horizon $\Delta L_{\rm model}$; the caller may
-request a smaller horizon but never a larger one. For bounded path mode $m$, let
-$\mathcal C_m(\omega_n)$ be the class of paths that:
+energy, $\mathcal A$ an optional Attractor potential, and $S$ the selected
+Egress Step Profile. The manifest declares a hard per-probe directed-length
+horizon $\Delta L_{\rm model}$, while $S$ declares the smaller maximum length of
+one canonical step $\Delta L_S$. The caller may request a smaller horizon but
+never a larger one. For bounded path mode $m$, let
+$\mathcal C_{m,S}(\omega_n)$ be the class of paths that:
 
 - start at $\omega_n$;
 - remain in the continuous law-feasible set for every path parameter, with
   exact inventory/declared-balance constraints and certified derived-solver bounds;
 - obey the mode's directed controls, measure continuity equations, and rewrite
   preconditions; and
-- include a bounded sequence of committable checkpoints whose constrained
-  rounding satisfies the packet support/rank cap, exact integer balances, and
-  continuous-channel jump bound, ending in a certified representable packet.
+- end at the next certified representable packet whose constrained rounding
+  satisfies the packet support/rank cap and exact integer balances; and
+- certify that the adjacent source/destination pair satisfies every continuous-
+  observable, event-density, transition-closure, and fallback-closure
+  obligation of $S$.
 
 The primary generalized proximal-control problem is
 
 $$
 \Gamma_m^\dagger\in
-\arg\min_{\substack{\Gamma\in\mathcal C_m(\omega_n)\\
+\arg\min_{\substack{\Gamma\in\mathcal C_{m,S}(\omega_n)\\
 \mathscr L_m^{\rightarrow}[\Gamma]\le\Delta L}}
 \left[
 \frac{\mathscr L_m^{\rightarrow}[\Gamma]^2}{2\tau}
@@ -1669,7 +1743,7 @@ $$
 \right].
 $$
 
-Here $\Delta L=\min(\Delta L_{\rm requested},\Delta L_{\rm model})$ and
+Here $\Delta L=\min(\Delta L_{\rm requested},\Delta L_{\rm model},\Delta L_S)$ and
 $\mathscr L_m^{\rightarrow}$ is the additive asymmetric control/rewrite length
 from Section 3.1. In a single geodesically convex stratum with symmetric length,
 its infimum is transport distance and the displayed proximal term reduces to
@@ -1714,24 +1788,36 @@ versioned quantities; a finite-regularization cost is not called exact
 Wasserstein distance.
 
 Runtime path variables use a fixed collocation grid, then interval-check every
-segment. A segment is subdivided up to a manifest ceiling if feasibility or a
-rewrite guard cannot be enclosed over its whole parameter interval. Failure
-returns `Unresolved`; a feasible endpoint never licenses an uncertified
-interpolation. The result therefore contains the actual certified piecewise
-transport/control path
+segment. A segment is subdivided up to a manifest ceiling if feasibility, a
+rewrite guard, or an Egress Step Profile bound cannot be enclosed over its whole
+parameter interval. Failure returns `Unresolved`; a feasible endpoint never
+licenses an uncertified interpolation. The result therefore contains the actual
+certified piecewise transport/control path
 
 $$
 \Gamma:[0,L_{\max}]\to\Theta,
 \qquad \Gamma(0)=\omega_n,
 $$
 
-parameterized by cumulative directed path length, plus canonical packet crossing
-points. A dense transport sidecar between checkpoints is allowed, but it is not
-a State Packet. `advance` at an arbitrary cumulative length commits the greatest
-certified checkpoint not beyond that prefix and reports consumed length plus
-unspent credit. If no bounded checkpoint schedule satisfies representability
-and continuity, the mode is `Unresolved`; path feasibility alone cannot mint an
-over-cap packet.
+parameterized by cumulative directed path length, ending at the next canonical
+packet. A longer route preview may accompany the mode, but it is advisory: the
+Model reevaluates the Yearning from the next committed packet before any later
+preview point can become current. A dense transport sidecar within the step is
+allowed, but it is not a State Packet and is never independently presented or
+captured.
+
+`advance` at an arbitrary cumulative length returns at most this one prepared
+next step when the prefix has earned it, and otherwise reports unchanged current
+state plus unspent credit. The prepared result includes the next envelope,
+step certificate, adjacent Transition Plan closure, the profile's required
+coarse Realization fallback, and its exact consumed Possibility length. The
+Traveler's fixed-point quadrature locates the corresponding World-path split.
+The result does not change the current packet. The
+Traveler commits only after the host has made those immutable inputs ready; the
+commit atomically changes the canonical query source and impression-bearing
+presentation. If no bounded next step satisfies representability and $S$, the
+mode is `Unresolved`; path feasibility alone cannot mint an over-cap or
+presentation-unsafe packet.
 
 ### 8.2 Traveler-owned travel gating
 
@@ -1760,10 +1846,17 @@ The `NavigationAccumulator` stores the mode-specific `selected_plan_id`,
 cumulative consumed path length, and unspent fixed-point credit.
 `advance(plan, cumulative_length)` is idempotent and
 uses a cumulative prefix coordinate, never a frame-local delta. The controller
-consumes arclength in canonical packet/plan-boundary order; if a path segment
-crosses a boundary, it replans there and applies the remaining arclength to the
-new plan. This event-driven rule makes subdivision of the same input path into
-frames irrelevant.
+consumes arclength in canonical step/plan-boundary order. Sufficient credit
+prepares only the next step; it is debited when that step is atomically
+committed, not while its Realization fallback is still being built. The
+controller does not preconvert World arclength beyond that boundary. The current
+packet remains authoritative during preparation, and any subsequently traveled
+World-path segments wait in canonical order. After commit the Traveler replans
+from that new packet and applies the remaining arclength to the new plan. Fast
+travel may therefore prepare and commit
+several small steps in sequence, but it may not skip an intermediate canonical
+packet or replace the sequence with one visual blend. This event-driven rule
+makes subdivision of the same input path into frames irrelevant.
 
 Unspent sub-quantum credit persists only while the exact same
 `selected_plan_id` remains active. An intent, Attractor digest, source packet,
@@ -1779,8 +1872,10 @@ This preserves the gameplay coupling while keeping it out of both the Model
 mathematics and Visualization simulation.
 
 The controller may coordinate a longer route, pause Egress, or apply a gameplay
-threshold. None of those policies changes the State Packet denoted by a point,
-the Model's distance, or the canonical path returned for explicit inputs.
+threshold. Pausing is
+preferable to displaying content from several Possibility points at once. None
+of those policies changes the State Packet denoted by a point, the Model's
+distance, or the canonical path returned for explicit inputs.
 
 ### 8.3 Resonance
 
@@ -1918,11 +2013,12 @@ directed-length complete world need not be obvious to a player.
 
 ## 9. Continuity as explicit correspondence
 
-### 9.1 Transition Plan
+### 9.1 Adjacent Transition Plan
 
-For two canonical packets $\hat\omega_0,\hat\omega_1$ and requested World Space bounds, the Model
-returns a `TransitionPlan` containing:
+For two adjacent canonical Egress packets $\hat\omega_0,\hat\omega_1$ and
+requested World Space bounds, the Model returns a `TransitionPlan` containing:
 
+- the Egress Step Profile id and certificate for the adjacent pair;
 - the constitution-level law-space transport couplings $\pi_{c,\ell}$;
 - fixed-point bounds on every requested continuous channel;
 - bounded candidate correspondences for robust endpoint spatial features;
@@ -1930,7 +2026,8 @@ returns a `TransitionPlan` containing:
 - matches, births, deaths, splits, and merges for canonical entities;
 - topology events with World Space bounds, persistence, and event parameter;
 - old/new classifier margins and unresolved intervals; and
-- a recommended maximum presentation interpolation step.
+- the dependency closure for the coarsest impression-bearing Realization of the
+  new packet, plus optional presentation-only correspondence hints.
 
 Constitution transport does **not** imply that a trait-space coupling is a
 spatial deformation. Endpoint features are extracted independently with their
@@ -1995,33 +2092,44 @@ This detects changes that a smooth derivative can miss and tells the
 Visualization where they occur. It does not promise every emergent ecological
 change is predictable.
 
-### 9.3 Presentation history is not authority
+### 9.3 Canonical-step presentation, not blended-world authority
 
 At every instant the Traveler has exactly one canonical committed State Packet
 $\hat\omega_n$, denoting $\omega_n$, and its canonical Realization is
-$W(\omega_n,x)$ everywhere. The selected
-Egress Plan carries a certified continuous path between packet checkpoints for
-rate accounting and transition semantics, but an intermediate non-packet point
-is not a second capturable world. Packet quanta must satisfy the continuous-
-channel tolerance in Section 2.5; discrete changes use explicit events. A
-Visualization may:
+$W(\omega_n,x)$ everywhere. A selected Egress Plan carries a certified
+continuous path to the next canonical step for solving, rate accounting, and
+transition semantics, but an intermediate non-packet point is not a second
+inhabited or capturable world. The Step Profile, rather than a renderer-specific
+cross-fade, bounds ordinary adjacent change. Discrete changes use explicit
+events.
 
-- preserve old meshes and simulation state in a near zone;
-- advect features using the Transition Plan;
-- realize newly encountered far regions from the newer packet;
-- stage births/deaths outside the view or behind ecological succession; and
-- cross-fade unresolved fine detail.
+Presentation uses a prepare/commit protocol:
 
-Those choices form a Visualization continuity cache. Eviction, revisiting, or a
-different Visualization may change how the transition is concealed, but not
-the current packet, World Space address, canonical observation, Reachability, or
-the result of an Impression query.
+1. the Model returns the next packet, adjacent Transition Plan, step
+   certificate, and required coarse fallback closure without changing the
+   current packet;
+2. the host realizes at least that fallback off-screen while the Visualization
+   continues to show only the current packet;
+3. the Traveler atomically commits the packet once the fallback and all
+   impression-bearing subjects in the active view are ready; and
+4. the Visualization refines the new packet in place and uses correspondence to
+   seed its new transient simulation, never to keep old canonical subjects
+   resident as though they still belonged to the current world.
 
-There is no history-dependent effective-coordinate field in the Model. A saved
-Visualization session may preserve its blend state for exact local replay, but
-that state is explicitly noncanonical. If an Impression claims such replay, its
-`VisualizationReplayBundle` includes the continuity/blend snapshot and every
-referenced old presentation asset/state chunk.
+The active view may temporarily use coarser geometry or wider unresolved
+intervals from the **new** packet. It may not fill a missing new-state tile with
+an old-state tile, preserve an old near zone while far regions use the new
+packet, or cross-fade impression-bearing attributes across multiple steps. Thus
+revisiting, cache eviction, resource tier, or a different compatible
+Visualization can change refinement and style, but not which Possibility point
+the Traveler is shown when capture is available.
+
+There is no history-dependent effective-coordinate field in the Model. An
+optional cinematic mode may preserve a short interpolation snapshot for exact
+local replay, but it is explicitly noncanonical and Impression capture is
+unavailable for its duration. A `VisualizationReplayBundle` may reproduce that
+cinematic presentation; it cannot make the interpolated frame a canonical
+observation.
 
 ## 10. Durable records, Attractors, and community evidence
 
@@ -2047,7 +2155,9 @@ stores sparse authored or traveled deviations:
 - the exact run-local session records the package/artifact identities and
   required State closure, current packet, World Space address and model time,
   Yearnings/Holds/covenants, selected plan and `NavigationAccumulator`, active
-  route recorder, and any claimed `VisualizationReplayBundle` state.
+  Egress Step Profile, route recorder, any prepared-but-uncommitted next step,
+  and any claimed `VisualizationReplayBundle` state. A prepared step never
+  replaces the saved current packet.
 
 Save, load, and settle must reproduce the same canonical State, plan prefix,
 World address, records, and declared reference CPU simulation state as an
@@ -2332,6 +2442,7 @@ The design needs distinct identities for:
 - `GenerationId`, semantic `PackageId`, `ArtifactId`, and used-extension
   manifest closure;
 - individual law/operator algorithm revisions;
+- Egress Step Profile ids and certificate semantics;
 - State Packet encoding;
 - Impression/atlas record format;
 - attribute/capability schemas;
@@ -2353,6 +2464,7 @@ The first implementation should fix these ceilings:
 |---|---:|---:|
 | State validation/normalization | 64 KiB, 4,096 patches | < 1 ms native, < 3 ms wasm |
 | Egress probe | 8 modes, 2 rewrites, 4 active levels, <= 12 sparse/separable typed transport blocks, <= 256 atoms/block, <= 4,096 packet nonzeros, 24 scaling iterations | < 4 ms native, < 10 ms wasm at 10 Hz, and >= 99% Complete on the representative corpus |
+| Egress step certification | <= 16 adaptive subdivisions, all profile observables/tail bounds, <= 1 event page, coarse fallback closure | < 5 ms native, < 12 ms wasm background; >= 99% of ordinary steps ready before their travel credit |
 | Coarse planetary section | 1,280 faces, 48 reduced variables | < 3 ms incremental |
 | Primitive 33x33 tile + halo | 8 coupled channels, 3 refinement levels | < 0.8 ms native |
 | Derived terrain-to-soil tile | fixed 6-block job graph | < 2.0 ms native |
@@ -2375,7 +2487,11 @@ Transport benchmarks report both latency and the fraction of adversarial and
 representative blocks whose primal/dual gap resolves within 24 iterations. A
 fast solver that usually returns `Unresolved` does not meet the gate. Likewise,
 the transition ledger reports unresolved/low-margin component rates, not only
-candidate-generation time.
+candidate-generation time. The Egress-step ledger also reports step count per
+unit of directed and World Space length, changed-chunk fraction, preparation
+stalls, fallback use, and the maximum certified change in every
+impression-eligible observable. A profile that avoids blending only by producing
+an unplayable number of steps does not meet the gate.
 
 No local query cost grows with travel history or explored area. Fixed coarse
 planet work is bounded by the declared canonical base complex. Fine work grows
@@ -2594,6 +2710,13 @@ called compatible.
     semantic result, but ordinary requests must almost always resolve within the
     interaction envelope. Resolution rate is a product gate, not merely solver
     telemetry.
+21. **Canonical microsteps can be too dense or too costly.** Bounding every
+    impression-eligible observable may require many packets, repeated local
+    Realization, and frequent replanning—especially near global bifurcations. A
+    step profile must meet density, preparation-latency, and changed-chunk gates;
+    it may not relax into long-lived blended worlds when it misses them. If no
+    useful profile survives, this architecture has failed its central continuity
+    bet.
 
 ## 16. Proposed implementation sequence
 
@@ -2603,12 +2726,15 @@ Build a topology-independent two-law kernel in neutral `loom-core` and
 `loom-transport`, with harnesses in `tools`: 64-atom material and trait
 measures, one optional grammar rewrite, sparse/separable fixed-point unbalanced
 transport, State Packet normalization, and one path-constrained
-minimizing-movement step. Machine-check permutation, quantization, native/wasm,
-and certificate replay properties before adding physical world generation.
+minimizing-movement step with adaptive canonical checkpointing under a toy
+Egress Step Profile. Machine-check permutation, quantization, native/wasm,
+step-bound, and certificate replay properties before adding physical world
+generation.
 
 Exit criterion: exhaustive small cases plus 10,000 randomized intent
 permutations and schedules demonstrate one canonical default, stable alternate
-mode ids, and valid path-length certificates. On a frozen representative corpus,
+mode ids, valid path-length/step certificates, and identical ordered microsteps
+for identical credited travel. On a frozen representative corpus,
 at least 99% of ordinary probes must return a complete default within the
 Section 13 native/wasm latency targets; adversarial resolution rate is reported
 separately. Missing either latency or ordinary resolution stops planetary work
@@ -2619,18 +2745,23 @@ tests are evidence, not proofs of the unbounded case.
 
 Build a tiny closed 20-face spherical world with one material field, one habitat
 measure, one organism trait, one Accentuate/Repress/Hold interaction, physical
-travel gating, two visibly distinct Egress modes, and one bounded Transition
-Plan. In parallel, spike either a model-backend abstraction with model-neutral
+travel gating, two visibly distinct Egress modes, one bounded Egress Step
+Profile, and adjacent Transition Plans. In parallel, spike either a
+model-backend abstraction with model-neutral
 presentation DTOs or a separate Loom host. The spike must define a canonical
 `TravelerPathSegment`, planetary Map projection/local-tangent POV inputs, and
 the one-update/one-traveler rule required by ADR 0028 on native and wasm.
 
 Exit criterion: representative interactions retain the 99% complete-rate gate,
-no transition performs a global blank/reload, and a preregistered playtest shows
+the Traveler reaches each mode through successive canonical steps, every
+Impression-enabled frame is backed by exactly its displayed current packet, no
+transition performs a global blank/reload, and a preregistered playtest shows
 that at least 80% of participants can identify the requested direction while a
-majority still rate the consequences as non-obvious but coherent. Failure means
-choose a cheaper option or simplify the Loom before building climate and
-ecology—not move the fun test to Stage 4.
+majority still rate the consequences as non-obvious but coherent. The ledger
+reports steps per traveled kilometer, preparation stalls, and the largest
+certified/displayed adjacent change. Failure means choose a cheaper option or
+simplify the Loom before building climate and ecology—not move the fun test to
+Stage 4.
 
 ### Stage 1: projective planet and primitive section
 
@@ -2653,7 +2784,8 @@ coasts, rivers, and lakes.
 Exit criterion: mass is exact, topology changes are preceded by margins/events,
 every robust entity in the bounded workload is matched or explicitly labeled
 birth/death/split/merge/unresolved, low correspondence margins are visible, and
-walking transitions never substitute presentation history for canonical state.
+walking transitions atomically present each new canonical step rather than
+substituting presentation history for canonical state.
 On the representative visible-transition corpus, fewer than 1% of robust
 requested entities may remain unresolved after the background continuation
 budget; otherwise matching is simplified before ecology is added.
@@ -2692,8 +2824,9 @@ pretend an icosahedral planet plugs into them unchanged. Either generalize them
 behind model-neutral Realization/presentation DTOs or ship a parallel Loom host,
 while preserving ADR 0028's one traveler, one world update, and one surface
 frame. Native and web shells stay environment adapters. Establish memory
-ceilings, optimize scalar/SIMD paths, and run prolonged fast-travel tests. GPU
-kernels remain presentation-only.
+ceilings, implement double-buffered prepare/commit, optimize scalar/SIMD paths,
+and run prolonged fast-travel tests that cannot skip canonical Egress steps.
+GPU kernels remain presentation-only.
 
 Exit criterion: CI parity, determinism, schedule, cache, cancellation, tier,
 memory, performance, and browser sign-off gates pass without reinterpreting an
@@ -2704,14 +2837,14 @@ old Model address.
 | # | Invariant | World Loom construction |
 |---:|---|---|
 | 1 | One Possibility point is one complete world | one normalized State Packet denotes one global constitution $\omega$; $W(\omega,\cdot)$ covers the planet |
-| 2 | One canonical current point; local history only for continuity | the Traveler holds one packet; all retention/blending is Visualization state |
+| 2 | One canonical current point; local history only for continuity | the Traveler holds and directly presents one committed packet; a next packet may be prepared off-screen, while any cinematic interpolation is noncanonical and disables Impression capture |
 | 3 | Possibility and World Space are independent | transport/rewrite length and icosahedral geodesic distance are separate |
 | 4 | Egress and Exploration are distinct | constitution path versus World Space motion |
 | 5 | Gameplay couples them, but neither Model nor Visualization owns coupling | Traveler derives explicit Egress-length budget from physical displacement |
 | 6 | Realization carries stable meaning | versioned typed capabilities and Canonical queries |
 | 7 | Simulation belongs to Visualization | Model exposes forcing, distributions, response modes, and representative samples only |
 | 8 | Identical inputs reproduce outputs | canonical packets, counters, operation order, solvers, and error policy are specified; reference CPU simulation state is bit-exact, while derived pixels/audio use declared tolerance profiles |
-| 9 | Impressions remain meaningful across Visualizations | packet chunks + canonical address + subject/value schema reproduce Model meaning |
+| 9 | Impressions remain meaningful across Visualizations | canonical microsteps keep impression-bearing presentation aligned with one packet; packet chunks + canonical address + subject/value schema reproduce its Model meaning |
 | 10 | Yearnings are weighted and order-independent | one canonical multiset objective with integer aggregation and simultaneous solve |
 | 11 | Scope is prevalence, not spatial falloff | an exact mass ratio over a declared applicable measure |
 | 12 | Visualization does not change Reachable Possibility | paths, feasibility, certificates, and Resonance use Model inputs only |
@@ -2724,7 +2857,7 @@ old Model address.
 |---|---|
 | Model State and compact coordinate | a normalized typed causal program plus a projective tower of fixed-point measures/coefficients, encoded as a bounded sparse State Packet |
 | Metric, neighborhood, topology | multiscale balanced/unbalanced transport inside certified cells; zero-mass grammar morphisms glue the candidate quotient; directed length defines admissible paths |
-| Continuity risk and chaotic divergence | solver/glue residuals, active-set margins, persistent-homology events, and explicit feature/transition correspondence |
+| Continuity risk and chaotic divergence | adaptive canonical Egress steps bound impression-visible change; solver/glue residuals, active-set margins, persistent-homology events, and adjacent feature/transition correspondence certify each step |
 | Realization contract and capability negotiation | typed versioned channels with units, inputs, time semantics, error grades, refinement behavior, and required/optional status |
 | Canonical versus Visualization time | integer astronomy/seasonal forcing and response modes are Model time; weather, behavior, and other transient evolution are Visualization simulation time |
 | Canonical organism information | exact manifestation id + lineage-basin matching key + trait/niche/relationship record + representative sample address and margin; cross-world ancestry is transition-local and live pose/behavior is excluded |
@@ -2773,19 +2906,22 @@ The numbered criteria are:
    only local density, and report zero/uncertain denominators without epsilon;
 10. incompatible requests yield a weighted feasible compromise or explicit no-
     progress result; no invalid packet is emitted;
-11. standing still commits zero Egress while supplying the same explicit path-length
-    budget commits the same prefix regardless of frame cadence;
+11. standing still commits zero Egress, while supplying the same explicit path-
+    length budget commits the same ordered sequence of canonical Egress steps
+    regardless of frame cadence, preparation latency, or resource tier;
 12. core Resonance is unchanged across World locations, Visualizations, resource
     tiers, worker counts, cache capacities, and organism simulation densities;
     the optional local factor changes only recommended rate, never Reachability;
 13. topology changes have prior margin/event reporting at the declared query
     tolerance, or are explicitly classified as unpredictable/unresolved;
-14. a Transition Plan maps every robust requested entity or records a
-    birth/death/split/merge/unresolved event with a margin;
+14. every adjacent-step Transition Plan maps every robust requested entity or
+    records a birth/death/split/merge/unresolved event with a margin;
 15. an Impression bundle reproduces its canonical subject without a service and
     across two different compatible Visualizations;
-16. blended historical presentation can never be captured as a false current-
-    world canonical id;
+16. whenever Impression capture is available, all impression-bearing content in
+    the active view comes from the one committed packet named by the UI and an
+    Impression confirms that displayed packet's subject or value; any cinematic
+    mixed-endpoint presentation disables capture for its duration;
 17. Model time forcing and Visualization simulation can be independently
     changed without conflating their identities, and replaying the identical
     complete Visualization tuple produces bit-identical reference CPU
@@ -2822,15 +2958,17 @@ The numbered criteria are:
 28. ocean inventory, coastline summaries, drainage flux, and global ecology
     summaries obey their declared parent/refinement contracts;
 29. path feasibility is certified for every returned segment, not inferred from
-    endpoint validity, and every committable checkpoint satisfies packet
-    support/rank and constrained-rounding contracts;
+    endpoint validity, and every committable canonical step satisfies packet
+    support/rank, constrained-rounding, Egress Step Profile, adjacent-transition,
+    and fallback-closure contracts;
 30. native and web continuity tests traverse packet, topology, and rewrite
-    boundaries without a global blank/reload, while eviction and blend history
-    leave the canonical packet and queries unchanged;
+    boundaries through prepared, atomic canonical steps without a global
+    blank/reload or an old/new spatial mixture; eviction and optional cinematic
+    history leave the canonical packet and queries unchanged;
 31. save--load--settle reproduces the exact canonical packet, World address and
     model time, Yearnings/Holds/Preserve Covenants, selected path prefix and
-    accumulator, expedition recorder, sparse records, and claimed reference CPU
-    replay state; and
+    accumulator, Egress Step Profile, prepared-but-uncommitted step, expedition
+    recorder, sparse records, and claimed reference CPU replay state; and
 32. at least 99% of probes in the frozen ordinary-intent corpus return a complete
     canonical default within the claimed native/wasm interaction budget, while
     adversarial and continuation-heavy resolution rates are reported separately.
@@ -2954,6 +3092,7 @@ pub enum LawPatch {
 pub struct EgressPlan {
     pub source: StateRoot,
     pub intent: IntentDigest,
+    pub step_profile: EgressStepProfileId,
     pub default_mode: ModeId,
     pub modes: Box<[EgressMode]>,
 }
@@ -2972,6 +3111,7 @@ pub struct SelectedEgressPlan {
     pub source: StateRoot,
     pub intent: IntentDigest,
     pub mode: ModeId,
+    pub step_profile: EgressStepProfileId,
     pub path: CertifiedPath,
     pub resonance: ResonanceBreakdown,
     pub rate_contract: RateContractDigest,
@@ -2979,9 +3119,21 @@ pub struct SelectedEgressPlan {
 }
 
 #[derive(Clone, Debug)]
+pub struct PreparedEgressStep {
+    pub from: StateRoot,
+    pub to: StateEnvelope,
+    pub profile: EgressStepProfileId,
+    pub certificate: EgressStepCertificate,
+    pub transition: TransitionPlan,
+    pub coarse_fallback: RealizationClosure,
+    pub consumed_path_length_q32: u64,
+}
+
+#[derive(Clone, Debug)]
 pub struct TransitionPlan {
     pub from: StateRoot,
     pub to: StateRoot,
+    pub step_profile: EgressStepProfileId,
     pub law_couplings: Box<[SparseCoupling]>,
     pub feature_events: Box<[FeatureEvent]>,
     pub topology_events: Box<[TopologyEvent]>,
@@ -2995,30 +3147,37 @@ layout.
 
 ## Appendix B: one navigation tick
 
-Given current packet $\hat\omega_n$, active Yearnings $Y$, Attractor summaries $A$, a
-`NavigationAccumulator`, and a newly traversed canonical World Space path
-segment after loaded-Build/other Exploration collision resolution:
+Given current packet $\hat\omega_n$, active Yearnings $Y$, Attractor summaries $A$, an
+`EgressStepProfileId`, a `NavigationAccumulator`, and a newly traversed
+canonical World Space path segment after loaded-Build/other Exploration
+collision resolution:
 
 1. validate and canonicalize the Yearning multiset;
 2. convert captured attributes and Scope into measure/moment penalties;
 3. enumerate the bounded applicable program path modes;
-4. solve the proximal Egress candidates and the separate free/valid Resonance
-   diagnostic probes with canonical reductions;
-5. compute objective intervals, transport plans, topology risk, and Resonance;
+4. solve the proximal next-step Egress candidates and the separate free/valid
+   Resonance diagnostic probes with canonical reductions;
+5. adaptively subdivide candidates until the selected Step Profile's canonical
+   observable and event bounds are certified; compute objective intervals,
+   transport plans, topology risk, and Resonance;
 6. return the certified default plus up to two ordered alternatives, then accept
    the default or explicitly select another mode to mint a `SelectedEgressPlan`;
 7. let the Traveler integrate the segment under that selected plan with
    canonical cell-boundary quadrature, compute new credit
    $\beta\rho_{\rm plan}\int r_{\rm local}(x(s))ds$, and add it to the same
    `selected_plan_id`;
-8. call `advance` with cumulative credited path length, commit the greatest
-   certified representable checkpoint not beyond that prefix, and retain the
-   remainder as fixed-point credit;
-9. verify its feasibility and emit a reachability segment certificate;
-10. at a packet/plan boundary, replan and deterministically apply remaining
-    arclength; build a bounded/paginated Transition Plan for requested resident
-    World Space; and
-11. let the Visualization schedule refinement and continuity presentation.
+8. call `advance` with cumulative credited path length; if sufficient, obtain
+   one `PreparedEgressStep` containing the next packet, certificates, adjacent
+   Transition Plan, coarse fallback, and exact consumed Possibility length, then
+   let the Traveler's quadrature locate the corresponding World-path split;
+9. build the coarse fallback and current-view impression-bearing content
+   off-screen while the old packet remains both canonical and displayed;
+10. atomically commit the prepared packet and presentation, debit its exact
+    credit, and emit its reachability segment certificate;
+11. replan toward the Yearning from the new packet, deterministically apply any
+    remaining arclength, and repeat one prepared step at a time; and
+12. refine only the current packet in place, using adjacent correspondence to
+    seed transient simulation rather than blend canonical content.
 
 Every Model operation in the tick is a pure function of explicit canonical
 inputs. Physical travel supplies permission to advance; it does not become a

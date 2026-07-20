@@ -34,7 +34,8 @@ Fisher Hessian of one frozen statistical family to navigate. In V3, optimal
 transport is confined to transient Realization continuity (§10); it never
 chooses a canonical destination. V3 therefore keeps its fixed-vocabulary ceiling
 in exchange for compact addresses, a unique convex target within a selected
-statistical mode, and a small identity-checkable navigation kernel. Section 17
+statistical mode, a sequence of continuity-certified canonical steps toward that
+target, and a small identity-checkable navigation kernel. Section 17
 states the trade precisely without claiming that either proposal can gain new
 canonical physics without versioning.
 
@@ -57,18 +58,24 @@ level by **unbalanced optimal transport** (the Wasserstein–Fisher–Rao metric
 the world's *living and biome content are spatial mass distributions*, so when the
 law changes they genuinely *transport and grow* across World Space — forests
 spread, species ranges migrate, blooms and extinctions happen in place — rather
-than only lagging a coordinate. These two geometries, information geometry for
-*navigation* and optimal transport for *continuity*, are kept strictly separate;
-they are the two ideas that make V3 its own proposal.
+than only lagging a coordinate. Egress nevertheless does not depend on transport
+to hide a large change: the Model exposes the mixture geodesic as small complete
+worlds whose local Realizations are bounded to change only a little at each
+commit. Direct presentation of those successive worlds is the normal path;
+transport is residual presentation polish outside the Traveler's Impression
+horizon. Information geometry for *navigation* and optimal transport for
+*continuity* remain strictly separate; they are the two ideas that make V3 its
+own proposal.
 
-The design has five goals of its own, in addition to the four it shares with
-Option 1 — restated here so this document stands alone: (i) deterministic,
-portable, bit-reproducible world identity across native and wasm; (ii) lazy
-realization at bounded per-sample and per-frame cost, independent of explored
-area; (iii) a non-Euclidean Possibility metric under which a numerically small but
-consequential move is metrically *far*; and (iv) weighted, validity-respecting
-Yearning reconciliation that does not depend on input order. The five that are
-distinctive to V3:
+The design shares five goals with Option 1 — restated here so this document
+stands alone: (i) deterministic, portable, bit-reproducible world identity across
+native and wasm; (ii) lazy realization at bounded per-sample and per-frame cost,
+independent of explored area; (iii) a non-Euclidean Possibility metric under
+which a numerically small but consequential move is metrically *far*; (iv)
+weighted, validity-respecting Yearning reconciliation that does not depend on
+input order; and (v) Egress through small canonical steps whose local
+Realizations a Visualization can present directly. The five choices that are
+distinctive to V3 are:
 
 1. every representable coordinate is a *valid, well-posed probability law* by
    construction (validity is membership in a convex moment set, not a clamp);
@@ -82,8 +89,9 @@ distinctive to V3:
    algebraically specified operations that an AI maintainer can check against identities
    (metric $=\nabla^2A$, KL $=$ Bregman, idempotent projection) rather than
    against a screenshot; and
-5. continuity is a physical *transport* of realized living content with fixed
-   resident-memory and per-frame work caps.
+5. residual continuity can physically *transport* realized living content with
+   bounded work and memory outside the Impression horizon, without making that
+   transport the source of canonical steps or capturable content.
 
 Goal 4 is deliberately scoped: the algebra is identity-checkable, but the frozen
 parameter bank that instantiates $A$ is a *fitted* object validated by
@@ -101,7 +109,7 @@ $$
 
 | Symbol | Name | Role | § |
 |---|---|---|---|
-| $M$ | Compatibility descriptor/root | family seed plus separable law, sphere, innovation, and layer identities | 2.2, 12 |
+| $M$ | Compatibility descriptor/root | family seed plus separable law, sphere, innovation, layer, and Egress-capability identities | 2.2, 12 |
 | $\Omega$ | World Space | a finite spherical planet plus signed altitude | 2.3 |
 | $\boldsymbol\nu$ | Canonical observation measures | fix the area/time/population denominator of every statistic | 2.4, 4 |
 | $A$ | Free energy (log-partition) | the single generating function of the navigation subsystem | 3 |
@@ -118,9 +126,10 @@ component of it.
 
 Around this the **Traveler** carries a committed coordinate $\hat\theta_\star$
 moved by **Egress** (§7–8), a spherical World Space position $x_\star$ moved by
-**Exploration**, Canonical Model time when requested, and a derived presentation
-transition that morphs the realized world (§10) — never an authoritative
-coordinate.
+**Exploration**, Canonical Model time when requested, and at most one prepared
+next canonical step. The Visualization may retain a derived presentation
+transition outside the Impression horizon (§10), but that transition is never an
+authoritative coordinate or a source of capturable content.
 
 The pipeline for one navigation tick, with the Model/Traveler boundary marked:
 
@@ -134,13 +143,14 @@ Yearnings (Impressions + Influence + Scope + weights)  +  community Attractors
    MODEL: Canonical ρ = spherical ecological support × law alignment  (§9)
         │
         ▼  TRAVELER POLICY: Δs = β̂ · ρ̂ · accumulated spherical arclength
-   MODEL: follow μ(α)=(1-α)μ⋆+αμ⁺; enclose dual and one Q24 cell       (§8)
-        │  Complete commit or fail-closed Pending/Unresolved
+   MODEL: follow μ(α)=(1-α)μ⋆+αμ⁺; bound Fisher + local realized change (§8)
+        │  prepare one distinct Q24 microstep or fail closed
         │
-        ▼  VISUALIZATION rebases; MODEL supplies endpoint/correspondence data
-   spherical unbalanced transport in the bounded streaming annulus   (§10)
-     ecology/biome measures: TRANSPORT across World Space + GROW/FADE (WFR)
-     abiotic fields: exact commuting/matrix Bures blocks + bounded spectral blend
+        ▼  MODEL supplies the next-state Impression-horizon observation set
+   HOST atomically publishes Traveler state + directly presented near world
+        │
+        ▼  optional VISUALIZATION continuity outside the Impression horizon (§10)
+   bounded WFR/Bures treatment only between adjacent published points
         │
         ▼  Canonical, lazy, cached by committed address/cell/time/layer
    𝒲( M, θ̂, x, t ) → geology, terrain, water/drainage, climate, soils, ecology
@@ -149,10 +159,13 @@ Yearnings (Impressions + Influence + Scope + weights)  +  community Attractors
 The reconciliation and Resonance are Model math (information geometry, no
 Visualization dependence, satisfying invariant 12). Mode selection and the
 conversion $\Delta s=\hat\beta\hat\rho\Delta\ell_W$ are a versioned **Traveler
-policy** (invariant 5), not Model generation identity. The transport is a
-transient *presentation of the path already travelled*, so it never changes
-$\theta_\star$ (invariant 2), and the Model supplies only its endpoints and
-geodesic parameters — the Visualization owns the morph state (invariant 7).
+policy** (invariant 5), not Model generation identity. The Model then divides
+that allowance into continuity-certified canonical microsteps; a host may delay
+publication while their minimum observation data are prepared, but cannot skip
+or enlarge them. Transport is a transient *presentation of the adjacent path
+already travelled*, so it never changes $\theta_\star$ (invariant 2), and the
+Model supplies only endpoint/correspondence data for that residual effect — the
+Visualization owns any morph state (invariant 7).
 
 Notation. $\langle\cdot,\cdot\rangle$ Euclidean inner product;
 $\lVert v\rVert_g=\sqrt{v^\top g\,v}$; $\nabla A,\nabla^2A$ gradient and Hessian;
@@ -912,7 +925,8 @@ sea-level, climate, and routing summaries have separate immutable keys and byte
 ceilings. Farthest-first eviction, cancellation, or a smaller cache may repeat
 work but cannot change a settled result. There is no authoritative sub-bucket
 world state: unconsumed travel and numeric remainder belong to the Traveler
-commit policy, and the world changes only when §8 certifies a new address.
+credit policy, and the world changes only when §8 atomically publishes a
+certified address and its direct observation set.
 
 ---
 
@@ -1051,9 +1065,10 @@ bounds, predicted moment changes, and stable mode ids. A Traveler may select one
 An optional deterministic policy may select the lowest certified objective with
 mode-id tie breaks and hysteresis, but if separated candidates remain within the
 ambiguity tolerance it returns `AmbiguousModes` rather than silently averaging
-them. Once selected, §8 follows one Fisher-geometric target. This bounded atlas
-preserves V3's fixed vocabulary and convex kernel; it is not the Loom's open-ended
-typed rewrite and path search.
+them. Once selected, §8 follows one Fisher-geometric target through a sequence of
+small certified points; the target is not itself a permission to jump. This
+bounded atlas preserves V3's fixed vocabulary and convex kernel; it is not the
+Loom's open-ended typed rewrite and path search.
 
 A chart/Attractor pair is admitted only when the enclosed cluster center belongs
 to that chart's destination core; otherwise it is reported incompatible rather
@@ -1063,10 +1078,12 @@ than pulling a corridor toward a center it cannot contain.
 
 ## 8. Egress dynamics
 
-Egress is a single Resonance- and travel-gated step from the current coordinate
-$\theta_\star$ toward one selected reconciled target $\theta^{+}$ of §7. The
-Model proposes and certifies the information-geometric step; the Traveler owns
-the travel credit and mode-selection policy.
+Egress is a Resonance- and travel-gated **sequence of small canonical steps**
+from the current coordinate $\theta_\star$ toward one selected reconciled target
+$\theta^{+}$ of §7. The Model proposes and certifies each
+information-geometric microstep; the Traveler owns the travel credit and
+mode-selection policy. A distant target is never permission to publish one
+distant endpoint and ask the Visualization to invent the intervening experience.
 
 ### 8.1 The step direction
 
@@ -1095,6 +1112,12 @@ $\mu^+$ is its minimizer, its value along this segment is non-increasing before
 quantization. This replaces the earlier natural-coordinate step and fixes the
 monotonicity contract rather than merely changing its sign.
 
+The curve defines a route, not a crossfade coordinate. After every successful
+publication the Model reconciles again from the newly committed point, so a long
+Egress may bend as the local geometry, support, or active Yearnings change. Every
+intermediate $\hat\theta_k$ is a complete shareable Model State whose
+Realization can be queried and captured directly.
+
 ### 8.2 Computing $\nabla A^*$ and the solve
 
 Inverting $\mu=\nabla A(\theta)$ and evaluating arclength have no closed form for
@@ -1116,7 +1139,7 @@ so fixed-order preconditioned CG is $O(Rk)$ per metvec and never forms a dense
 Hessian. Near the safe-set boundary, interval residuals may force the slower
 canonical factorization path named in the manifest.
 
-### 8.3 Resonance- and travel-gated step (Traveler policy)
+### 8.3 Resonance- and travel-gated canonical microsteps
 
 The Traveler accumulates **credited spherical path arclength** $\Delta\ell_W$ in
 fixed-point millimetres from the actual body-frame path sampled at the fixed
@@ -1140,9 +1163,65 @@ remainder, selected mode, and Hold activation snapshots are replay inputs. Fixed
 cadence plus the carried integer remainder makes the result independent of frame
 subdivision. Zero credited travel or zero Resonance gives exactly zero Egress.
 
-Every permanent commit runs the frozen Canonical solve even if Interactive math
-already previewed a direction. It produces an interval enclosure for every
-component of $\theta(\alpha)$. A new $\hat\theta$ is committed only if every
+$\Delta s$ is accumulated progress toward the target, not permission to spend it
+in one visible jump. One coordinate-changing step additionally satisfies the
+manifest Fisher cap $L(\alpha)\le\varepsilon_P$ and a **direct-step continuity
+certificate** at the Traveler's canonical World Space address.
+
+For that certificate the Model constructs a versioned **Egress witness set**
+$X_E(x_\star,t)$. It is a fixed multiscale set of surface, altitude, and
+ground-contact samples covering the **Impression horizon**
+$H_E(x_\star)$—the spherical/altitude neighborhood in which inspection,
+interaction, and Impression capture are permitted—plus a sparse wider context.
+Its cells, levels, time keys, and sample order depend only on the Model manifest
+and canonical Traveler state, never on a camera, viewport, resident tiles,
+hardware tier, frame rate, or Visualization.
+
+Let $E(\theta;X_E,t)$ be the normalized vector of continuous Canonical fields,
+fuzzy memberships, post-inhibition living/biome measures, lineage traits, and
+classifier/topology margins on the witness set. For an actual quantized candidate
+$\hat\theta'$, define
+
+$$
+D_E(\hat\theta_\star,\hat\theta';x_\star,t)=
+\left\|W_E\left(E(\hat\theta';X_E,t)-
+E(\hat\theta_\star;X_E,t)\right)\right\|_\infty,
+$$
+
+where $W_E$ contains frozen unit/perceptual normalizations and the difference
+includes every Canonical query and quantization error bound. Let
+$D_{\mathrm{contact}}$ likewise bound normalized height, surface-normal, and
+collision-class change over the ground-contact stencil. The candidate is
+admissible only if
+
+$$
+L(\alpha)\le\varepsilon_P,
+\qquad D_E\le\varepsilon_E,
+\qquad D_{\mathrm{contact}}\le\varepsilon_C,
+$$
+
+and the complete ordered set of coast, river, classifier, lineage-occupancy, and
+canonical-entity changes inside $H_E$ fits the small typed count/byte turnover
+budget $N_E$. A persistent common slot changing its state-local manifestation
+does not consume the unmatched-identity budget; a birth, death, or topology break
+does. The limits are perceptually calibrated and then frozen in the Model's
+versioned Egress capability profile. The Traveler's rate policy and a
+Visualization cannot relax them.
+
+The Canonical selector tests a fixed descending dyadic sequence of mixture-curve
+fractions no larger than both $\Delta s$ and $\varepsilon_P$, solves and rounds
+each to Q24, and evaluates these limits on the resulting coordinate. It chooses
+the largest admissible distinct cell. Thus faster travel can request or fund
+microsteps more often but cannot merge them into a larger change. Some discrete
+boundary cannot be made continuous by subdivision; the turnover budget instead
+isolates it. If even the smallest distinct improving cell violates a limit, the
+result is `ContinuityLimited` at this place/time rather than an instruction for
+the Visualization to blend an arbitrary discontinuity.
+
+Every prepared coordinate-changing step runs the frozen Canonical solve even if
+Interactive math already previewed a direction. It produces an interval
+enclosure for every component of $\theta(\alpha)$. A new $\hat\theta$ is
+eligible only if every
 enclosure lies wholly inside one Q24 rounding cell and its decoded mean remains
 inside both the safe set and selected corridor. Q24 rounding cells are half-open
 under the frozen ties-toward-$+\infty$ rule of §2.2; an exact rational equality certificate at a
@@ -1153,9 +1232,9 @@ the deterministic cold refinement schedule. Exhausting the cap returns
 and unconsumed travel credit remain unchanged.
 
 A same-cell completion consumes no credit, so subquantum walking accumulates
-until a distinct address can be certified. A shortened monotone step consumes
-only the exact fixed-point credit used by that step and carries the conversion
-remainder. A `Pending` continuation freezes its original intent digest, input
+until a distinct address can be certified. A shortened monotone microstep
+consumes only the exact fixed-point credit used by that step and carries the
+conversion remainder. A `Pending` continuation freezes its original intent digest, input
 snapshot, and offered credit. Its extended snapshot digest also includes $M$,
 $\hat\theta_\star$, canonical position/time, the support dependency key, and a
 monotone navigation-sequence number. Distance walked later accumulates separately and cannot alter
@@ -1165,12 +1244,45 @@ continuation: it releases the offered credit back into the same-digest active
 accumulator, and a fresh solve is attempted only after new credited distance is
 added (or the digest changes, which discards it). This avoids both consuming
 subquantum motion and indefinitely blocking later credit behind an unresolvable
-snapshot. Only a distinct successful commit consumes credit; any later-credit
-bucket is then solved afresh from the new coordinate. There is no
-platform-dependent "nearest" commit. Continuation results are consumed in
+snapshot. Only a distinct successfully published microstep consumes credit; any
+later-credit bucket is then solved afresh from the new coordinate. There is no
+platform-dependent "nearest" microstep. Continuation results are consumed in
 navigation-sequence order, so later movement cannot race a stale support snapshot.
 
-### 8.4 Reachability and settling
+### 8.4 Direct preparation and atomic publication
+
+A successful solve returns a **prepared Egress step**, not a coordinate that may
+become authoritative while its neighborhood still displays another one. The
+prepared result binds the old/new coordinates, intent and navigation sequence,
+Traveler position, exact layer time keys, continuity certificate, dependency
+root, and an **Egress observation set** containing the minimum Canonical terrain,
+contact, semantic cells, and entities required to present $H_E$ from the new
+point. At most the current and one prepared-next state may be resident for this
+purpose.
+
+The host atomically publishes the new Traveler coordinate, collision generation,
+interactive presentation generation, picking generation, and Impression
+generation only when that observation set is `Complete`. Before publication the
+old point remains both canonical and displayed; afterward every inspectable or
+capturable Model-looking sample in $H_E$ comes from the new point. If position,
+time keys, intent digest, or the current coordinate changes first, the prepared
+step is stale and is discarded or recomputed. Readiness can delay wall-clock
+progress, but it cannot change the prepared coordinate, skip a microstep, queue a
+second prepared coordinate, or change Reachable Possibility.
+
+Higher presentation LOD may refine after publication, but each refinement is
+tagged with the published coordinate and dependency root. Missing current-point
+detail may use a visibly non-world placeholder; prior-point terrain, organisms,
+or other semantic content cannot fill the aperture as though it were current.
+
+No presentation blend has to finish before the next step. Once a step is
+published, a new one may be prepared from it immediately. A slow host applies
+backpressure before accepting another navigation sequence rather than publishing
+canonical state ahead of what it can present. This makes sustained Egress a
+succession of directly represented Possibility points rather than one endpoint
+hidden behind a long Visualization transition.
+
+### 8.5 Reachability and settling
 
 Integrating §8.3 from $\theta_0$ produces an Egress path that stays in the selected
 safe transition corridor and moves only where $\rho>0$; its image over all admissible Yearning schedules is
@@ -1178,8 +1290,8 @@ Reachable Possibility (§2.6). Reachability depends only on Model quantities
 ($A$, $g$, certified regime candidates, and Canonical $\rho$) plus explicit
 Traveler policy — never on Visualization readiness (invariant 12). The
 pre-quantization §7 objective is non-increasing along the mixture segment. A
-commit is accepted only when interval evaluation proves the quantized endpoint
-does not increase it at all; otherwise the step is shortened or remains
+microstep is eligible only when interval evaluation proves the quantized endpoint
+does not increase it at all; otherwise it is shortened or remains
 unresolved. This is a per-tick statement: the KL
 proximal term is recentered at the next committed state, so V3 does not claim one
 unchanging global Lyapunov objective across an entire expedition.
@@ -1206,10 +1318,10 @@ A_{\mathrm{cap}}(r)=2\pi R_P^2\big(1-\cos(r/R_P)\big),
 $$
 
 with $0<r_n<\pi R_P$. It is a spatial ecology average, not a susceptibility. Every
-use that can change a commit, including the smooth rate multiplier, uses the same
-portable fixed-cell quadrature and canonical time policy; resident tiles and
+use that can change a prepared microstep, including the smooth rate multiplier,
+uses the same portable fixed-cell quadrature and canonical time policy; resident tiles and
 resource tier may supply only a UI preview. The result includes quadrature and
-field error bounds, and an unresolved support interval prevents a commit.
+field error bounds, and an unresolved support interval prevents preparation.
 
 **Alignment** — this is the genuinely new, exponential-family part. It reports
 whether the *net requested move* is one the law can actually make, and whether the
@@ -1280,16 +1392,18 @@ specific to V3's law geometry.
 
 ---
 
-## 10. Continuity as unbalanced optimal transport (the "drift")
+## 10. Residual continuity as unbalanced optimal transport (the "drift")
 
-This is the second, distinct geometry of V3. Egress changes the world-law; the
-realized world must transition without a global reload. V3 does not merely *report*
-the coming change (Option 1's sensitivity descriptor) and does not only *lag* the
-coordinate (Option 2's crossfade). For the layers where content is a genuine
-spatial mass distribution — the **living and biome measures** — it **moves the
-content**: the transition follows a geodesic of **unbalanced optimal transport**,
-so forests spread and ranges migrate across World Space and blooms and extinctions
-happen in place.
+This is the second, distinct geometry of V3, but it is not the primary mechanism
+that makes ordinary Egress legible. Section 8 already constrains Egress to small
+complete worlds and publishes the new Impression horizon directly. Optimal
+transport is an optional residual treatment between two **adjacent published
+points**, used only where content is not inspectable or capturable. For the
+layers where content is a genuine spatial mass distribution — the **living and
+biome measures** — it can still move content along a geodesic of **unbalanced
+optimal transport**, so forests spread and ranges migrate across World Space and
+blooms and extinctions happen in place. The Visualization is never asked to use
+that motion to conceal a large canonical jump.
 
 ### 10.1 Why unbalanced
 
@@ -1317,8 +1431,9 @@ The profile freezes one WFR/HK normalization and its derived
 $d_{\mathrm{cut}}(\delta_W)$ table. The length-scale $\delta_W$ sets the
 crossover: below that normalization-specific cutoff transport is favored; beyond
 it, destruction and recreation are favored over implausibly long motion. No
-normalization-independent $\pi\delta_W$ formula is assumed. This is exactly the Continuity requirement — near-field content
-slides smoothly, distant content converges in place — and $\delta_W$ is a physical
+normalization-independent $\pi\delta_W$ formula is assumed. This makes WFR a
+useful residual continuity effect when matched living content would benefit from
+visible migration rather than direct replacement, and $\delta_W$ is a physical
 game-feel dial. (A clarification the theory forces: the "Fisher–Rao" *inside* WFR
 is the Hellinger metric on square-roots of spatial mass — a different object from
 the information metric $g=\nabla^2A$ of §5, which lives on the compact coordinate.
@@ -1340,8 +1455,8 @@ latter.)
   separable component of a general migrating WFR geodesic. Where a non-Gaussian biome
   boundary must reshape, an **unbalanced Sinkhorn / scaling iteration** at a
   fixed work cap supplies a bounded presentation approximation. This is
-  the layer where V3's "content physically moves" claim is real, and it is the
-  living heart of the game.
+  the layer where V3's residual "content physically moves" claim is real;
+  direct canonical succession remains the ordinary Egress path.
 - **Abiotic primitive fields** use exact Bures--Wasserstein displacement on
   shared commuting spectral blocks and explicitly bounded finite SPD matrix
   blocks. A shared diagonal isotropic harmonic block uses
@@ -1355,50 +1470,61 @@ latter.)
   roughness, anisotropy, and level — *not* rigid horizontal migration of a ridge.
   Genuine horizontal migration of an abiotic feature would need optimal transport
   of elevation as a spatial mass (not closed-form); V3 does not claim it on the
-  fast path and does not need it, because the "large changes appear in the
-  distance and resolve on approach" experience comes from the streaming annulus
-  (§10.3), where the far field is realized directly at the new law.
+  fast path and does not need it: §8's direct-step certificate already bounds
+  the abiotic change that one Egress publication may expose near the Traveler.
 
-### 10.3 The streaming annulus and the Model/Visualization split
+### 10.3 The coherence aperture and optional streaming annulus
 
-The transition is computed only in the geodesic annulus
-$r_n\le d_{R_P}(x,x_\star)\le r_f<\pi R_P$ between the pinned near zone and resolved
-far zone. The manifest caps the annulus level, active cells, living measures,
-iterations, and two endpoint buffers, so the actual bound is $O(B_{\max})$ with
-fixed memory, not merely an unspecified $O(\text{band})$. Near the Traveler the
-transport rate is zero; the far field realizes directly at the newest canonical
-$\hat\theta_\star$; the band is mid-transport. Large changes therefore appear
-first in the distance and resolve on approach.
+Let $r_E$ bound §8's Impression horizon and choose
+$r_E\le r_n<r_f<\pi R_P$. The **coherence aperture**
+$d_{R_P}(x,x_\star)<r_n$ is always presented directly from the single published
+$\hat\theta_\star$. It contains the complete Impression horizon, ground-contact
+stencil, and interactive near field. Model-looking content there cannot be a
+blend, retained tile, or simulated continuation from another Possibility point.
+Collision, movement, inspection, picking, and Impression confirmation consume
+the same coordinate and exact layer time keys as the presentation generation.
 
-Both endpoints are evaluated at the same canonical Model time/key $t_c$; ordinary
-temporal evolution is a separate update and is never hidden inside the morph.
-The **Model supplies continuity information** — canonical endpoint measures, the WFR
-length-scale $\delta_W$, the commuting/matrix Bures descriptors and heuristic
-spectral parameters for abiotic fields, and the
-grow/fade rates — while the **Visualization owns the transient morph state and
-performs the blend** (invariant 7; the conceptual model assigns boundary blending
-to the Visualization). The morph is presentation-grade and discarded once the new
-$\hat\theta$ tiles are resident; history lives entirely here, and the canonical
-coordinate is always the single $\theta_\star$.
+Outside that aperture a Visualization may compute a residual transition only in
+the geodesic annulus
+$r_n\le d_{R_P}(x,x_\star)\le r_f$. The far field realizes directly at the newest
+canonical point. The annulus may briefly apply WFR/Bures treatment between the
+immediately previous and current published microsteps; because §8 bounded that
+pair, it never has to reconcile endpoints that were too far apart for direct
+presentation. The manifest caps the annulus level, active cells, living measures,
+iterations, duration, and two endpoint buffers, so the actual bound is
+$O(B_{\max})$ with fixed memory, not merely an unspecified $O(\text{band})$.
+Direct replacement is always a valid fallback and is the preferred path when it
+already looks continuous.
 
-**Interrupted transitions are explicitly rebased.** Canonical commits carry a
-monotone sequence number. If commit $q_2$ arrives while the presentation is still
-morphing $q_0\to q_1$, the Visualization samples its currently displayed annulus
-at the next fixed presentation tick, uses that measure and those band amplitudes
-as the new transient source, targets $q_2$, and discards the superseded endpoint.
-Living mass/source terms and shared-slot correspondence are rebased together;
-abiotic spectra start from their current interpolated amplitudes. Repeated commits
-coalesce in sequence order and never allocate a third endpoint or extend
-canonical Egress. If the bounded transport path is unavailable, Visualization may
-fall back to reaction-only grow/fade and phase-locked crossfade; it cannot delay or
-change the Model State.
+Both endpoints are evaluated at the same canonical Model time/key $t_c$;
+ordinary temporal evolution is a separate update and is never hidden inside the
+morph. The **Model supplies continuity information** — canonical endpoint
+measures, source-state tags and common-slot correspondence, the WFR length-scale
+$\delta_W$, commuting/matrix Bures descriptors, bounded heuristic spectral
+parameters, and grow/fade rates — while the **Visualization owns the optional
+transient morph state** (invariant 7). A mixed annulus sample is explicitly
+noninteractive and noncapturable. As the Traveler moves, current-point content
+must be ready before that sample enters the coherence aperture; otherwise the
+Visualization uses a clearly non-world placeholder rather than old semantic
+content.
 
-An Impression captured
-mid-transition therefore always samples the *canonical* realization
-$\mathcal W(M,\hat\theta_\star,\hat x,t)$, never the transient transport buffer. A
-displayed organism maps to the canonical entity with the same common slot id; if
-that slot is absent at the canonical endpoint, capture is refused rather than
-silently changing the subject.
+**Interrupted residual transitions are discarded, not promoted.** Canonical
+microsteps carry a monotone sequence number. If $q_2$ is published while an
+optional $q_0\to q_1$ annulus effect remains, that effect is dropped and any new
+effect starts from the exact $q_1$ realization toward adjacent $q_2$. A
+Visualization may choose direct $q_2$ instead. It may not sample a synthetic
+mixture as the next source, coalesce several microsteps into one presentation
+transition, allocate a third endpoint, or delay/change Canonical Egress based on
+morph readiness.
+
+An Impression made during sustained Egress therefore samples the same directly
+displayed realization
+$\mathcal W(M,\hat\theta_\star,\hat x,t)$ that the Traveler selected. There is no
+ordinary mid-transition interval in the Impression horizon and no fading-slot
+exception that records a subject different from the one shown. If exceptional
+resource loss makes the aperture incomplete, capture at the affected address is
+deferred until current-point content is restored; it never substitutes the
+transient annulus buffer.
 
 ---
 
@@ -1422,6 +1548,18 @@ and moment-ledger results. A thin classifier stores the measured Canonical value
 and margin rather than relying on a reclassified low-precision sample. A
 compatible Model re-derives the law and canonical subject from the exact sphere,
 time, and slot address; a Visualization may depict it differently.
+
+Every semantic presentation sample carries its source coordinate and dependency
+key. During ordinary Egress, Impression creation is eligible at every published
+microstep because §8 atomically installs the coordinate and its complete
+Impression-horizon observation set; ordinary Canonical confirmation may still be
+`Pending` as described above. The displayed subject, Canonical lookup, and record
+therefore agree on one $\hat\theta$ and exact time key. A source-tagged
+annulus blend from §10 is not eligible for picking or capture; it must first be
+replaced by the current direct Realization as the coherence aperture reaches it.
+This restriction concerns semantic Model content, not image-space antialiasing,
+exposure, motion blur, or other effects that cannot introduce an old-world
+subject or attribute value.
 
 ### 11.2 Attractors as normalized, separate clusters
 
@@ -1508,7 +1646,9 @@ $$
 
 adjusting rates without identifying the spaces. A World Space destination is
 interpreted only with its associated target Model State and chart revision.
-Exactness depends on the Attractor's certified precision.
+Exactness depends on the Attractor's certified precision. The controller changes
+how quickly microsteps are funded; it cannot skip the §8.3 continuity envelope
+or publish the exact target as one ordinary-Egress jump.
 
 ---
 
@@ -1526,7 +1666,8 @@ V3 separates four contracts rather than calling every repeatable hash
 2. **Canonical Model operations.** The law/dual/metric solve, normalized Attractor
    clustering, regime ranking, reconciliation, moment ledger, spherical fields, sea level, drainage topology,
    climate forcing, canonical candidates/entities, support quadrature, Resonance,
-   and every Egress commit are bit-identical on native and wasm. The operation
+   every direct-step certificate, Egress observation set, and prepared coordinate
+   are bit-identical on native and wasm. The operation
    manifest freezes reduction trees, integer widths and overflow behavior, FMA
    contraction, subnormal policy, conversions, intermediate rounding, portable
    `exp`/`log`/`sqrt`/trigonometric tables, CG/preconditioner order, interval
@@ -1534,21 +1675,23 @@ V3 separates four contracts rather than calling every repeatable hash
    insufficient. A permanent result is emitted only when its error/quantization
    enclosure proves the declared result.
 3. **Interactive and Visualization approximation.** Preview fields, fewer bands,
-   resident-tile Resonance display, decorative organisms, Bures/WFR/Sinkhorn
-   morphs, shaders, and live simulation may differ by platform or tier. They never
-   choose a committed address, canonical topology/entity, Impression value, Scope
-   statistic, or Reachability result.
+   resident-tile Resonance display, decorative organisms, out-of-aperture
+   Bures/WFR/Sinkhorn morphs, shaders, and live simulation may differ by platform
+   or tier. They never choose a committed address, enter the coherence aperture
+   with cross-state semantic content, or choose a canonical topology/entity,
+   Impression value, Scope statistic, or Reachability result.
 4. **Settled schedule independence.** A completed snapshot is independent of
    scheduler, worker count, budget scale, cancellation, cache capacity, resource
-   tier, and frame subdivision. Different execution choices may change completion
-   latency, but never a continuation's frozen inputs, credit, or eventual result.
+   tier, and frame subdivision. Different execution choices may change preparation
+   or publication latency, but never a continuation's frozen inputs, credit,
+   microstep sequence, direct observation contents, or eventual result.
 
 Bounded operations return `Complete`, `Pending { continuation }`, `Partial {
 bounds }` only where the API declares partial semantics useful, or `Unresolved {
-reason }`. A Canonical Egress commit, entity identity, or Impression confirmation
-is all-or-nothing: `Partial` never crosses those boundaries, and `Unresolved`
-retains the prior state. Presentation continuity may degrade without changing the
-result.
+reason }`. A prepared Egress step, its atomic publication, an entity identity, or
+an Impression confirmation is all-or-nothing: `Partial` never crosses those
+boundaries, and `Unresolved` retains the prior state. Presentation continuity may
+degrade without changing the result.
 
 Versioning is split by meaning:
 
@@ -1561,8 +1704,12 @@ Versioning is split by meaning:
   upstream revision closure;
 - optional derived **capability schemas** may advance without changing old
   results when they consume only existing canonical channels;
-- Traveler/navigation policy, record format, Build format, and Visualization each
-  have separate versions.
+- the Model's **Egress capability identity** covers the Impression horizon,
+  witness pattern, microstep/turnover limits, direct observation profile, and
+  atomic publication contract; changing it changes certified microstep sequences
+  and is not a Visualization option; and
+- Traveler policy (rate, cadence, mode selection, and credit accounting), record
+  format, Build format, and Visualization each have separate versions.
 
 An Impression stores every consumed identity. A changed identity is rejected or
 handled by an explicit migration that creates a new Impression; it is never
@@ -1575,11 +1722,12 @@ silently projected or reinterpreted.
 No timing in this proposal is evidence. Let $k\le48$, $R\le256$, at most
 $K_{\mathrm{nav}}$ combined regime/Attractor candidates,
 $N_c=12\cdot4^{L_c}$ canonical census cells, and
-$B_{\max}$ resident transition cells. Matrix-free law evaluation is plausibly
-$O(Rk)$ per metvec, but a navigation commit includes several Newton/CG solves,
-mixture-curve quadrature, support quadrature, interval propagation, and sometimes
-the cold enclosure path. Spherical realization also adds fixed $O(N_c)$ global
-closures. Those costs must be measured together.
+$B_{\max}$ resident residual-transition cells. Matrix-free law evaluation is
+plausibly $O(Rk)$ per metvec, but a prepared microstep includes several Newton/CG
+solves, mixture-curve and support quadrature, witness evaluation, complete bounded
+structural-event enumeration, interval propagation, and sometimes the cold
+enclosure path. Its Egress observation set also incurs spherical realization and
+fixed $O(N_c)$ global closures. Those costs must be measured together.
 
 One committed native/wasm ledger reports cold and warm latency, allocation, peak
 scratch, completion rate, and error/calibration rate for:
@@ -1587,25 +1735,28 @@ scratch, completion rate, and error/calibration rate for:
 | Ledger row | Required contents |
 |---|---|
 | Package/startup | bank, regime atlas, sphere tables, portable math tables, decode, peak duplicate memory |
-| Navigation | every candidate-mode reconciliation, dual inversion, CG/residual history, mixture arclength, enclosure refinements, commit/no-commit result |
+| Navigation | every candidate-mode reconciliation, dual inversion, CG/residual history, mixture arclength, dyadic microstep candidates, witness bounds, structural turnover, enclosure refinements, prepared/no-step result |
 | Canonical support and Scope | spherical-cap quadrature, applicability, moment-ledger queries, bounds, zero-population cases |
 | Cold spherical state | sea level, coarse drainage, cycle climate, $O(N_cR)$ per responsibility-scaling sweep plus certified fallback, global entity/quota summaries, simultaneous nonlinear moment closure |
 | Visible realization | invalidated cells, all dependency layers, topology/entities, native and wasm throughput |
-| Continuity | WFR/Bures buffers, optional coarse Sinkhorn, rapid rebase/coalescing, degraded fallback |
+| Direct publication | current/next Impression-horizon observation sets, dependency validation, generation switch, stale-step cancellation |
+| Residual continuity | out-of-aperture WFR/Bures buffers, optional coarse Sinkhorn, interruption discard, direct fallback |
 | Impression | cold Canonical confirmation of fields, subject, time, statistics, and optional Build anchor |
-| Sustained travel | long/fast/turning/revisiting paths, multiple Yearnings, cache plateau, two endpoint buffers, cancellation and tier variants |
+| Sustained travel | long/fast/turning/revisiting paths, multiple Yearnings, deterministic microstep sequence, capture fidelity, current/prepared byte plateau, cancellation and tier variants |
 
 Before benchmark results or held-out/playtest labels are opened, a release
 candidate freezes a gate manifest naming native/browser machines, corpora,
 latency percentiles, completion rates, byte ceilings, and quality thresholds.
 They cannot be relaxed after observing results. The first profile starts with:
 
-1. the math spike ($k\le48,R\le256$) produces bit-identical native/wasm commits,
+1. the math spike ($k\le48,R\le256$) produces bit-identical native/wasm
+   microstep sequences and direct-step certificates,
    including adversarial quantization boundaries, and at least 99% of the frozen
    ordinary-intent corpus completes within the predeclared 10 Hz navigation budget;
 2. the spherical spike passes seams, poles, antipodes, common-innovation
    correspondence, finite water/drainage, bounded ecology, schema-wide moment
-   bounds, entities, and interrupted-transition tests without a global
+   bounds, entities, atomic publication, and interrupted residual-transition
+   tests without a global
    blank/reload, with at least 99% **end-to-end Canonical completion** on the
    frozen ordinary spherical corpus (not merely completion of the math solve);
 3. every steerable statistic satisfies
@@ -1613,15 +1764,17 @@ They cannot be relaxed after observing results. The first profile starts with:
    and blinded players identify Accentuate, complement Repress, activation Hold,
    conflict, and mode choice at the predeclared rate; and
 4. cold/warm sustained travel reaches fixed byte ceilings on native and browser,
-   with no latency hidden by frequent `Pending`/`Unresolved` or by incorrect
-   visible prevalence.
+   with no latency hidden by frequent `Pending`/`Unresolved`, by
+   `ContinuityLimited` stalls, or by incorrect visible prevalence; every
+   Impression-horizon semantic sample and successful Impression agrees with the
+   one atomically published coordinate and time key.
 
 All solver iterations, census levels, quadrature points, candidate modes,
-resident cells, endpoint buffers, and continuation bytes are hard caps in the
-manifest. Work does not grow with *explored history*, but cold work does grow with
-the chosen fixed census and visible refinement. Until these gates pass, V3 is a
-research proposal with a credible complexity shape, not a demonstrated real-time
-engine.
+witness samples, structural events, resident cells, prepared/endpoint buffers,
+and continuation bytes are hard caps in the manifest. Work does not grow with
+*explored history*, but cold work does grow with the chosen fixed census and
+visible refinement. Until these gates pass, V3 is a research proposal with a
+credible complexity shape, not a demonstrated real-time engine.
 
 ---
 
@@ -1680,6 +1833,36 @@ pub enum AtomicCanonical<T> {
     Unresolved(UnresolvedReason),
 }
 
+/// Bounded proof that two adjacent points may be presented directly.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct DirectStepCertificate {
+    from: Coord,
+    to: Coord,
+    horizon: SphereBounds,
+    continuous_bounds: ErrorBounds,
+    structural_events: Vec<StructuralEvent>,
+    provenance: DepKey,
+}
+
+/// Minimum Canonical content switched with the Traveler's coordinate.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct EgressObservationSet {
+    state: Coord,
+    horizon: SphereBounds,
+    time: ModelTime,
+    cells: Vec<CanonicalObservationCell>,
+    entities: Vec<CanonicalEntity>,
+    provenance: DepKey,
+}
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct PreparedEgressStep {
+    next: Coord,
+    certificate: DirectStepCertificate,
+    observation: EgressObservationSet,
+    consumed_credit: TravelCredit,
+}
+
 pub trait Model {
     fn law(&self, theta: Coord) -> Canonical<LawEval>; // A, grad A, metvec + bounds
     fn project_mean(&self, mu: InteriorMeansQ) -> Canonical<SafeMeansQ>;
@@ -1691,7 +1874,7 @@ pub trait Model {
     fn dep_key(&self, theta: Coord, cell: SphereCell, time: ModelTime,
                layer: Layer) -> u64;
     fn resonance(&self, request: ResonanceRequest) -> Canonical<Resonance>;
-    /// Endpoint/correspondence data only; Visualization owns and rebases morph state.
+    /// Optional out-of-aperture endpoint/correspondence data only.
     fn continuity(&self, old: Coord, new: Coord, time: ModelTime,
                   bounds: SphereBounds) -> Canonical<ContinuityDescriptor>;
 }
@@ -1700,9 +1883,10 @@ pub trait Model {
 pub fn reconcile_modes(m: &impl Model, request: ReconcileRequest)
     -> Canonical<Vec<ModeTarget>>;
 
-/// Commit only after mixture-path and Q24 enclosures select one portable cell.
-pub fn egress_commit(m: &impl Model, request: CommitRequest)
-    -> AtomicCanonical<Commit>;
+/// Prepare one bounded, directly displayable point; the host publishes all
+/// generations atomically after this returns Complete.
+pub fn egress_prepare(m: &impl Model, request: EgressRequest)
+    -> AtomicCanonical<PreparedEgressStep>;
 ```
 
 Suggested neutral crate split:
@@ -1711,8 +1895,8 @@ Suggested neutral crate split:
 world-model-v3-core   fixed point, intervals, hashes, sphere addresses, A/grad/Hessian-metvec
 world-model-v3-fields spherical modes/residuals, bounded hash-thinned ecology, physical closures, entities
 world-model-v3-ledger equal-area census, applicability, moment closure, Canonical estimators
-world-model-v3-nav    regime candidates, convex reconciliation, mixture Egress, clusters, Resonance
-world-model-v3-flow   WFR/Bures endpoint/correspondence data — no morph state
+world-model-v3-nav    reconciliation, mixture microsteps, witness certificates, Resonance
+world-model-v3-flow   optional out-of-aperture WFR/Bures descriptors — no morph state
 world-model-v3-api    capability and Realization contract types
 ```
 
@@ -1727,17 +1911,17 @@ adapters own executors, files, networking, storage, and rendering.
 | # | Invariant | How V3 satisfies it |
 |---|---|---|
 | 1 | One point in Possibility = one complete world | $\theta$ is one global world-law; $\mathcal W(M,\hat\theta,S_{R_P}^2,t)$ is one finite complete planet (§2, §6). |
-| 2 | One canonical point; nearby content keeps history | one committed $\hat\theta_\star$; common innovations couple nearby ground samples and bounded WFR history is transient Visualization state (§6.2, §10.3). |
+| 2 | One canonical point; nearby content keeps history | one published $\hat\theta_\star$ plus at most one nonauthoritative prepared microstep; common innovations couple nearby samples and optional WFR history stays outside the coherence aperture (§6.2, §8.4, §10.3). |
 | 3 | Possibility and World Space independent metrics | Fisher geometry on $\theta$ (§5, §8) vs. spherical arclength and geodesic transport (§2.3, §10, §11.4). |
 | 4 | Egress = Possibility, Exploration = World Space | distinct flows $\theta_\star$, $x_\star$ (§1, §8). |
-| 5 | Egress coupled to Exploration but owned by neither | a versioned Traveler policy converts accumulated fixed-point spherical path arclength to $\Delta s=\hat\beta\hat\rho\Delta\ell_W$ (§8.3). |
+| 5 | Egress coupled to Exploration but owned by neither | a versioned Traveler policy converts accumulated fixed-point spherical path arclength to $\Delta s=\hat\beta\hat\rho\Delta\ell_W$, then the Model emits bounded canonical microsteps (§8.3). |
 | 6 | Realization carries stable meaning | integer $\hat\theta$ + versioned observable schema $T$/$\mathcal W$ (§4, §12). |
-| 7 | Simulation belongs to Visualization | $\mathcal W$ yields fields/laws only; the Model supplies transport *information*, the Visualization owns the morph (§10.3). |
+| 7 | Simulation belongs to Visualization | $\mathcal W$ yields fields/laws and direct-step data only; a Visualization may own an optional residual morph outside the canonical interaction/capture aperture (§10.3). |
 | 8 | Identical Model inputs reproduce Realization | Canonical $\mathcal W(M,\hat\theta,x,t)$, topology, ledger, and entities are pure portable results or explicit unresolved statuses (§12). |
-| 9 | Impression addresses meaningful across Visualizations | the generation/law identity, spherical address/time, common slot/entity, schema values, and bounds are Canonical (§11.1). |
+| 9 | Impression addresses meaningful across Visualizations | atomic direct publication makes the displayed subject and the Canonical generation/law identity, spherical address/time, common slot/entity, schema values, and bounds agree (§8.4, §11.1). |
 | 10 | Yearnings weighted, order-independent | one-sided request groups reduce canonically; every selected regime/Attractor mode has one strictly convex mean-space minimizer (§7). |
 | 11 | Scope = prevalence, not spatial falloff | prevalence is a mean under a declared whole-sphere applicable measure and is checked by the finite moment ledger (§4, §6.3). |
-| 12 | Visualization does not change Reachable Possibility | Reachability uses Canonical regime ranking, law geometry, support quadrature, and Traveler policy; morph readiness never enters (§7–10). |
+| 12 | Visualization does not change Reachable Possibility | Reachability and the microstep sequence use Canonical regime ranking, law geometry, support/witness evaluation, and Traveler policy; host readiness may delay atomic publication but morph readiness never selects, enlarges, or skips a point (§7–10). |
 | 13 | Builds are optional Visualization content | a versioned semantic payload attaches in the canonical spherical frame but never enters $\theta$, $A$, $\mathcal W$, Scope, or Reachability (§11.3). |
 | 14 | Attractor evidence historical, abuse-resistant, removable | capped id-keyed records form normalized separate clusters; tombstones remove contributions and repeated evidence cannot overshoot (§11.2). |
 
@@ -1774,7 +1958,13 @@ adapters own executors, files, networking, storage, and rendering.
 - **Continuity risk / chaotic divergence between nearby states?** The
   law/coupled-representative split and common innovation localise it: nearby laws are $\mathrm{KL}$-close,
   the same modes/slots provide correspondence, named topology thresholds may
-  still diverge sharply, and $g$ reports susceptibility. (§2.1, §5, §6.2)
+  still diverge sharply, $g$ reports susceptibility, and the direct-step witness
+  and turnover certificate bounds what one published microstep may change near
+  the Traveler. (§2.1, §5, §6.2, §8.3)
+- **Why does an Impression match the Egress view?** The next coordinate and its
+  minimum Impression-horizon Realization publish atomically. Cross-state
+  transport is outside that horizon and cannot be picked or captured. (§8.4,
+  §10.3, §11.1)
 - **Which time belongs to the Model?** Integer epoch-relative orbital,
   illumination, tide, seasonal envelope, and phenology forcing; weather,
   behavior, growth history, and replay remain Visualization simulation. (§2.4)
@@ -1806,7 +1996,7 @@ neutral/platform crate boundaries with native/wasm verification. It changes the
 | Steering | Emphasize-first/Suppress-last blend + raw-bit sort | one-sided intent; separate bounded modes; unique convex target per selected mode |
 | Scope | not represented as global prevalence | a mean parameter verified against a finite applicable whole-sphere census |
 | Resonance | near-organism density/diversity gate | ecological support × law-susceptibility/agreement |
-| Continuity | per-region current/target lerp history | unbalanced-OT transport of living/biome mass; Bures spectral reshaping for abiotic |
+| Continuity | per-region current/target lerp history | direct canonical microsteps with local change/turnover certificates; optional out-of-aperture WFR/Bures polish |
 | Ecology | habitat-signature roster, ≤12 species | bounded logistic-normal activation over finite candidate/lineage slots + quota-checked marks |
 | Attractors | route/anchor weak steering | normalized separate clusters; evidence raises precision without overshooting centers |
 | Time / Builds | mostly presentation/runtime concerns | integer canonical forcing; versioned semantic Build attachment remains Visualization overlay |
@@ -1818,14 +2008,15 @@ procedural-planet map, and measures a pullback metric at realized probes. V3's
 address is a natural parameter, its metric is the Hessian identity
 $g=\nabla^2A=\operatorname{Cov}[T]$, its whole-sphere census consumes one bounded
 canonical quantization of that law's archetype responsibilities, and its twelve-patch equal-area hierarchy
-is neither Option 1's cube map nor its latent decoder. Option 2 remains distinct in
-its direct attribute chart and path-dependent spatial wake.
+is neither Option 1's cube map nor its latent decoder. Option 2 remains distinct
+in its direct attribute chart and lattice-adjacent direct-step contract.
 
 The load-bearing V3 combination is therefore: a coupled exponential family,
 natural/mean duality, Fisher/KL navigation, finite moment closure against the same
 law means, common-random-number spherical fields, bounded hash-thinned ecology,
-and WFR/Bures only for presentation continuity. Spherical geography strengthens
-the sampling measure; it does not replace those commitments.
+canonical microsteps with an Impression-horizon witness contract, and WFR/Bures
+only for residual presentation continuity. Spherical geography strengthens the
+sampling measure; it does not replace those commitments.
 
 **Contrast with the World Loom.** The World Loom
 ([`new-world-model-option-4.md`](new-world-model-option-4.md)) is the proposal V3
@@ -1838,8 +2029,8 @@ worth stating exactly.
 | Coordinate | a typed causal-constitution *program packet* (variable size, Merkle-rooted, extensible) | a compact fixed-point *vector* $\hat\theta$ (~40 dims, one global address) |
 | Validity | by typed *compilation* + numeric feasibility certificates | membership in the safe convex support of one free energy $A$ |
 | Navigation metric | multiscale balanced/unbalanced transport + rewrite lengths + directed Finsler/control length | algebraic Fisher identity $g=\nabla^2A=\operatorname{Cov}[T]$; no transport navigation solve |
-| Egress | JKO-inspired proximal probes, bounded active-set/mode and rewrite path search | bounded fixed regime candidates; one convex target and numerically certified mixture geodesic per selected mode |
-| Role of optimal transport | **the navigation mechanism** (decides which world is reached) | **continuity presentation only** (transient, discarded, never authoritative) |
+| Egress | JKO-inspired proximal probes, bounded active-set/mode and rewrite path search | bounded fixed regime candidates; one convex target exposed as continuity-certified canonical mixture-geodesic microsteps |
+| Role of optimal transport | **the navigation mechanism** (decides which world is reached) | **optional residual continuity only** outside the Impression horizon (transient, discarded, never authoritative) |
 | What it optimizes for | extensible typed causal/relational structure with explicit structural paths | compact, identity-checkable navigation of a *fixed* statistical vocabulary |
 
 Neither dominates. V3 cannot add a sufficient statistic or independent physics
@@ -1895,24 +2086,30 @@ of the design each threatens.
    prevents known separated modes from being averaged, but it cannot express an
    unforeseen regime. Frequent `AmbiguousModes`, unstable mode hysteresis, or
    semantically bland within-mode compromises would fail the steering gate.
-6. **Portable commits require a substantial numeric kernel.** Softmax/dual
+6. **Portable microsteps require a substantial numeric kernel.** Softmax/dual
    inversion, CG, arclength quadrature, interval rounding, spherical tables,
-   moment closure, and adversarial Q24 boundaries all need native/wasm parity.
+   witness evaluation, structural-event enumeration, moment closure, and
+   adversarial Q24 boundaries all need native/wasm parity.
    Fail-closed `Pending`/`Unresolved` protects identity but can still make travel
    unplayable; same-cell credit retention fixes ordinary subquantum progress but
-   does not prove enclosure liveness under every adversarial input. The completion
-   rate and latency must be judged together.
+   does not prove enclosure liveness under every adversarial input. A direction
+   can also be genuinely `ContinuityLimited` if the Q24 lattice is too coarse to
+   isolate a local topology event. Completion, stall rate, and latency must be
+   judged together.
 7. **The finite planet introduces cold global work and broad invalidation.** A new
    coordinate may require census totals, sea level, drainage, cycle climate, and
    moment closure before local Canonical queries settle. Cache keys include the
-   whole coordinate, so continuous Egress may regenerate many visible cells even
-   though common innovation preserves correspondence.
-8. **Continuity remains presentation, not physical history.** WFR genuinely moves
-   living measure in the resident annulus, but commuting/matrix Bures blocks
-   and heuristic abiotic spectral blends reshape rather
-   than horizontally transports a ridge. Rapid rebasing, cache eviction, and
-   topology birth/death can still produce artifacts. The fixed two-endpoint cap
-   contains memory; it does not prove visual quality.
+   whole coordinate, so microstep Egress may regenerate many visible cells and
+   its complete Impression-horizon observation set may apply backpressure even
+   though common innovation preserves correspondence. Smaller visible changes
+   do not automatically mean lower generation cost.
+8. **Residual continuity remains presentation, not physical history.** WFR
+   genuinely moves living measure in the noninteractive resident annulus, but
+   commuting/matrix Bures blocks and heuristic abiotic spectral blends reshape
+   rather than horizontally transport a ridge. Interrupted effects are dropped,
+   cache eviction can reveal direct replacements, and topology birth/death remains
+   discrete. The microstep envelope and fixed two-endpoint cap reduce the burden;
+   they do not prove visual quality.
 9. **The spherical basis and chart are new trusted surfaces.** Equal-area cell
    claims, seam transforms, pole/antipode rules, spherical derivatives, drainage
    adjacency, and canonical area/time measures require independent fixtures.
@@ -1920,10 +2117,11 @@ of the design each threatens.
    steer it.
 10. **The implementation remains research-heavy.** Information geometry,
     interval Canonical math, spherical random fields, global physical closures,
-    a moment ledger, bounded finite candidate populations, WFR/Bures, clustering, and Build
-    compatibility are more machinery than the current runtime. The small fixed
-    navigation ontology is the payoff, not evidence that the whole system is
-    simple or fast.
+    a moment ledger, bounded finite candidate populations, direct-step witnesses,
+    atomic multi-generation publication, optional WFR/Bures, clustering, and
+    Build compatibility are more machinery than the current runtime. The small
+    fixed navigation ontology is the payoff, not evidence that the whole system
+    is simple or fast.
 
 ## 19. Acceptance criteria for an implementation
 
@@ -1936,7 +2134,7 @@ V3 is implementable when a prototype demonstrates, without special cases:
    the predeclared adversarial corpus rather than counted as success;
 2. twelve-patch addresses are unique and neighbor/field/topology results agree at
    every seam, pole, and antipode under adversarial fixed-point tests;
-3. Canonical addresses, Egress commits, time forcing, fields, sea/coast and river
+3. Canonical addresses, Egress microsteps, time forcing, fields, sea/coast and river
    topology, canonical candidates/entities, applicability, and ledger statistics
    are bit-identical on native and wasm;
 4. $g=\nabla^2A=\operatorname{diag}(Q_0,0)+\operatorname{Cov}_s[(d,c)]$ matches
@@ -1954,35 +2152,48 @@ V3 is implementable when a prototype demonstrates, without special cases:
    while discrete gain/mark/topology events obey named rate and correspondence
    margins rather than an impossible blanket smoothness claim;
 8. arbitrary input permutations yield bit-identical mode candidates, targets,
-   Resonance, and commits; Accentuate and complement Repress obey their exact
+   Resonance, and microsteps; Accentuate and complement Repress obey their exact
    one-sided thresholds, Hold stays at its activation snapshot, and Disable has no
    effect;
 9. each selected regime/Attractor mode has one bounded convex minimizer and a
    corridor containing the current state; separated modes remain separate or
    report `AmbiguousModes`, and repeated evidence raises
    cluster precision without moving its center toward an extreme;
-10. adversarial rounding cases either enclose one Q24 commit or fail closed with the
-    same continuation/status on native and wasm; exact half ties terminate,
-    same-cell attempts retain credit, and no partial result changes state;
-11. integer Model time reproduces forcing and time-conditioned Impressions, while
+10. sustained Egress toward each distant ordinary-corpus Yearning yields a
+    bit-identical canonical microstep sequence; every adjacent pair passes the
+    Fisher, witness, contact, and complete structural-turnover limits on the
+    actual quantized endpoints, and an unisolatable event reports
+    `ContinuityLimited` rather than widening the step;
+11. adversarial rounding cases either enclose one Q24 microstep or fail closed
+    with the same continuation/status on native and wasm; exact half ties
+    terminate, same-cell attempts retain credit, and no partial result changes
+    state;
+12. integer Model time reproduces forcing and time-conditioned Impressions, while
     different Visualization simulation histories leave Canonical results unchanged;
-12. compatible Visualizations reproduce Build graph, attachments, interaction,
+13. compatible Visualizations reproduce Build graph, attachments, interaction,
     and material semantics within visual tolerance, while credited-path collision
     geometry/placement is exact in the shared Traveler controller, and loading or
     removal changes no Model/Scope/Reachability result;
-13. WFR living transport, commuting/matrix Bures blocks, and explicitly heuristic
-    noncommuting spectral blends hit both presentation endpoints,
-    rapid interrupted commits rebase with two bounded buffers, fading-slot capture
-    is refused correctly, and transport never alters $\hat\theta_\star$;
-14. long, fast, turning, and revisiting travel with multiple Yearnings reaches
-    fixed memory ceilings through cache eviction and rapid commits;
-15. scheduler, worker count, budget, cancellation, cache capacity, resource tier,
-    and frame subdivision do not change settled results or fixed-cadence travel
-    accounting;
-16. the single §13 cold/warm ledger meets the predeclared native/wasm latency,
-    completion-rate, allocation, and memory gates without hiding work in
-    `Pending`/`Unresolved`; and
-17. held-out quality tests and blinded playtests meet the thresholds frozen before
+14. every successful Egress publication atomically switches Traveler, collision,
+    semantic presentation, picking, and Impression generations with a complete
+    current-point observation set; every semantic sample in the Impression
+    horizon and every successful capture agrees with the displayed coordinate,
+    subject, dependency root, and exact time key;
+15. optional WFR living transport, commuting/matrix Bures blocks, and explicitly
+    heuristic noncommuting spectral blends hit both adjacent presentation
+    endpoints outside the coherence aperture, interrupted effects discard with
+    two bounded buffers, direct fallback works, and transport never alters or
+    supplies capturable content for $\hat\theta_\star$;
+16. long, fast, turning, and revisiting travel with multiple Yearnings reaches
+    fixed memory ceilings through cache eviction, bounded current/prepared state,
+    and the separately capped residual endpoint buffers;
+17. scheduler, worker count, budget, cancellation, cache capacity, resource tier,
+    and frame subdivision do not change settled results, microstep order, or
+    fixed-cadence travel accounting;
+18. the single §13 cold/warm ledger meets the predeclared native/wasm latency,
+    completion-rate, publication-latency, allocation, and memory gates without
+    hiding work in `Pending`/`Unresolved` or `ContinuityLimited`; and
+19. held-out quality tests and blinded playtests meet the thresholds frozen before
     labels/results were opened for diversity,
     repeated motifs, physical/ecological failures, nearby-world correspondence,
     visible coast/river/species transitions, and recognition of requested intent.
@@ -2005,8 +2216,8 @@ responsibilities. None of the following is additional Model State.
 | Planet closures | gravity/atmosphere/water ranges, sea-level bracket, integer drainage, climate/hydrology/soil coefficients | inventory/flux conservation, dependency closure, residual and work caps |
 | Moment ledger | centered scalar controls, monotone brackets, rank apportionment, coupled I-projection, error budgets | every steerable final statistic meets $|R_a-\mu_a|\le\varepsilon_a$ or is unresolved/demoted |
 | Ecology/entities | bounded logistic-normal activation, $L_e$, $\lambda_{\mathrm{cap}}$, candidate/lineage caps, prefix quotas, trophic rules, inhibition, connectivity $\kappa_e$ | finite candidate population; common slot identity; canonical tier-independent population |
-| Transport | $\delta_W$, $r_n,r_f$, $B_{\max}$, endpoint-buffer and iteration caps, fallback | $0<r_n<r_f<\pi R_P$; at most two endpoint buffers; presentation only |
-| Navigation/numerics | Hold stiffness; Scope table; resonance constants; $K_m$, $K_A$, $K_{\mathrm{nav}}$; operation/reduction/interval manifest | safe interior targets; finite caps; adversarial quantization fixtures; fail closed |
+| Transport | $\delta_W$, $r_E,r_n,r_f$, $B_{\max}$, endpoint-buffer/duration/iteration caps, fallback | $0<r_E\le r_n<r_f<\pi R_P$; at most two endpoint buffers; outside the coherence aperture; presentation only |
+| Navigation/numerics | Hold stiffness; Scope table; resonance constants; $K_m$, $K_A$, $K_{\mathrm{nav}}$; Egress witness pattern; $\varepsilon_P,\varepsilon_E,\varepsilon_C,N_E$; observation profile; operation/reduction/interval manifest | safe interior targets; finite microsteps and caps; one prepared-next state; adversarial quantization/turnover fixtures; fail closed |
 
 The rate $\hat\beta$ belongs to a separately versioned Traveler policy and replay,
 not the Model generation identity. The bank, regime atlas, physical decoder, and
@@ -2030,18 +2241,26 @@ time, and accumulated fixed-point spherical arclength:
 3. for each candidate solve the strictly convex safe mean-space program and
    enclose its dual target;
 4. compute Canonical spherical-cap support, susceptibility, and request-force
-   disagreement; unresolved Resonance prevents a commit;
-5. set $\Delta s=\hat\beta\hat\rho\Delta\ell_W$ and bracket the mixture-curve
-   fraction whose Fisher arclength fits that allowance;
-6. run the Canonical dual/enclosure path; commit only if every component selects
-   one Q24 cell and the objective monotonicity bound passes, otherwise return a
-   deterministic continuation/status without consuming state or travel credit;
-7. open the new immutable spherical snapshot and emit continuity endpoint data;
-8. Visualization rebases its at-most-two-buffer transient at the next fixed
-   presentation tick and chooses refinement/fallback independently.
+   disagreement; unresolved Resonance prevents a prepared microstep;
+5. set $\Delta s=\hat\beta\hat\rho\Delta\ell_W$ and enumerate the fixed dyadic
+   mixture-curve candidates capped by $\varepsilon_P$;
+6. construct $X_E(x_\star,t)$ and evaluate the continuous, contact, and complete
+   structural-turnover limits on each actual quantized candidate;
+7. choose the largest admissible distinct Q24 point whose objective monotonicity
+   bound passes; return `ContinuityLimited` or a deterministic
+   continuation/status without consuming state or travel credit when none can be
+   certified;
+8. open the new immutable spherical snapshot and produce its complete Egress
+   observation set plus optional out-of-aperture continuity descriptors;
+9. atomically publish Traveler, collision, semantic presentation, picking, and
+   Impression generations, consuming only the selected microstep's credit; and
+10. let the Visualization directly present the point and optionally run bounded
+    residual WFR/Bures outside the coherence aperture.
 
-The commit is a pure function of these explicit inputs. Presentation readiness,
-frame cadence, and resource tier cannot change it.
+Steps 1–8 are pure functions of their explicit inputs. Step 9 may wait for
+completion but cannot select a different point, skip or enlarge a microstep, or
+publish a partial observation set. Frame cadence, resource tier, and optional
+morph readiness cannot change the sequence.
 
 ---
 
@@ -2056,15 +2275,17 @@ properties — the concrete hooks an AI maintainer or CI gate can assert:
 | Metric PD | $g\succ0$ throughout the safe set; prevalence susceptibility falls toward an eroded hull facet | acc. 4 |
 | KL = Bregman | $\mathrm{KL}(p_{\theta_1}\Vert p_{\theta_2})=B_A(\theta_2,\theta_1)=B_{A^*}(\mu_1,\mu_2)$ (both forms) | §5 |
 | Projection typing/idempotence | $\Pi_\mu(\Pi_\mu(\mu))=\Pi_\mu(\mu)$ in $\mathcal P_{\rm safe}$; natural/mean types cannot mix | acc. 5 |
-| Order-independence | permute requests/evidence, re-reduce, assert bit-equal modes, target enclosures, Resonance, and commit | acc. 8 |
+| Order-independence | permute requests/evidence, re-reduce, assert bit-equal modes, target enclosures, Resonance, and microstep | acc. 8 |
 | Influence semantics | one-sided Accentuate/Repress thresholds and immutable Hold activation snapshot | acc. 8 |
 | Reconciliation uniqueness/modes | one minimizer per selected convex mode; separated modes remain separate or ambiguous | acc. 9 |
 | Moment closure | every $R_a$ encloses $\nabla A_a$ within $\varepsilon_a$ on the finite applicable census | acc. 6 |
 | Common innovation | phase/candidate/slot ids ignore $\hat\theta$ while manifestation/dependency ids consume it | acc. 7 |
-| Egress monotone/enclosed | mixture-segment objective is non-increasing; commit enclosure selects one Q24 cell | acc. 10 |
+| Egress monotone/enclosed | mixture-segment objective is non-increasing; each microstep enclosure selects one Q24 cell | acc. 10, 11 |
+| Direct-step continuity | every quantized adjacent pair satisfies Fisher, witness, contact, and complete turnover limits | acc. 10 |
 | Spherical closure | chart seams, area totals, water and drainage flux agree exactly/certifiably | acc. 1, 2 |
-| Transition rebase | endpoints and repeated rebases converge with two buffers; $\hat\theta_\star$ unchanged | acc. 13 |
-| Portable Canonical result | fields, topology, entities, ledger, Resonance, and commits match native/wasm | acc. 3 |
+| Atomic presentation generation | published coordinate, collision, semantic samples, picking, and Impression sources change together | acc. 14 |
+| Residual transition | adjacent endpoints converge or discard with two buffers outside the aperture; $\hat\theta_\star$ unchanged | acc. 15 |
+| Portable Canonical result | fields, topology, entities, ledger, Resonance, and microsteps match native/wasm | acc. 3 |
 
 What is *not* proved by these identities: that the fitted bank, regime atlas,
 synthetic physics, visible worlds, and Build/player experience are diverse,
@@ -2109,7 +2330,7 @@ plausible, or fun. Held-out quality and blind playtests own that boundary.
 
 Determinism caveat (repeated from §12): imported mathematics does not specify a
 portable numeric program. Every operation that influences a Canonical field,
-topology, statistic, entity, Resonance value, or committed $\hat\theta$ follows
-the frozen native/wasm operation-and-enclosure manifest. WFR/Bures/Sinkhorn
-presentation may remain platform-approximate because it cannot affect those
-outputs.
+topology, statistic, entity, Resonance value, direct-step certificate, Egress
+observation set, or committed $\hat\theta$ follows the frozen native/wasm
+operation-and-enclosure manifest. WFR/Bures/Sinkhorn presentation may remain
+platform-approximate because it cannot affect those outputs.
