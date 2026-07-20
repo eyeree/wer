@@ -7,17 +7,20 @@ model:
 
 - [Option 1](new-world-model-option-1.md): a 32-dimensional latent manifold of
   complete procedural planets;
-- [Option 2](new-world-model-option-2.md): an attribute-first latent manifold
-  with a per-tile continuity wake;
-- [Option 3](new-world-model-option-3.md): an exponential family of statistical
-  world-laws with Fisher geometry; and
+- [Option 2](new-world-model-option-2.md): a public attribute-native manifold
+  realized as a finite spherical planet, with audited outcomes and a bounded
+  two-endpoint presentation wake;
+- [Option 3](new-world-model-option-3.md): a coupled exponential family of
+  statistical world-laws realized on a finite spherical planet, with Fisher
+  geometry and WFR/Bures presentation continuity; and
 - [Option 4](new-world-model-option-4.md): the World Loom, a typed causal
   constitution navigated by transport and grammar rewrites.
 
 The comparison uses [the conceptual model](conceptual-model.md) as the
 requirements baseline. It evaluates the proposals as written, not their own
-claims about one another. This matters because Options 3 and 4 were edited in
-parallel and a few cross-references are stale.
+claims about one another. A few cross-references in Option 3 still describe the
+superseded planar/per-tile form of Option 2; the substantive assessment below
+uses the current Option 2 contract.
 
 All four are designs rather than measured implementations. Consequently,
 "meets" below means that the design supplies a credible, testable contract. It
@@ -28,9 +31,11 @@ plateaus, or player comprehension have been demonstrated.
 
 **Option 1 is the lowest-regret implementation baseline.** It has the most
 complete, concrete, and testable planet model among the less ambitious options,
-the strongest portable determinism contract short of Option 4, and the best
-risk-adjusted chance of producing varied but coherent worlds. Its cold global
-work and whole-coordinate cache turnover must be benchmarked before it can be
+a strong portable determinism contract, and the best risk-adjusted chance of
+producing varied but coherent worlds. Revised Options 2 and 3 now specify
+comparably serious Canonical/fail-closed contracts, but add more ambitious
+all-state audit or global moment machinery. Option 1's cold global work and
+whole-coordinate cache turnover must still be benchmarked before it can be
 called real-time.
 
 **Option 4 has the highest ceiling and the highest risk by a wide margin.** It is
@@ -40,17 +45,22 @@ relational structure, structural change, deterministic failure, and transition
 correspondence. It should be treated as a staged research program through its
 own Stage 0A/0B kill gates, not as an unconditional production commitment.
 
-**Option 3 is the strongest fixed-vocabulary research alternative.** Its convex
-reconciliation and Fisher geometry are elegant and comparatively compact, but
-the fitted statistical law is only approximately tied to what is realized on
-the ground. It also adds several advanced numerical systems and makes live
-cross-platform navigation deterministic only in Canonical mode.
+**Option 2 is now a credible direct-control alternative.** Its revised contract
+uses exact public intrinsic coordinates, audits every core attribute against a
+finite spherical Realization, makes Canonical Egress and Realization portable,
+and confines its two-endpoint wake to Visualization state. Its principal risk
+is no longer foundational ambiguity; it is whether domain-wide AttributeLocks,
+fixed-point constrained navigation, planetary closure, and broad endpoint
+turnover can all complete quickly without compressing world variety.
 
-**Option 2 should not be selected as written.** Its direct attribute-space
-steering is easy to understand and worth preserving as an experimental
-baseline, but the proposal has unresolved contradictions in its coordinate
-representation, projection, continuity state, cache independence, portable
-Egress, and claimed tile-regeneration bound.
+**Option 3 is the strongest fixed-vocabulary research alternative.** Its convex
+reconciliation, bounded statistical modes, and Fisher geometry are elegant,
+while a finite moment ledger now ties every steerable law mean to the realized
+spherical planet within declared bounds. That bridge is still fitted and
+certified machinery rather than an identity of the exponential family. V3 also
+has the heaviest numerical and calibration surface among the compact-vector
+options: dual solves, global moment closure, canonical enclosures, and living
+mass transport all remain unmeasured.
 
 ### Decision matrix
 
@@ -59,21 +69,24 @@ end state.
 
 | Criterion | Option 1 | Option 2 | Option 3 | Option 4 |
 |---|---|---|---|---|
-| Requirements coverage | **Strongest practical world-generation/runtime core**; Build and Attractor integration remain partial | **Mixed**; covers the conceptual pipeline, but the planet, time, canonical entities, accuracy, and much of realization remain schematic | **Strong core**; rigorous navigation and ecology concepts, but planet, canonical time, Builds, and parts of realization remain open | **Broadest specification**; covers the full reference planet and optional integration profiles, but much is explicitly research-stage |
-| Portable determinism | **Strong** Canonical native/wasm contract; manifest still uninstantiated | **Weakest**; identity is portable, while Realization and navigation are largely same-platform only | **Strong only in Canonical mode**; fixed addresses are portable, ordinary live navigation may diverge | **Strongest contract**; fixed-point, checked intervals, canonical operation paths, and fail-closed `Unresolved` results |
-| Real-time confidence | **Moderate at best**; bounded local work, but important cold global costs are omitted from the budget | **Low despite light algebra**; realization is under-specified and the wake/regeneration bound is not valid as written | **Medium-low**; compact navigation is plausible, but Newton/CG, calibration queries, and continuity transport are unmeasured | **Lowest**; explicit latency and resolved-rate targets are good gates, not evidence that the gates can be met |
-| Attribute extensibility | **Low-medium**; optional derived channels are natural, new independent controls require refitting/versioning | **Low-medium and overclaimed**; attributes, chart, metric, and steering are tightly coupled | **Low**; the fixed sufficient-statistic schema and archetype bank define the ceiling | **Highest**; typed motifs, relations, strata, and adapters can be added under explicit package and kernel versioning |
-| Implementation risk | **Medium-high, but comparatively contained** | **High foundational ambiguity** despite apparent simplicity | **High mathematical, calibration, and numerical risk** | **Very high**, explicitly acknowledged and staged |
-| Runtime compute/memory | **Medium to high** | **Lowest intended**, with potentially severe tile churn/cache fragmentation | **Medium-high** | **Largest planned surface; likely highest** |
-| Intuitive steerability | **Best near-term confidence** if observable probes and Scope are calibrated | **Most direct mental model**, but weakest guarantee that requested attributes match realized outcomes | **Strongest formal fixed-schema reconciliation**, weakened by calibration and Hold semantics | **Highest semantic ceiling**, with the greatest risk of opaque modes or `Unresolved` gameplay |
-| Variety plus coherence | **Strongest likely deliverable** | **Weakest evidence** | **Potentially rich but visibly bounded by one fitted statistical family** | **Highest theoretical ceiling and strongest typed interconnection; least implementation evidence** |
-| Novelty | High within a conventional procedural-planet architecture | Moderate; the continuity wake is the main differentiator | High; world-law/Fisher navigation plus WFR continuity | Highest; typed causal programs, transport navigation, projective realization, and explicit correspondence |
+| Requirements coverage | **Strongest practical world-generation/runtime core**; Build and Attractor integration remain partial | **Strong**; finite planet/time, audited attributes, canonical entities, query grades, Builds, Attractors, and bounded continuity are integrated | **Strong**; finite planet/time, moment-checked attributes, entities, Builds, modes, Attractors, and bounded continuity are integrated | **Broadest specification**; covers the full reference planet and optional integration profiles, but much is explicitly research-stage |
+| Portable determinism | **Strong** Canonical native/wasm contract; manifest still uninstantiated | **Strong on paper**; fixed-point Canonical realization, audits, Resonance, and commits fail closed under explicit bounds | **Strong on paper**; every permanent commit and semantic result uses the Canonical enclosure path; previews cannot choose state | **Strongest contract**; fixed-point, checked intervals, canonical operation paths, and fail-closed `Unresolved` results |
+| Real-time confidence | **Moderate at best**; bounded local work, but important cold global costs are omitted from the budget | **Medium-low**; compact navigation is offset by global locks/audits, closure work, and broad two-endpoint regeneration | **Low to medium-low**; Newton/CG, global responsibility scaling and moment closure, calibration queries, and continuity transport are unmeasured | **Lowest**; explicit latency and resolved-rate targets are good gates, not evidence that the gates can be met |
+| Attribute extensibility | **Low-medium**; optional derived channels are natural, new independent controls require refitting/versioning | **Low, explicitly acknowledged**; a new steerable or independent attribute changes locks, metric, schema, and Model identity | **Low**; the fixed sufficient-statistic schema, bank, and regime atlas define the ceiling | **Highest**; typed motifs, relations, strata, and adapters can be added under explicit package and kernel versioning |
+| Implementation risk | **Medium-high, but comparatively contained** | **High**, centered on all-state attribute certification, fixed-point solves, spherical closure, and endpoint turnover | **High to very high mathematical, calibration, global-closure, and numerical risk** | **Very high**, explicitly acknowledged and staged |
+| Runtime compute/memory | **Medium to high** | **Medium to high**; small state and bounded wake, but global audits and two endpoint snapshots can be expensive | **High among compact options** | **Largest planned surface; likely highest** |
+| Intuitive steerability | **Best near-term confidence** if observable probes and Scope are calibrated | **Most direct audited mental model**; risks are collateral lock effects, one-mode compromise, and certification stalls | **Strongest formal fixed-schema reconciliation and explicit mode handling**; weakened by fitted mean-to-planet calibration | **Highest semantic ceiling**, with the greatest risk of opaque modes or `Unresolved` gameplay |
+| Dependence on cross-world blending | **Lowest for continuous channels**; nearby committed states can be realized directly, though topology and asynchronous loading still need help | **High**; canonical state jumps `q0 -> q1` and the intended experience depends on a travel-length two-endpoint wake | **Very high for the intended experience**; canonical Q24 commits jump while WFR/Bures/Sinkhorn creates the visible drift | **Low for bounded continuous channels, high for structural events**; packet quanta are below declared continuity tolerances, while a rich Transition Plan reconciles discrete changes |
+| Variety plus coherence | **Strongest likely deliverable** | **Plausible but lock-constrained**; concrete spherical closures and shared features remain uninstantiated | **Potentially rich but visibly bounded by one fitted statistical family and moment-correction system** | **Highest theoretical ceiling and strongest typed interconnection; least implementation evidence** |
+| Novelty | High within a conventional procedural-planet architecture | High; public audited world coordinates, constructional AttributeLocks, and a bounded far-first endpoint wake | High; world-law/Fisher navigation, finite moment closure, and WFR continuity | Highest; typed causal programs, transport navigation, projective realization, and explicit correspondence |
 
 ## Important common ground
 
 The proposals are not four unrelated generators. All four intend to provide:
 
 - one global canonical state for one complete world;
+- a finite planetary World Space with canonical spatial addressing and Model
+  forcing time;
 - lazy deterministic realization rather than stored generated planets;
 - a non-Euclidean relationship between nearby worlds;
 - global-prevalence Scope rather than spatial falloff;
@@ -141,68 +154,84 @@ continuous-Egress benchmark can establish that.
 
 ### Option 2
 
-Option 2 satisfies the requirements cleanly only at the level of its intended
-pipeline. Its realization is a planar noise-stack sketch, not a comparably
-specified world model. Global sea fraction and prevalence are not well-defined
-over its infinite plane without a canonical sampling measure; canonical time,
-planetary structure, stable entities, accuracy tiers, and error policy are not
-fully integrated.
+Option 2 now supplies a broad, explicit requirements contract. World Space is a
+finite round planet with a nested twelve-patch equal-area address, unique seam
+and pole ownership, a canonical integer forcing clock, a planetary closure, the
+nine-layer terrain-to-ecology graph, stable entities, immutable query grades,
+typed failures, Builds, and removable multimodal Attractors. Every core
+YearningSteerable value has a declared finite spherical or lineage population
+and an AttributeLock/audit obligation against the final Realization.
 
-Its determinism contract protects integer identities, but explicitly leaves
-tiles, the metric, Egress direction, Resonance, and organism expression at
-same-platform float exactness. The navigation subset—metric, direction, and
-Resonance, with canonical ecological tiles feeding support—chooses the next
-permanent coordinate, so cross-platform low-bit differences can select
-different worlds. The proposal also treats mathematical summation as proof of
-order-independence without specifying exact accumulation or canonical finite
-precision reduction.
+Its revised coordinate contract is internally consistent. The exact world
+address is 24–48 unsigned Q32 lattice words with declared per-axis commit
+quanta. A separate Traveler-owned fixed-point Navigation Accumulator retains
+subquantum progress but cannot affect `W` until an atomic validated commit. The
+intent digest resets unrelated accumulated progress, and a fixed-tick movement
+odometer makes the same path independent of rendered-frame subdivision.
 
-It also gives the coordinate two incompatible roles. The fixed-point integer
-vector is the portable canonical world address, yet the text says sub-bucket
-Egress changes the canonical coordinate while `W` consumes only the bucketed
-value. Either a second continuous navigator state is missing from the contract,
-or sub-bucket movement does not change the canonical world.
+Canonical reductions use checked integer accumulation; attributes, metric,
+active-set solve, periodic functions, Resonance, audit, and commit selection use
+fixed-point kernels and outward enclosures. Preview arithmetic cannot choose a
+world. The native/wasm claim is therefore now comparable in form to the other
+strong Canonical contracts, though none of the required tables, coefficients,
+or kernels has been implemented and tested.
 
-The continuity field `Xi` creates a more fundamental reproducibility problem.
-The world experienced at a tile is `W(Xi(x,t), x)`, but `Xi` depends on travel
-history and is stored per resident tile. The stated canonical inputs and
-Impression payload omit it. Evicting `Xi` either changes revisit behavior or
-requires history whose memory grows beyond the resident window. Adjacent
-quantized `Xi` values can also produce incompatible terrain, drainage, climate,
-or ecology at tile boundaries.
+The path-dependent per-tile `Xi` field has been removed. Canonical content
+changes immediately from `W(q0)` to `W(q1)`; Visualization may retain one
+bounded old/new `TransitionRecipe`, and a Traveler-owned cooldown prevents a
+third ordinary endpoint from accumulating before the transition interval ends.
+Eviction or absent history falls back to `W(q1)`, so presentation history is no
+longer cache authority. The remaining continuity risk is visual: discrete
+topology has only fixed-slot/event-page staging, and the displayed old-looking
+surface must remain compatible with canonical `q1` collision and movement.
 
-The float ODE for `Xi` also lacks a fixed integration cadence, exact integrator,
-and canonical rounding schedule. Even with an integer-recorded Traveler path,
-frame subdivision can therefore change bucket-crossing times and settled cache
-keys.
-
-The advertised approximately 50 microsecond navigation and thin-annulus
-regeneration behavior are estimates, not evidence. The proposed bucket-count
-bound is not valid in a multidimensional, path-dependent wake: a Traveler can
-loop or travel tangentially while a tile remains in the band; different tiles
-have different histories; and dividing one metric spread by a scalar quantum
-does not count vector lattice buckets. Q32 makes the churn concern more acute.
+The proposal also retracts its microsecond and thin-annulus claims. Its ledger
+now includes fixed-point KKT work, Attractor distance probes, global locks and
+audits, sea/climate closure, endpoint generation, and Impression confirmation.
+Those operations are bounded in the design, but a commit can invalidate broad
+composed output and require two endpoint dependency closures. Real-time
+confidence therefore remains below Option 1 until cold and sustained-Egress
+measurements pass.
 
 ### Option 3
 
 Option 3 gives a fixed coordinate a precise statistical meaning and makes
-reconciliation a strictly convex problem with a unique target. A fixed
-coordinate, dependency keys, and entity ids are portable. Tile generation is
-lazy and intended to be independent of schedule and cache state.
+reconciliation a strictly convex problem with a unique target inside each
+selected statistical mode. Its revised Realization is a finite HEALPix-NESTED
+twelve-patch sphere with canonical integer time, water inventory and sea-level
+closure, drainage, climate, ecology, entities, immutable accuracy grades,
+Build reproduction semantics, and normalized removable Attractor clusters.
 
-The next coordinate nevertheless comes from a float pipeline involving the
-reconciliation solve, inversion of the mean map, matrix-free metric solves, and
-rounding. The document correctly says cross-platform live navigation is
-portable only when that pipeline runs in Canonical mode. The stronger
-quantization-cell enclosure and cold-operation-path rules stated by Option 4
-would be needed to make this contract robust near rounding boundaries.
+V3 now separates known causal regimes into a bounded atlas rather than averaging
+all stories into one law. Each regime/Attractor candidate has one convex target
+and safe corridor; separated near-equal candidates return `AmbiguousModes` or
+require an explicit Traveler selection. Accentuate and complement Repress are
+one-sided, Hold records its activation snapshot, and Attractor evidence sharpens
+a cluster without multiplying its center toward an extreme.
 
-The estimated navigation cost of hundreds of microseconds is credible enough
-to prototype, but not measured. Fixed-count Newton/CG work, canonical support
-quadrature, tile regeneration, WFR/Bures transition buffers, and optional
-Sinkhorn work all need to appear in the same native/wasm ledger. Its initial
-World Space is a plane, with a planet deferred, and canonical time and Build
-reproduction are explicitly left open.
+The law-to-ground bridge is also much stronger. One coupled
+categorical-Gaussian family supplies scalar/prevalence cross-covariance, all
+nearby worlds transform coordinate-independent spherical innovations, and a
+finite whole-planet responsibility apportionment plus moment ledger checks every
+steerable statistic against the final Realization. This makes the requested mean
+operationally testable. It does not make the deterministic planet a draw with
+the law's entire higher-order distribution; the bank, correction maps, and
+error bounds remain fitted and certified machinery.
+
+Permanent navigation no longer rounds an ordinary float result. The Canonical
+path freezes reductions and portable math, encloses the dual solve and mixture
+geodesic, commits only when every component selects one Q24 cell, and otherwise
+returns a deterministic continuation or `Unresolved`. Interactive math is only
+a preview. This repairs the earlier cross-platform and quantization-boundary
+gap on paper.
+
+The price is a larger cold and numerical surface. Every navigation tick may
+evaluate several regime/Attractor candidates and run Newton/CG, arclength, and
+support solves; a new spherical state may also require `O(N_c R)` responsibility
+scaling, sea/drainage/climate work, simultaneous nonlinear moment closure, and
+visible tile regeneration. WFR/Bures buffers and optional Sinkhorn work remain
+presentation costs. V3 now places all of these in one native/wasm ledger with
+completion-rate gates, but none is measured.
 
 ### Option 4
 
@@ -221,20 +250,21 @@ separate free/valid Resonance probes. The proposed target is below 4 ms native
 and 10 ms wasm at 10 Hz while at least 99% of ordinary probes complete. The
 target is an appropriately strict kill gate and an aggressive research bet.
 
-Option 4 is the only proposal that treats latency and resolution rate as one
-product metric. A solver that is fast because it frequently returns
-`Unresolved` does not meet the requirement. Until the Stage 0A/0B gates pass,
-Option 4 has the best contract on paper and the lowest confidence of meeting the
-interaction envelope.
+Option 4 made latency and resolution rate one product metric; the revised
+Options 2 and 3 now adopt the same essential discipline in their ledgers. A
+solver that is fast because it frequently returns `Unresolved` does not meet the
+requirement. Until the Stage 0A/0B gates pass, Option 4 has the best contract on
+paper and the lowest confidence of meeting the interaction envelope.
 
 ### Requirements conclusion
 
 No option currently proves real-time operation or native/wasm parity. For a
-near-term implementation, Option 1 has the best balance of specification
-strength and feasibility. Option 4 is stronger semantically but cannot be ranked
-as production-feasible before its early gates. Option 3 is a plausible R&D
-prototype. Option 2 requires contract repair before a performance comparison is
-meaningful.
+near-term implementation, Option 1 still has the best balance of specification
+strength and feasibility. Revised Option 2 is now a meaningful competing
+prototype when direct audited control is the priority; revised Option 3 is the
+more research-heavy fixed-law prototype when statistical modes and living-mass
+transport are the priority. Option 4 is stronger semantically but cannot be
+ranked as production-feasible before its early gates.
 
 ## 2. Flexibility and extensibility
 
@@ -243,10 +273,10 @@ for worlds to vary.
 
 | Change | Option 1 | Option 2 | Option 3 | Option 4 |
 |---|---|---|---|---|
-| Add an optional derived observable | Relatively easy through a new capability/channel | Easy only if it does not participate in the chart, metric, or steering | Easy if it remains a function of existing means | Native through a capability and semantic adapter |
+| Add an optional derived observable | Relatively easy through a new capability/channel | Compatible only if it does not enter state, steering, metric, identity, or old dependency keys | Compatible if it is derived from existing canonical channels or means | Native through a capability and semantic adapter |
 | Make a new attribute directly steerable | May fit existing latent directions; otherwise refit decoder/metric and version | Changes the attribute chart, Jacobian, metric, and usually coordinate schema | Changes the sufficient-statistic set, free energy, bank, metric, and calibration | Add a typed observation and sensitivity path; still requires compiler evidence and versioning |
-| Add a new independent physical/ecological degree of freedom | Usually a new major model or latent redesign | Usually a new dimension and address format | A new family/refit; the fixed schema is an explicit ceiling | Add a motif, relation, law level, or stratum if the grammar and kernel can certify it |
-| Add a new causal regime or relationship topology | Awkward discrete exception around the smooth decoder | Poor fit for the triangular chart | Poor fit for one convex exponential family | First-class through zero-mass introduction, typed rewrites, and relation measures |
+| Add a new independent physical/ecological degree of freedom | Usually a new major model or latent redesign | New public intrinsic dimension, locks, and address schema; Model-major | A new family/refit; the fixed schema is an explicit ceiling | Add a motif, relation, law level, or stratum if the grammar and kernel can certify it |
+| Add a new causal regime or relationship topology | Awkward discrete exception around the smooth decoder | Deliberately poor fit for the fixed public manifold | Possible only inside the bounded frozen regime atlas; new regimes require identity/bank work | First-class through zero-mass introduction, typed rewrites, and relation measures |
 
 Option 4 therefore wins extensibility decisively, but it is not cost-free or
 unbounded. New opcodes or canonical operations require a kernel/application
@@ -254,12 +284,14 @@ version; some phenomena still require a new stratum or major package; packet,
 grammar, compiler, and proof sizes have hard ceilings.
 
 Among the compact options, Option 1 has the cleanest separation between latent
-addressing, derived channels, capabilities, and observations. Option 2's claim
-that attributes can simply be appended is incompatible with using the same
-attribute vector as an invertible chart, metric source, and steering language.
-Option 3 is the most mathematically coupled: in a minimal exponential family,
-adding a sufficient statistic changes the coordinate dimension and the object
-that generates nearly every navigation operation.
+addressing, derived channels, capabilities, and observations. Revised Option 2
+now states its fixed-vocabulary boundary honestly: appending a directly
+steerable attribute is a Model-major change because the public manifold, locks,
+metric, reduction schema, and usually address all change. Option 3 is the most
+mathematically coupled: in a minimal exponential family, adding a sufficient
+statistic changes the coordinate dimension and the object that generates nearly
+every navigation operation. Its bounded regime atlas handles known alternatives
+without providing open-ended structural extensibility.
 
 ## 3. Risks and ambiguity
 
@@ -278,63 +310,64 @@ that generates nearly every navigation operation.
   world step can still look like wholesale replacement.
 - Topology margins expose river, lake, biome, and entity discontinuities; they
   do not by themselves make those transitions visually acceptable.
+- If a Visualization retains old near-field content, the proposal does not say
+  how a click on an old-only subject maps to the current canonical Impression.
+  Recording the current state is safe but may not match what the player saw.
 
 ### Option 2
 
-- The Q32 coordinate requires values through `2^32 - 1`, but the Rust sketch
-  stores `i32`; the prose uses floor while the sketch says round.
-- The projection mixes coordinate and attribute spaces and claims that a
-  triangular clamp is the nearest point under a generally non-diagonal metric.
-  That does not follow.
-- The proposal does not supply a periodic, globally smooth decoder for its
-  cyclic axes that is also compatible with the claimed global inverse. Assigning
-  an ordinary interval-valued affine attribute to such an axis would create a
-  wrap discontinuity; the document never declares which outputs have cyclic
-  semantics that could avoid it.
-- The per-tile wake is path-dependent, lacks defined eviction/revisit semantics,
-  and can create cross-tile physical seams.
-- Hold names the current value but does not specify whether that value is
-  captured at activation or recomputed on every reconciliation. The latter
-  reading behaves as drag and can ratchet instead of preserving the activation
-  value.
-- Nominal prevalence attributes are not demonstrated to equal prevalence in
-  the realized terrain, species, or ecology.
+- Certifying a monotone AttributeLock and final audit tolerance for every core
+  attribute over every valid lattice state is a very strong obligation. Failed
+  interactions among locks, conservation, and downstream physics can shrink the
+  valid state set, cause frequent `Unresolved`, or sterilize the worlds.
+- The custom equal-area grid has substantial trusted detail at seams and poles:
+  fixed-point direction maps, polar control volumes, conservative
+  restriction/prolongation, drainage ownership, and bounded stencil condition
+  all need independent fixtures.
+- The state-independent spherical feature bank may reveal a common procedural
+  skeleton. Attribute locks and fixed global corrections can make several worlds
+  satisfy their audits while sharing a recognizable house style.
+- The fixed-point metric/active-set solve, Attractor distance oracle and finite
+  differences, complete commit audit, and broad endpoint invalidation may make a
+  nominally small navigation core expensive or frequently unresolved.
+- `NoAcceptedRay` can stall even when an unsearched off-ray lattice move would
+  improve the objective. The single compromise direction also cannot explain
+  genuinely different causal routes.
+- The wake is bounded and nonauthoritative, but its fixed-slot/event-page
+  staging is not a general river/species correspondence solve. Falling back to
+  immediate `q1`, or visually retaining `q0` while collision uses `q1`, can
+  still produce visible discontinuities and Impression/display mismatch.
 
 ### Option 3
 
 - The archetype bank is a systemic quality risk: it defines validity, means,
-  geometry, reachable combinations, and much of steering, but is validated by
-  a corpus rather than a mathematical identity.
-- The free-energy law and the separately decoded realization are not the same
-  object by construction. The ecology prevalence link is only a calibrated,
-  asymptotic equality, and the same bridge is not fully specified for every
-  abiotic statistic.
-- The scalar and prevalence blocks of the stated free energy are independent,
-  limiting the claimed cross-block physical correlations unless the decoder
-  adds a separate, verified coupling.
-- The Bregman projection is defined in mean space but later applied to natural
-  coordinates; a target on the closed hull boundary may require an infinite
-  natural parameter.
-- The sample coupling across nearby coordinates is ambiguous. If the coordinate
-  enters the hashed field seed, adjacent canonical laws can receive unrelated
-  ground samples even though their statistics are close.
-- Stationary/isotropic Matérn-like fields and a fitted convex archetype hull may
-  create a recognizable house style and weak tectonic/nonstationary structure.
-- The LGCP thinning rule divides by `lambda_max`, but an ideal
-  log-Gaussian-Cox intensity has no declared finite global maximum. A bounded
-  candidate process or certified envelope is missing.
-- Repress is only described as "biased below," and Hold retargets to the moving
-  current mean.
-- Summed natural-parameter Attractors do not preserve multimodal destinations.
-  Even repeated evidence at one nonzero coordinate produces `n * theta_i`, not
-  `theta_i`, driving the target toward an extreme (unboundedly in a scalar
-  direction) rather than merely shrinking uncertainty around the visit.
-- The WFR/Bures annulus defines a transition for one old/new pair but not how to
-  rebase or compose it when another Egress commit arrives before that morph
-  completes.
-- Its Egress monotonicity language has a sign conflict: Section 8.4 describes
-  descent of the reconciliation free energy, while Appendix C asks for a
-  non-decreasing objective.
+  geometry, reachable combinations, regime atlas, and much of steering, but is
+  validated by a corpus rather than a mathematical identity.
+- The law is over idealized whole-planet summary atoms while the player receives
+  one deterministic mean-matched representative. The finite moment ledger makes
+  that bridge testable for every steerable statistic, but it does not guarantee
+  the law's higher-order distribution or visible local experience.
+- Responsibility scaling, quota corrections, and coupled nonlinear moment
+  closure can sterilize spatial structure or repair one statistic at the expense
+  of another. The claimed all-cell contraction and simultaneous idempotence
+  certificates are difficult trusted artifacts.
+- The coupled family and nonstationary/common-innovation fields repair the old
+  independence and reseeding gaps, but a fixed bank, shared low modes, and a
+  bounded synthetic physics family may still produce a recognizable house style.
+- The bounded regime atlas prevents known causal stories from being averaged,
+  but cannot express an unforeseen regime. Frequent `AmbiguousModes` or bland
+  within-mode compromises would make the formal solution poor gameplay.
+- Portable commits require a large numeric kernel: softmax and dual inversion,
+  CG, interval quadrature, responsibility scaling, spherical tables, and moment
+  closure. Fail-closed `Pending`/`Unresolved` protects identity but may prevent
+  responsive travel.
+- A coordinate change can trigger global census, sea, drainage, climate, moment,
+  entity-summary, and visible-tile work. Common innovation preserves
+  correspondence but does not preserve coordinate-keyed composed caches.
+- WFR genuinely transports resident living measures, but abiotic fast paths
+  mostly reshape spectra rather than moving features. Repeated rebases,
+  topology events, and degraded fallbacks can still create artifacts despite
+  the two-buffer bound, and old-only displayed organisms are uncapturable.
 
 ### Option 4
 
@@ -356,38 +389,81 @@ that generates nearly every navigation operation.
   Impressions and package distribution materially heavier.
 - Typed ground costs and law weights determine what feels intuitively causal;
   type safety and solver certificates cannot prove that those choices are fun.
+- A continuous Egress Plan does not make its non-packet points capturable.
+  Unresolved correspondence can delay an exact Impression during a visible
+  blend even when navigation itself remains valid.
 
 Option 4 exposes and contains its risks more honestly than the other proposals,
 but it also has many more independent subsystems in which unknown unknowns can
-hide. Option 2 has fewer components yet more foundational contradictions. Option
-1 has the smallest unresolved research surface; Option 3 lies between Options 1
-and 4.
+hide. Option 1 has the smallest unresolved research surface. Revised Option 2
+has a coherent contract but a demanding all-state audit and spherical/numeric
+implementation surface; Option 3 adds still more fitted geometry, global moment
+machinery, and transport. Both now fail or succeed on measurable gates rather
+than unresolved document contradictions.
 
 ## 4. Complexity, compute, and memory
 
 | Dimension | Option 1 | Option 2 | Option 3 | Option 4 |
 |---|---|---|---|---|
-| Canonical coordinate before metadata | 32 `i32`s, about 128 bytes | 24–48 words, about 96–192 bytes if represented consistently | About 40 `i32`s, about 160 bytes | Up to 64 KiB and 4,096 entries, plus required chunk closure |
-| Navigation core | 256 realized probes, Jacobian/metric, fixed trust-region solve | Attribute Jacobian, at most 48-by-48 Cholesky, KDE | About 256 archetypes, convex target, several Newton/CG solves | Bounded multimode route search, typed transport, rewrites, path certification, multiple Resonance probes |
-| World realization | Global sea/climate work plus local terrain-to-ecology stack and 4,096 lineage pool | Mostly unspecified parameterized fields | Matérn-like fields, LGCP/marked processes, integer hydrology | Projective planet, global/coarse sections, reduced bases, variational physics/ecology, certified refinement |
-| Continuity work | Transition descriptor; Visualization owns retention/blending | One full coordinate per resident tile plus multi-coordinate tile cache | WFR/Bures annulus and optional coarse Sinkhorn | Transport couplings, persistence, exact bounded feature matching, split/merge event pages |
-| Package/tooling | Frozen numeric manifest and canonical kernels | Smallest intended coefficient/schema surface | Fitted statistic/archetype/field bank | Compiler-generated operators, bases, restriction maps, interval bounds, certificates, fixtures, and optional AOT kernels |
-| Primary memory risk | Per-state global caches and broad cache turnover | `Xi` history, fragmented coordinate buckets, undefined revisit state | Bank, solver scratch, transport buffers, and regenerated endpoint tiles | Package/startup closure, packets/chunks, solver state, transitions, certificates, and caches |
+| Canonical coordinate before metadata | 32 `i32`s, about 128 bytes | 24–48 `u32`s, about 96–192 bytes | About 40 `i32`s, about 160 bytes | Up to 64 KiB and 4,096 entries, plus required chunk closure |
+| Navigation core | 256 realized probes, Jacobian/metric, fixed trust-region solve | Exact request reduction, attribute Jacobian/metric, fixed-point active-set solve, certified Attractor probes, commit audit | Up to about 256 archetypes, bounded modes, convex targets, dual Newton/CG and mixture-arclength enclosures | Bounded multimode route search, typed transport, rewrites, path certification, multiple Resonance probes |
+| World realization | Global sea/climate work plus local terrain-to-ecology stack and 4,096 lineage pool | Spherical feature bank, planetary water/energy closure, nine layers, AttributeLocks/audits, bounded ecology | Common spherical modes, global sea/drainage/climate, `O(N_cR)` responsibility scaling and moment closure, bounded candidates | Projective planet, global/coarse sections, reduced bases, variational physics/ecology, certified refinement |
+| Continuity work | Transition descriptor; Visualization owns retention/blending | One recipe, at most two endpoint worlds, scalar far-first blend, optional paged topology events, commit cooldown | WFR living/biome transport, Bures/spectral abiotic reshaping, optional coarse Sinkhorn, two-buffer rebase | Transport couplings, persistence, exact bounded feature matching, split/merge event pages |
+| Package/tooling | Frozen numeric manifest and canonical kernels | Public attribute/lock manifest, fixed-point kernels, custom sphere tables, closure and audit certificates | Fitted statistic/archetype/regime/field bank, sphere and portable-math tables, moment certificates | Compiler-generated operators, bases, restriction maps, interval bounds, certificates, fixtures, and optional AOT kernels |
+| Primary memory risk | Per-state global caches and broad cache turnover | Two endpoint closures, broad state-dependent cache turnover, paged evidence/event data | Bank, global-ledger scratch, solver scratch, transport buffers, and regenerated endpoint tiles | Package/startup closure, packets/chunks, solver state, transitions, certificates, and caches |
 
 The likely engineering-complexity ordering is:
 
 ```text
-Option 2 < Option 1 < Option 3 << Option 4
+Option 1 ≲ Option 2 < Option 3 << Option 4
 ```
 
-That is not a reliable total runtime ordering. Option 2's wake may erase its
-nominal advantage; Option 1's unbudgeted global work may be expensive; and
-Option 3's navigation can be cheaper than Option 1's probes while its
-continuity/ecology path is heavier. Option 4 has the largest planned runtime
-surface and is likely the heaviest; it is unambiguously the largest memory,
-package, and compiler commitment.
+That is not a reliable total runtime ordering. Option 2's dense navigation is
+small, but its all-state audits, spherical closure, and two endpoint snapshots
+can dominate it. Option 1's unbudgeted global work may likewise be expensive.
+Option 3's algebraic metric avoids realized probes, while its dual solves,
+`O(N_cR)` moment machinery, and continuity/ecology path are heavier. Option 4
+has the largest planned runtime surface and is likely the heaviest; it is
+unambiguously the largest memory, package, and compiler commitment.
 
 ## 5. Intuitive steerability
+
+Steerability is not only whether the mathematical target matches a request. The
+Traveler also needs the changing environment to be a legible, capturable
+representation of the path toward that target.
+
+There are two materially different continuity contracts:
+
+- In an **operationally continuous Model**, Egress commits sufficiently dense
+  intermediate states, each intermediate Realization is the authoritative world
+  the Traveler is seeing, and an Impression can address that state directly.
+  Visualization still handles animation and isolated topology events, but it
+  does not have to invent most of the transition.
+- In a **checkpoint/jump Model**, only old and new checkpoints are canonical.
+  Any apparent intermediate terrain, ecology, or organism is a Visualization
+  composite. An Impression must record one checkpoint, never the displayed
+  mixture. This creates a **capture-fidelity gap**: capture may remain available,
+  but it cannot preserve the transient environment exactly and may be delayed or
+  refused for a displayed subject that has no current-world counterpart.
+
+No proposal explicitly imposes a blanket period in which *all* Impressions are
+forbidden. Canonical query work can delay capture in every option, independent
+of blending. The important distinction is whether the particular environment or
+subject being shown during Egress is itself canonical and capturable:
+
+| Option | Are visible intermediate worlds authoritative? | Impression behavior during visible transition |
+|---|---|---|
+| Option 1 | Closest to yes for smooth channels: the generator and Egress path are continuous in the latent coordinate, and small committed states can be rendered directly. Discrete topology remains eventful. | An Impression records the current canonical state, never a local blend. There is no stated transition-wide blackout, but the proposal does not fully specify how capture maps an old retained/blended subject to that current state. |
+| Option 2 | No. A commit atomically replaces `q0` with `q1`; the far-first wake is a travel-length Visualization blend of the two endpoints. | Capture, inspection, and picking read `W(q1)` throughout the wake. General capture is available, but the blended appearance and any old-only displayed subject are not capturable as shown. |
+| Option 3 | No. Each Q24 commit selects a new law; WFR/Bures/Sinkhorn morphing is transient presentation and rapid commits may repeatedly rebase it. | Capture always samples the newest canonical law. A displayed organism whose common slot is absent at that endpoint is explicitly refused, so subject-specific capture can be unavailable throughout its fade. |
+| Option 4 | Partly for smooth channels: each packet is authoritative and one packet quantum must stay below its declared continuity tolerance. Intermediate non-packet path points are still not capturable worlds, and structural events require presentation reconciliation. | A resolved Transition Plan maps the displayed subject to the current packet. Otherwise exact capture is delayed or downgraded to attribute-by-value with `transition_unresolved`; the blend itself is never recorded as canonical. |
+
+This makes dependence on blending a product-level risk rather than only a
+renderer detail. A Traveler may spend most of sustained Egress inside a wake or
+rebased morph even though each individual transition is bounded. A useful
+prototype metric is therefore the fraction of traveled time for which the
+display is not the current canonical Realization, together with the fractions
+of attempted captures that are exact, value-only, delayed, or refused.
 
 ### Option 1: measured outcomes, indirect controls
 
@@ -403,30 +479,67 @@ The main UX risk is proxy error: the metric and objective may say a rare trait
 changed while the player never encounters it, or may miss a localized phenomenon
 that dominates the player's experience.
 
-### Option 2: direct controls, weak outcome grounding
+Option 1 is least dependent on cross-world blending for its core experience.
+Its fields share residual structure and vary continuously with the latent
+coordinate, while Egress follows a continuously differentiable path and commits
+fine Q1.23 states. If current-state generation keeps up, the Visualization can
+show each committed intermediate world directly and portable capture can confirm
+that same state. Blending is still needed around river/entity/classifier events
+and when asynchronous realization lags. If the Visualization chooses to retain
+old near-field content, the current proposal says the Impression records the
+canonical state rather than the mixture but lacks Option 4's explicit
+correspondence/refusal rule for the displayed subject.
+
+### Option 2: direct controls with constructional outcome audits
 
 Option 2 is easiest to explain: weighted requests form an attribute target and
-a natural gradient moves toward it. Designers can inspect the chart directly.
-However, a nominal prevalence coordinate is not shown to equal realized
-prevalence, chart couplings can create opaque side effects, Repress and scalar
-Scope lack complete formulas, ambiguous Hold timing may ratchet, and ecological
-support can throttle an otherwise well-understood request in a barren location.
+a constrained natural gradient moves toward it. Designers can inspect every
+public intrinsic axis, the attribute Jacobian, and the coupling penalty.
+Prevalence now has a fixed spherical/lineage denominator and every core request
+is accepted only when its AttributeLock and final audit certify the realized
+value. Accentuate and complement Repress are one-sided, Hold uses an activation
+snapshot, and scalars that lack prevalence semantics are explicitly Hold-only.
 
-It is the best cheap UI/math spike, not the best final steering contract.
+The risk has shifted from weak meaning to difficult delivery. Locks can force
+collateral changes or narrow variety, request-specific local support can slow a
+clear global intention, one direction can average qualitatively distinct
+solutions, and `NoAcceptedRay` or an unresolved audit can stall a request. If
+those gates pass, Option 2 offers the strongest direct fixed-vocabulary mental
+model.
 
-### Option 3: unique statistical target, approximate visible result
+Its steering math is direct, but its visual feedback is not. Every accepted
+step is an atomic `q0 -> q1` jump, followed by a prescribed travel-length wake;
+the cooldown prevents another ordinary commit until that interval ends. Showing
+`W(q1)` directly would preserve Impression fidelity but expose the global jump.
+Showing the intended wake makes the journey legible, but any Impression created
+during it describes `q1`, not the blended world on screen. This is a high and
+deliberate dependence on Visualization compensation.
+
+### Option 3: unique targets per statistical mode, bounded visible bridge
 
 Option 3 gives Scope the cleanest fixed-schema mathematical meaning: it targets
-a mean of the world-law, and all conflicts have one unique convex compromise.
-The KL proximal term makes retaining the current law explicit, while Resonance
-can report ecological support, susceptibility, and disagreement.
+a mean of the world-law. The KL proximal term makes retaining the current law
+explicit, each bounded regime/Attractor candidate has one unique convex
+compromise, and separated near-equal modes remain selectable or ambiguous rather
+than being silently averaged. Complement Repress, activation-time Hold, and
+normalized multimodal Attractors are now explicit. Resonance reports ecological
+support, requested-direction susceptibility, and disagreement.
 
-The player sees the deterministic sample, not the abstract law. Finite ecology,
-field approximation, and calibration can make visible prevalence disagree with
-the target mean. A unique convex answer can also average genuinely distinct
-causal modes into a compromise. Repress, activation-time Hold, and multimodal
-Attractors need repair before the formal elegance translates to predictable
-gameplay.
+The player still sees one deterministic representative rather than the abstract
+law. The finite moment ledger bounds every steerable mean against the planet,
+which is a substantial improvement, but coarse populations, correction error,
+and encounter bias can leave the visible local experience unlike the global
+target. Mode choice and `Pending`/`Unresolved` results also add more UX surface
+than Option 2's single direct direction.
+
+V3 depends even more on its Visualization transition for the intended feel.
+Canonical movement is a sequence of enclosed Q24 law commits; the visible
+migration, bloom, extinction, and abiotic reshaping between them are WFR/Bures
+presentation, not intermediate worlds. During sustained Egress, repeated commits
+may keep rebasing the morph, so the Traveler can remain in a noncanonical-looking
+environment for an extended journey. General Impression creation still targets
+the newest law, but a fading organism absent from that law is explicitly
+uncapturable until it has a canonical counterpart.
 
 ### Option 4: causally legible surprise, if it resolves
 
@@ -445,13 +558,35 @@ players identify the requested direction while still finding consequences
 surprising but coherent—is exactly the right kill gate and is currently only a
 target.
 
+The Loom has the richest transition semantics but remains a checkpoint model.
+It reduces ordinary blend dependence by requiring every packet quantum to keep
+continuous-channel changes below a declared tolerance; a Visualization can show
+those current packets directly. Its continuous transport/rewrite path explains
+what happens between commits but does not make non-packet points capturable
+Model States. Structural events still require a Transition Plan, which can map
+a blended feature to a current canonical subject better than the other
+proposals. When correspondence is unresolved, exact capture is delayed or
+reduced to a value-only record. The machinery makes jumps more intelligible and
+less frequent for smooth content; it does not eliminate them.
+
 ### Steering conclusion
 
-For a fixed vocabulary, Option 1 has the best risk-adjusted outcome grounding
-and Option 3 has the cleanest mathematical target. Option 2 is simplest to
-prototype. Option 4 has the highest long-term ceiling for intuitive semantic
-requests and explanatory surprise, but the lowest confidence until ordinary
-requests resolve quickly and pass blinded playtests.
+For a fixed vocabulary, Option 1 retains the best risk-adjusted implementation
+confidence and the clearest route to directly rendering capturable intermediate
+states. Option 2 has the most direct audited control contract but deliberately
+jumps between worlds. Option 3 has the cleanest statistical geometry and
+explicit fixed-mode reconciliation but depends most strongly on an ongoing
+presentation morph. Option 4 has the highest long-term ceiling for intuitive
+semantic requests and explanatory surprise, plus the best jump-correspondence
+data, but the lowest confidence until ordinary requests resolve quickly and
+pass blinded playtests without unacceptable capture gaps.
+
+If “what I see at every point of Egress can immediately become an exact
+Impression” is a hard product requirement, none of the four proposals fully
+satisfies it as written. Option 1 is the closest starting point. Options 2, 3,
+and 4 would need a Model-level change that promotes sufficiently dense path
+intermediates to authoritative, capturable states; a more elaborate renderer
+cannot close that semantic gap by itself.
 
 ## 6. Unique and novel aspects
 
@@ -467,22 +602,30 @@ requests resolve quickly and pass blinded playtests.
 
 ### Option 2
 
-- A torus-times-box latent topology.
-- One attribute vector serving as chart, public contract, metric source, and
-  steering language.
-- A compact least-squares/natural-gradient Egress pipeline.
-- The per-tile effective-coordinate continuity wake.
-- KDE Attractors with shrinking bandwidth and dual-space rate matching.
+- A torus-times-box public intrinsic topology whose axes have named attribute
+  semantics rather than an opaque latent interpretation.
+- Constructional AttributeLocks and final spherical/population audits that make
+  every core steerable coordinate a bounded claim about realized output.
+- A compact fixed-point constrained least-squares/natural-gradient Egress
+  pipeline with a separate subquantum Traveler accumulator.
+- A custom equal-area spherical grid and a far-first, exactly two-endpoint
+  presentation wake with no per-tile world coordinate.
+- Certified multimodal KDE Attractors with removable evidence, geodesic distance
+  bounds, and dual-space rate matching.
 
 ### Option 3
 
-- A world defined as an exponential-family probability law over observations.
+- A world defined as a coupled exponential-family probability law over typed
+  whole-planet observation records.
 - One free energy generating the mean map, Fisher metric, KL/Bregman comparison,
-  and convex reconciliation geometry.
+  and convex reconciliation geometry, with a bounded atlas for separated modes.
 - Natural/mean dual coordinates that make prevalence a coordinate of the law.
+- A finite spherical responsibility apportionment and moment ledger tying every
+  steerable law mean to one deterministic representative planet.
+- Coordinate-independent spherical innovation and bounded hash-thinned candidate
+  ecology, preserving slots and features across nearby laws.
 - Information geometry for navigation and WFR/Bures only for presentation
   continuity.
-- LGCP and marked-point-process ecology tied, approximately, to global means.
 
 ### Option 4
 
@@ -521,22 +664,35 @@ that every decoded world is interesting or scientifically plausible.
 
 ### Option 2
 
-Option 2 offers many numeric coordinates and potentially broad stylization, but
-only terrain receives a full spatial generative equation. Integer hydrology
-topology is outlined, while most other physical and ecological layers are said
-to be analogous. A triangular sequence of ceilings is a weak model of global
-feedback, and per-tile world coordinates threaten seams and interconnected
-hydrology/climate/ecology. It supplies the least evidence for this criterion.
+Option 2 now has a concrete route to interconnected variety: state-independent
+spherical feature sites, a planetary water/energy/productivity closure, the
+nine declared layers, conserved inventories, bounded ecology, and
+coordinate-specific manifestations over stable candidate slots. Nearby states
+reshape a common feature bank rather than reseeding every detail, and no
+per-tile possibility coordinate can tear physical layers apart.
+
+Its limits are different now. Most layer algorithms remain manifest
+obligations rather than instantiated equations; direct AttributeLocks and
+global corrections may trade away spatial richness to hit audited outcomes;
+and the common feature bank can expose a house style. One fixed public manifold
+also cannot express genuinely new causal regimes. It is plausible, but still
+has less demonstrated generative depth than Option 1.
 
 ### Option 3
 
 Option 3 can generate enormous sample-level variety and encode plausible
-statistical correlations through its archetype hull. Its ecology and living
-continuity could be unusually evocative. However, every world remains inside
-one fitted statistic vocabulary and convex family. Stationary/isotropic field
-assumptions, approximate law-to-sample calibration, and weak explicit
-cross-block physics may produce a recognizable house style or statistically
-valid worlds that do not feel causally connected.
+statistical correlations through its coupled archetype bank. Common spherical
+innovation, nonstationary plate/regime structure, water and drainage closure,
+bounded candidate ecology, and living-mass continuity could make nearby worlds
+both recognizable and unusually evocative. The finite moment ledger makes
+global law means accountable to the final planet rather than relying on an
+asymptotic ecology argument.
+
+However, every world remains inside one fitted statistic vocabulary, bank, and
+bounded regime atlas. Shared low modes and aggressive moment correction can
+produce a recognizable house style or sterilize higher-order structure. A
+planet can satisfy every certified mean and conservation bound while still
+feeling causally weak, repetitive, or uninteresting.
 
 ### Option 4
 
@@ -557,62 +713,52 @@ variation; and no world-quality corpus yet demonstrates the claimed range.
 - **Best likely deliverable:** Option 1.
 - **Highest eventual ceiling:** Option 4.
 - **Most distinctive statistical/ecological family:** Option 3.
-- **Weakest current evidence:** Option 2.
+- **Most direct audited variety controls:** Option 2.
 
 ## 8. Other material differences
 
 | Dimension | Option 1 | Option 2 | Option 3 | Option 4 |
 |---|---|---|---|---|
-| Initial World Space | Finite oblate planet, cube map | Infinite plane | Generic plane; sphere deferred | Finite oblate planet, nested icosahedron |
-| Canonical time | Orbital/environmental forcing | Not integrated into realization | Explicitly left open | Orbital, tidal, seasonal forcing plus replay boundary |
-| Nearby-world coupling | Same residual gradients, smoothly transformed | Same parameterized field family, but path-dependent per-tile coordinates | Nearby laws are close; common sample innovation is ambiguous | Explicit shared innovation thread transformed by state |
-| Continuity | Model reports risk/descriptors; Visualization blends | Model pipeline uses a lagged per-tile effective coordinate | Visualization transports living mass and spectrally reshapes abiotic fields | Model emits law/feature/topology correspondences; Visualization owns presentation history |
-| Multiple plausible consequences | Up to three local compromise directions in flat cases | One least-squares direction | One unique convex target, tending to average modes | Bounded, structurally distinct path modes with explicit selection |
-| Failure model | Errors, bounds, unresolved identities, acceptance gates | Mostly assumes one answer | Fixed iteration/approximation, limited partial-result protocol | `Complete`, deterministic continuation, `Partial`, `Unresolved`, or certified unreachable |
-| Shareable state | Compact coordinate and Impression record | Compact coordinate, but wake history is not addressed | Compact coordinate and means | Merkle-addressed packet; root requires a self-contained chunk closure |
-| Offline maintenance | Hand-designed/fitted manifest | Hand-designed chart and weights | Fitted archetype/statistic/field bank | Compiler-generated operators, bases, bounds, certificates, and fixtures |
-| Delivery shape | One substantial but conventional clean-slate model | Small concept sketch needing redesign | Research-heavy fixed-family model | Multi-stage kernel, planet, ecology, records, and integration program |
+| Initial World Space | Finite oblate planet, cube map | Finite round planet, custom nested twelve-patch equal-area grid | Finite sphere, HEALPix-NESTED twelve-patch profile | Finite oblate planet, nested icosahedron |
+| Canonical time | Orbital/environmental forcing | Integer epoch with orbital, rotational, seasonal, and optional tidal forcing | Integer epoch with orbital, rotational, seasonal, tidal, and phenology forcing | Orbital, tidal, seasonal forcing plus replay boundary |
+| Nearby-world coupling | Same residual gradients, smoothly transformed | State-independent spherical feature sites; attributes change gains, filters, and thresholds | Coordinate-independent modes, plates, candidates, and lineage slots transformed by the law | Explicit shared innovation thread transformed by state |
+| Continuity | Model reports risk/descriptors; Visualization blends | Canonical `q1` plus one far-first two-endpoint Visualization recipe and canonical cooldown | Visualization transports living/biome mass and spectrally reshapes abiotic fields, with bounded rebase | Model emits law/feature/topology correspondences; Visualization owns presentation history |
+| Impression during visible transition | Records the current canonical intermediate state, never the mixture; old-only blended-subject handling is unspecified | Records `q1`; the wake itself is never capturable, and picking is canonical `q1` | Records the newest law; refuses a displayed organism absent from that endpoint | Uses Transition Plan correspondence; otherwise delays exact capture or records value-only with `transition_unresolved` |
+| Multiple plausible consequences | Up to three local compromise directions in flat cases | One constrained least-cost direction; selected Attractor mode stays separate | Bounded regime/Attractor candidates; one unique convex target per selected mode | Bounded, structurally distinct path modes with explicit selection |
+| Failure model | Errors, bounds, unresolved identities, acceptance gates | General `Complete`/`Continue`/`Partial`/`Unresolved`; Egress atomically commits, no-ops, or fails closed | `Complete`/`Pending`/bounded `Partial`/`Unresolved`; atomic commits fail closed | `Complete`, deterministic continuation, `Partial`, `Unresolved`, or certified unreachable |
+| Shareable state | Compact coordinate and Impression record | Compact attribute state and spherical Impression; accumulator/cooldown/wake are run-local | Compact law coordinate and spherical Impression; transport history is run-local presentation | Merkle-addressed packet; root requires a self-contained chunk closure |
+| Offline maintenance | Hand-designed/fitted manifest | Hand-designed attribute/lock, sphere, closure, and numeric manifest with all-state certificates | Fitted archetype/statistic/regime/field bank plus sphere, moment, and numeric certificates | Compiler-generated operators, bases, bounds, certificates, and fixtures |
+| Delivery shape | One substantial but conventional clean-slate model | Substantial attribute-native spherical model with a demanding audit/numeric program | Research-heavy fixed-family spherical model with global moment and transport systems | Multi-stage kernel, planet, ecology, records, and integration program |
 
 ## Cross-reference reconciliation
 
-The current files should be interpreted as Option 3 and Option 4 according to
-their filenames and titles.
+The revisions have resolved most of the source-hygiene and sibling-description
+issues recorded by the previous comparison. Option 2 now uses the repository's
+declared Terrain/Geology/Drainage/Climate order, names the native
+`LaneExecutor`, keeps canonical generation CPU-side, and no longer contains the
+title, signed-Q32, or work-stealing artifacts. Option 3 now describes itself as
+a compact fixed vector rather than claiming to abandon vectors, and its World
+Loom comparison acknowledges both Loom versioning limits and the full
+transport/rewrite/control-path navigation mechanism.
 
-- Option 3's opening statement that the World Loom is styled internally as
-  another "third option" is stale. Option 4 now consistently calls itself the
-  fourth option and V4.
-- Option 3's statement that both designs abandon a latent vector is imprecise:
-  Option 3 still uses an approximately 40-dimensional fixed-point
-  natural-parameter vector. It abandons a generic latent decoder, not
-  fixed-dimensional coordinates.
-- Option 3 overstates that the Loom can add physics without re-versioning.
-  Current Option 4 permits compatible optional extensions using existing
-  opcodes, but new canonical operations require kernel/application versioning
-  and some new phenomena require a new stratum or major package.
-- Option 3's shorthand that optimal transport is the Loom's navigation
-  mechanism remains directionally correct but incomplete. Current Option 4
-  combines multiscale balanced/unbalanced transport with rewrite lengths,
-  directed Finsler/control paths, bounded active-set search, and a
-  JKO-inspired (not classical JKO) proximal probe.
-- Option 3's claim that its prevalence bridge is the tightest of "the three
-  proposals" predates the current four-option set and should not be used in the
-  decision. Option 4 defines canonical prevalence through typed applicable
-  measures and certified bounds.
+Two Option 3 references to Option 2 remain stale:
 
-Option 2 has separate source-hygiene issues. The leading `bwq` in its title
-appears to be an editing artifact. Its implementation comparisons describe the
-current runtime as work-stealing and repeat an incorrect climate-before-geology
-dependency order; the repository instead uses the three-lane `LaneExecutor` and
-the declared Terrain/Geology/Drainage/Climate dependency graph. Its
-"GPU-parallel" realization statement should be read as a possible future
-optimization, not as reusable current authority: current canonical generation
-is CPU-side and GPU work is derived presentation.
+- its opening describes Option 2 as a plane with a travel-gated relaxation
+  wake; and
+- Section 17 says Option 2 retains a path-dependent spatial wake.
 
-The central substantive contrast remains current: Option 3 uses a fixed
-statistical family and Fisher geometry for navigation, with optimal transport
-confined to presentation continuity; Option 4 makes typed measures and programs
-the state and uses transport plus rewrites to choose and explain paths through
-Possibility.
+Current Option 2 instead uses a finite sphere and makes canonical content exactly
+`W(q, x, time)`. Its only wake is a bounded old/new Visualization recipe; no
+resident tile carries a possibility coordinate. Option 3's broader shorthand
+that Options 1 and 2 share a latent-decoder shape is also loose for the current
+Option 2, whose public intrinsic axes and decoded audited attributes are
+deliberately non-opaque.
+
+The central substantive contrast remains current: Option 2 uses public audited
+attribute geometry, Option 3 uses a fixed statistical family and Fisher geometry
+with optimal transport confined to presentation continuity, and Option 4 makes
+typed measures and programs the state and uses transport plus rewrites to choose
+and explain paths through Possibility.
 
 ## Recommendation and decision gates
 
@@ -625,42 +771,56 @@ spikes:
    including sea level, climate, metric probes, visible-tile regeneration, and
    cache/memory plateaus; and
 2. run blinded Yearning/Scope playtests against actual realized prevalence,
-   including rare traits, conflicts, Hold, barren regions, and topology changes.
+   including rare traits, conflicts, Hold, barren regions, topology changes,
+   and Impressions captured during sustained Egress.
 
 Useful ideas from the other proposals can improve an Option 1 successor without
-adopting their entire ontology: Option 4's precisely specified activation-time
-Hold semantics (which would also clarify Option 1's `z_0` lifetime), absolute
-one-sided Scope, shared innovation/version separation, interval/`Unresolved`
-discipline, and explicit transition events are particularly valuable. Doing so
-would still require a new coherent design and appropriate versioning; it should
-not be described as implementing Option 1 unchanged.
+adopting their entire ontology: Option 2's constructional outcome audits,
+request-specific support, and bounded endpoint/cooldown contract; Option 3's
+separate fixed modes, normalized Attractor clusters, and finite moment ledger;
+and Option 4's absolute one-sided Scope, interval/`Unresolved` discipline, and
+explicit transition events are particularly valuable. The revised Options 2
+and 3 also agree with Option 4 on activation-time Hold and a strict split between
+common innovation identity and coordinate-specific manifestation identity.
+Combining these ideas would still require a new coherent design and appropriate
+versioning; it should not be described as implementing Option 1 unchanged.
 
 ### When to choose Option 4 instead
 
 Choose Option 4 only if open-ended causal regimes, relationship topology, and
 explainable structural change are the product's defining durable advantage.
 Even then, commit first only to Stage 0A and 0B. Continue to the planetary
-family only if both of these hold:
+family only if all of these hold:
 
 - at least 99% of the frozen ordinary-intent corpus returns a complete default
   within the native/wasm interaction budgets; and
 - blinded players reliably identify the requested direction while rating the
-  non-obvious consequences coherent, with no visible global reload.
+  non-obvious consequences coherent, with no visible global reload; and
+- Transition Plan correspondence keeps exact in-transition capture above the
+  predeclared availability threshold without recording a blended subject as a
+  false current-world identity.
 
-Failure of either gate should select the cheaper baseline rather than defer the
+Failure of any gate should select the cheaper baseline rather than defer the
 question to later stages.
 
 ### Role of Options 2 and 3
 
-Use Option 2 only as a cheap direct-steering experiment after fixing its numeric
-coordinate, canonical reduction, Hold, and continuity-state contracts. Do not
-build the final world model around the current `Xi` wake.
+Option 2 is now a coherent alternative, not merely a cheap UI/math spike. Choose
+it over Option 1 only if public attribute semantics and constructionally audited
+direct control are more important than the lower-risk latent generator. Before
+committing to it, prove the custom sphere/polar fixtures, all-state AttributeLock
+coverage, fixed-point Egress completion rate, cold planetary closure cost, and
+sustained two-endpoint cache/memory plateau and capture-fidelity rate. Failure
+of the lock or completion gates would undermine its defining advantage.
 
 Use Option 3 as an R&D branch if the project wants to test Fisher geometry,
-convex mean-space steering, or living-mass transport. It should not become the
-core until the law-to-Realization calibration, common innovation coupling,
-mean/natural projection types, Hold/Repress semantics, multimodal Attractors,
-and Canonical navigation enclosure are repaired.
+convex mean-space steering with separated statistical modes, or living-mass
+transport. Its earlier law-to-Realization, common-innovation, projection-typing,
+Hold/Repress, Attractor, and Canonical-enclosure gaps are now specified. It
+should not become the core until the coupled bank and regime atlas pass held-out
+quality tests, the finite moment ledger certifies all steerable attributes, the
+portable numeric path meets its completion/latency gate, and WFR/Bures rebasing
+passes visible continuity and in-transition capture tests.
 
 ### Common evidence required before final selection
 
@@ -678,10 +838,15 @@ Whichever option proceeds must demonstrate:
    activation-time Hold, Disable, conflict, and Scope monotonicity;
 6. a held-out world-quality corpus measuring diversity, repeated motifs,
    conservation/plausibility failures, ecological structure, and nearby-world
-   correspondence; and
+   correspondence;
 7. visible continuity tests across coordinate quanta, river/coast topology,
-   species birth/death/split/merge, cache eviction, and unfinished transitions.
+   species birth/death/split/merge, cache eviction, and unfinished transitions;
+   and
+8. an Egress capture ledger reporting how much traveled time displays the current
+   canonical Realization versus a blend, plus exact, value-only, delayed,
+   refused, and display-mismatched Impression attempts.
 
-Until that evidence exists, the most defensible decision is Option 1 for a
-production-oriented path and Option 4 only for a separately kill-gated research
-path.
+Until that evidence exists, the most defensible production-oriented decision is
+still Option 1. Option 2 is the conditional direct-control alternative, Option 3
+the conditional statistical/transport alternative, and Option 4 the separately
+kill-gated open-ended research path.
