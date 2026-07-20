@@ -12,11 +12,18 @@ decisions, implementation plans, and verification plans. Those later documents m
 representations, but they should trace their obligations and deliberate exceptions to the stable
 requirement identifiers in this document.
 
-The requirements are aspirational and model-independent. They do not describe only the current
-prototype, and they do not require every Model to represent a planet, a volumetric world, complex
-ecology, or every optional concept in the [project overview](Infinite_World_Exploration_Project_Overview.md).
-A compatible pair may support a smaller declared capability set while preserving the invariants
-that apply to it.
+The requirements are aspirational and independent of which proposed Model ontology is selected.
+They do not describe only the current prototype. They do require the common spatial and Egress
+contracts now shared by [Options 1](new-world-model-option-1.md),
+[2](new-world-model-option-2.md), [3](new-world-model-option-3.md), and
+[4](new-world-model-option-4.md), as summarized in the
+[model comparison](new-world-model-comparison.md): one Model State realizes one finite,
+topologically spherical planet, and ordinary Egress advances through prepared, directly
+presentable canonical steps rather than relying on Visualization blending between sparse
+endpoints. The requirements do not require volumetric interiors, complex ecology, or every
+optional concept in the [project overview](Infinite_World_Exploration_Project_Overview.md). A
+compatible pair may support a smaller declared environmental, ecological, temporal, or
+presentation capability set while preserving the planetary and Egress invariants that apply to it.
 
 ## Reading this document
 
@@ -39,6 +46,14 @@ Responsibility labels used in requirement titles have these meanings:
 
 “Available” means that the information can be obtained with its declared meaning when needed. It
 does not imply that the whole world is eagerly materialized or held in memory.
+
+“Ordinary Egress” means travel-gated movement through neighboring reachable Model States. It does
+not include an explicit destination load, Model migration, or a Model-declared exceptional
+structural transition. A “published step” is a canonical Model State that has become authoritative
+for the Traveler and for interaction, inspection, and Impression capture. A prepared next step is
+not yet published. “Direct presentation” means that semantic world content comes from that one
+published state; image-space filtering and other effects that cannot introduce an old-world
+subject or attribute do not make the presentation a cross-state blend.
 
 ## 1. Foundational separation and traceability
 
@@ -65,10 +80,11 @@ be inspected, remembered, shared, or used to guide Egress shall retain a disting
 model meaning even when its presentation varies.
 
 **VIZ-R06 — One-world interpretation.** A Visualization shall interpret one Model State as one
-complete physical world, not as a collection of independently chosen per-region worlds.
+complete planetary world, not as a collection of independently chosen per-region worlds.
 
-**VIZ-R07 — One current Possibility point.** Retained regional history and continuity treatments
-shall not imply that the Traveler has multiple canonical current points in Possibility.
+**VIZ-R07 — One current Possibility point.** A prepared next state, retained endpoint history, and
+continuity treatments shall not imply that the Traveler has multiple canonical current points in
+Possibility.
 
 **VIZ-R08 — Independent spaces.** Possibility Space, World Space, and View Space shall remain
 distinct, and no visual projection or travel aid shall collapse their locations or distance
@@ -79,20 +95,23 @@ Reachable Possibility, or canonical model attributes unless a separately defined
 explicitly turns an action or observation into Model-directed Egress.
 
 **VIZ-R10 — Coherent experiences.** Concurrent or alternate map and embodied presentations shall
-describe the same canonical Traveler location, Model State, relevant model time, simulation time,
-and post-transition world history.
+describe the same canonical Traveler location, published Model State, relevant model time,
+simulation time, and residual transition status.
 
 ## 2. Capability and semantic sufficiency
 
 ### Normative requirements
 
-**VIZ-R11 — Capability declaration (Model/Realization).** A Model shall identify the world,
-environmental, ecological, temporal, observation, and transition capabilities its Realizations
-provide, including material limitations on their extent or fidelity.
+**VIZ-R11 — Capability declaration (Model/Realization).** A Model shall identify the planetary
+spatial profile and the environmental, ecological, temporal, observation, and Egress-step
+capabilities its Realizations provide, including their required preparation closure, direct-step
+bounds, residual-transition classes, and material limitations on extent or fidelity.
 
 **VIZ-R12 — Required versus optional meaning (Cross-cutting).** A compatible Model and
 Visualization shall distinguish capabilities essential to a usable experience from optional
-capabilities whose absence permits a declared reduced experience.
+capabilities whose absence permits a declared reduced experience. Planetary spatial meaning and
+the direct canonical-step semantics of ordinary Egress shall not be downgraded as optional when
+the pair claims to support world presentation and Egress.
 
 **VIZ-R13 — Semantic completeness (Model/Realization).** Each supplied capability shall have
 enough model-defined meaning for a Visualization to interpret values, categories, relationships,
@@ -110,32 +129,37 @@ and accessibility presentations.
 precomputed, generated incrementally, reconstructed, or retained shall not change its canonical
 meaning for identical Model inputs.
 
-**VIZ-R17 — No invented canonical fallback (Visualization).** When required model information is
-missing or unusable, a Visualization shall not present a stylistic estimate as if it were canonical
-Model output.
+**VIZ-R17 — No invented canonical fallback (Visualization).** When required current-state Model
+information is missing or unusable, a Visualization shall not present a stylistic estimate or
+prior-state semantic content as if it were canonical current-state Model output.
 
-## 3. World Space and geometry
+## 3. Planetary World Space and geometry
 
 ### Normative requirements
 
-**VIZ-R18 — World spatial frame (Model/Realization).** A Realization shall provide an addressable
-World Space whose locations have stable meaning within the associated Model State.
+**VIZ-R18 — World spatial frame (Model/Realization).** A Realization shall provide an addressable,
+finite, topologically spherical planetary World Space whose surface locations and declared
+radial or altitude neighborhood have stable meaning within the associated Model State.
 
-**VIZ-R19 — Domain and topology (Model/Realization).** The Realization shall describe the relevant
-topology of World Space, including whether it is planar, planetary, bounded, periodic, disconnected,
-layered, or otherwise non-Euclidean where those distinctions affect presentation or travel.
+**VIZ-R19 — Planetary domain and topology (Model/Realization).** The Realization shall describe its
+sphere, spheroid, or other topologically spherical reference surface; finite extent; spatial charts
+or cells; and any layered, disconnected, or non-Euclidean domains that affect presentation or
+travel. A planar map projection or local tangent frame shall remain a View Space or local
+calculation device, not the topology of the canonical world.
 
 **VIZ-R20 — Location interpretation (Model/Realization).** World locations shall have defined
-units, dimensionality, orientation, reference origins or surfaces, and validity conditions
-sufficient for consistent placement and measurement.
+units, dimensionality, body-fixed orientation, reference surface, normal or radial altitude, chart
+ownership, and validity conditions sufficient for consistent placement and measurement.
 
-**VIZ-R21 — Distance semantics (Model/Realization).** The Model shall make available the physical
-distance or neighborhood meaning needed for Exploration and shall keep it distinct from distance
-or adjacency in Possibility.
+**VIZ-R21 — Distance semantics (Model/Realization).** The Model shall make available the surface
+geodesic and, where altitude is traversable, full three-dimensional path or neighborhood meaning
+needed for Exploration, and shall keep those meanings distinct from chord, projection, View Space,
+and Possibility distances.
 
-**VIZ-R22 — Extent and boundary behavior (Model/Realization).** The Realization shall identify
-finite extents, wraparound, poles, seams, inaccessible domains, or open-ended continuation wherever
-they affect navigation or visual continuity.
+**VIZ-R22 — Extent and chart behavior (Model/Realization).** The Realization shall identify the
+planet's finite extent and the ownership, adjacency, and normalization behavior of poles, seams,
+antipodes, chart edges, vertices, altitude limits, and inaccessible domains wherever they affect
+navigation or visual continuity. Chart boundaries shall not become physical world boundaries.
 
 **VIZ-R23 — Precision semantics (Cross-cutting).** World positions and derived geometry shall
 retain sufficient precision for both intimate movement and long-range exploration, and any loss of
@@ -157,9 +181,10 @@ possibilities so a Visualization does not silently flatten them into a contradic
 boundaries, topology changes, and other intentional discontinuities shall be distinguishable from
 sampling gaps, approximation artifacts, and transition errors.
 
-**VIZ-R28 — Planetary and celestial geometry (Model/Realization).** When applicable, the
-Realization shall provide the size, shape, rotation, orbital relationships, and spatial frames of
-the world and relevant celestial bodies at the canonical fidelity claimed by the Model.
+**VIZ-R28 — Planetary and celestial geometry (Model/Realization).** The Realization shall provide
+the planet's size, shape or flattening, body-fixed frame, and rotation at the canonical fidelity
+claimed by the Model, plus the orbital relationships and spatial frames of relevant celestial
+bodies when those are represented.
 
 **VIZ-R29 — Spatial relationships (Model/Realization).** Canonical connectivity and containment
 relationships that cannot be recovered reliably from local shape alone shall be available when
@@ -177,15 +202,16 @@ point-precision where only an aggregate or approximation exists.
 Model inputs shall describe the same canonical world within declared approximation limits; a
 change of detail alone shall not create a different landform identity.
 
-**VIZ-R33 — Cross-state spatial correspondence (Model/Realization).** For successive nearby Model
-States, the Model shall supply enough correspondence or explicit non-correspondence information for
-the Visualization to reason about which locations and geometric features continue through Egress.
+**VIZ-R33 — Cross-state spatial correspondence (Model/Realization).** For successive published
+Egress steps, the Model shall supply enough address stability, correspondence, or explicit
+non-correspondence information for the Visualization to reason about which planetary locations and
+geometric features continue between the adjacent canonical worlds.
 
 ### Illustrative approaches (non-normative)
 
-- A world could be described through a height surface, an implicit solid, a volumetric field, a
-  collection of connected manifolds, or combinations of those descriptions.
-- Large worlds could use local frames over a stable global address system to preserve nearby
+- A planet could be described through displacement over a spherical or ellipsoidal reference
+  surface, an implicit solid, a volumetric field, or combinations of those descriptions.
+- Local tangent frames over a stable global planetary address system could preserve nearby
   precision without changing the meaning of an Impression location.
 - Coarse geometry could summarize a footprint while finer realizations progressively resolve the
   same terrain, shoreline, or cave system.
@@ -351,8 +377,8 @@ have stable semantics, including whether it describes an entity, population, fie
 region, temporal phase, or aggregate.
 
 **VIZ-R65 — Observation context (Cross-cutting).** A canonical observation used outside the
-immediate presentation shall retain the associated Model identity and version, Model State,
-World Space location, relevant model time, and subject identity or support.
+immediate presentation shall retain the associated Model identity and version, published Model
+State, planetary World Space location, relevant model time, and subject identity or support.
 
 **VIZ-R66 — Canonical relationship inspection (Model/Realization).** Relationships needed to
 understand a subject, such as species membership, drainage membership, habitat association, or
@@ -364,7 +390,7 @@ properties for a canonical observation unless the subject is explicitly a Visual
 
 **VIZ-R68 — Cross-experience agreement (Cross-cutting).** Map selection, embodied inspection, and
 other compatible inspection experiences shall report the same canonical subject and values for the
-same Model State, location, model time, and refinement quality.
+same published Model State, location, model time, and refinement quality, including during Egress.
 
 **VIZ-R69 — Observation quality (Model/Realization).** An observation shall carry enough quality,
 uncertainty, resolution, and provenance meaning to prevent an approximation or aggregate from
@@ -374,9 +400,12 @@ being recorded as exact individual fact.
 Traveler perceives, but they shall not silently change canonical truth; any gameplay rule that
 restricts discoverable information shall remain distinct from data absence or Model uncertainty.
 
-**VIZ-R71 — Impression sufficiency (Cross-cutting).** Canonical observations eligible for an
-Impression shall supply enough identity, context, and attributes for the Impression to retain its
-model meaning in another compatible Visualization.
+**VIZ-R71 — Impression sufficiency and display agreement (Cross-cutting).** Canonical observations
+eligible for an Impression shall supply enough identity, context, and attributes for the Impression
+to retain its model meaning in another compatible Visualization. During ordinary Egress, the
+presented subject, canonical lookup, and Impression shall name the same published Model State. A
+residual mixed-source subject shall instead be ineligible, deferred, recorded only by an explicitly
+supported value fallback, or accompanied by an explicit canonical-versus-appearance distinction.
 
 **VIZ-R72 — Yearning eligibility (Model/Realization).** The Model shall identify which observed
 attributes can meaningfully influence Egress and how their canonical semantics relate to Influence
@@ -386,17 +415,19 @@ and prevalence Scope, without making presentation-only attributes steer Possibil
 same location, relevant model time, and declared refinement shall reproduce the same canonical
 observation regardless of view or resource tier.
 
-## 7. Top-down map experience
+## 7. Top-down planetary map experience
 
 ### Normative requirements
 
 **VIZ-R74 — Overview capability (Visualization).** A compatible top-down experience shall present
-enough World Space context to survey geography and environments beyond the immediate embodied
-vicinity without redefining the world as a flat View Space image.
+enough planetary World Space context to survey geography and environments from the immediate
+embodied vicinity through its supported global extent without redefining the finite planet as a
+flat canonical world.
 
 **VIZ-R75 — Spatial faithfulness (Cross-cutting).** Map placement, orientation, connectivity, and
-distance shall follow declared World Space topology and projection semantics, and material
-projection distortion shall not be presented as a physical property.
+distance shall follow the declared spherical planetary topology and projection semantics. Chart
+seams, interrupted projections, polar treatment, and material projection distortion shall not be
+presented as physical properties or boundaries.
 
 **VIZ-R76 — Multi-scale coverage (Cross-cutting).** The map experience shall preserve meaningful
 context across its supported extents, from local terrain and organisms to regions or planetary
@@ -413,12 +444,13 @@ feature omission shall not imply false precision, false absence, or a changed ca
 map scale shall retain its identity at other scales where that feature remains meaningfully
 represented.
 
-**VIZ-R80 — State and history legibility (Visualization).** Map presentation shall be able to
-distinguish content belonging to the current Realization from retained or reconciled regional
-history when that distinction is material to understanding an Egress transition.
+**VIZ-R80 — State and residual-history legibility (Visualization).** Map presentation shall
+distinguish content belonging to the published Realization from optional or exceptional residual
+endpoint history wherever that distinction is material. Prepared but unpublished content shall not
+appear as the current map world.
 
 **VIZ-R81 — Map uncertainty (Visualization).** Coverage limits, unresolved detail, uncertainty,
-stale transition content, and failures shall not be rendered as confidently known canonical map
+stale residual content, and failures shall not be rendered as confidently known canonical map
 content.
 
 **VIZ-R82 — Dual-space destinations (Cross-cutting).** When Impressions or Attractors contribute
@@ -429,12 +461,13 @@ separate precision, distance, and arrival semantics.
 
 - An overview could combine a base physical map with optional semantic interpretations for climate,
   drainage, ecology, transition provenance, or uncertainty.
-- Different projections could serve local, regional, and planetary contexts while disclosing seams
-  or distortion through presentation rather than changing World Space.
+- Globe, local tangent, and interrupted or continuous map projections could serve local, regional,
+  and planetary contexts while disclosing seams or distortion through presentation rather than
+  changing World Space.
 - Clusters, density surfaces, or representative symbols could summarize organisms at broad scales;
   their meaning could remain population-level rather than individual-level.
-- Transition history could appear as a provenance interpretation that is separate from canonical
-  current-state environmental values.
+- Exceptional or optional residual history could appear as a provenance interpretation separate
+  from canonical current-state environmental values.
 
 ## 8. Embodied and point-of-view experience
 
@@ -444,9 +477,9 @@ separate precision, distance, and arrival semantics.
 interactive three-dimensional presentation in which the Traveler can perceive and move through
 the physical relationships described by the Realization.
 
-**VIZ-R84 — Metric correspondence (Cross-cutting).** Presented scale, relative placement, horizon,
-surface shape, and movement shall correspond to World Space closely enough that exploration,
-inspection, and Impression locations remain meaningful.
+**VIZ-R84 — Metric correspondence (Cross-cutting).** Presented scale, relative placement, local
+up, planetary curvature and horizon, surface shape, and movement shall correspond to World Space
+closely enough that exploration, inspection, and Impression locations remain meaningful.
 
 **VIZ-R85 — Physical interaction (Visualization).** Collision, grounding, fluid entry, occlusion,
 and other embodied affordances shall not materially contradict canonical geometry and physical
@@ -472,9 +505,11 @@ replace canonical World Space addresses.
 the same canonical observation meaning as map inspection, subject to honestly stated differences
 in spatial support and refinement.
 
-**VIZ-R91 — Embodied continuity (Visualization).** Egress, refinement, resource changes, and
-simulation updates shall avoid unexplained popping, teleportation, or global replacement of nearby
-canonical subjects where continuity information permits reconciliation.
+**VIZ-R91 — Embodied continuity (Visualization).** Ordinary Egress shall keep the prepared
+published state available as the direct authoritative presentation and shall use its adjacent-step
+bounds and correspondence to avoid unexplained popping, teleportation, or global replacement.
+Refinement, resource changes, and simulation updates shall not reintroduce prior-state semantic
+content as the current near world.
 
 ### Illustrative approaches (non-normative)
 
@@ -523,29 +558,37 @@ subject or observation.
 frequency shall preserve canonical phase and event meaning within declared error and shall not
 silently shift the Traveler in Possibility.
 
-**VIZ-R100 — Time during Egress (Cross-cutting).** A transition shall identify how model-time
-conditions and simulation time relate across successive Realizations so change caused by time is
-distinguishable from change caused by movement in Possibility.
+**VIZ-R100 — Time during Egress (Cross-cutting).** A prepared step and any residual transition
+shall identify the exact model-time conditions or keys to which its certification applies and how
+simulation time advances around publication, so change caused by time is distinguishable from
+change caused by movement in Possibility.
 
-## 10. Egress transition and continuity information
+## 10. Canonical Egress steps and residual continuity
 
 ### Normative requirements
 
-**VIZ-R101 — No global-reload experience (Visualization).** Movement through nearby reachable
-Model States shall be presented as continuous travel rather than a portal, global scene reset, or
-simultaneous unexplained replacement of the visible world.
+**VIZ-R101 — Canonical microstep experience (Visualization).** Ordinary Egress shall use a direct
+succession of small, complete, published canonical worlds as its authoritative and always-available
+presentation path. It shall not depend on a portal, global scene reset, or long-lived cross-state
+blend as the carrier of travel between sparse endpoints.
 
-**VIZ-R102 — Related neighboring worlds (Model/Realization).** The Model shall make nearby states
-produce related Realizations where practical and shall not require the Visualization to infer all
-continuity solely from unrelated snapshots.
+**VIZ-R102 — Certified neighboring worlds (Model/Realization).** The Model shall select each
+ordinary Egress step and certify the actual representable adjacent endpoint against versioned
+limits on relevant canonical change. The certification shall cover the Model-defined interaction,
+inspection, contact, and Impression neighborhood and the continuous channels, classifiers,
+topology, and entity turnover claimed by its Egress capability profile. Failure to certify a
+usable step shall return a bounded blocked, limited, pending, or unresolved result rather than
+delegate an arbitrary discontinuity to the Visualization.
 
 **VIZ-R103 — Transition path context (Model/Realization).** A transition shall provide enough
-meaning about the ordered path through Model States to distinguish intermediate Realizations from
-an arbitrary blend between only the endpoints.
+meaning about the ordered sequence of certified canonical states to distinguish published,
+inhabited microsteps from mathematical planning points, proof subdivisions, correspondence data,
+and residual presentation. A host shall not skip or coalesce required microsteps into one visual
+blend between distant endpoints.
 
-**VIZ-R104 — Regional realization provenance (Model/Realization).** World content used during
-Egress shall retain the Model State or transition context from which it was canonically realized,
-including retained nearby history.
+**VIZ-R104 — Realization provenance (Model/Realization).** World content used during
+Egress shall retain the exact Model State, model-time keys, and transition context from which it
+was canonically realized, including any retained endpoint history.
 
 **VIZ-R105 — Feature correspondence (Model/Realization).** Stable entities, fields, and geometric
 features shall expose correspondence across successive Realizations where the Model can define it;
@@ -555,52 +598,68 @@ unresolved or nonexistent correspondence shall be explicit.
 sensitivity, chaotic divergence, threshold crossings, topology changes, or other conditions that
 make nearby states produce materially discontinuous results.
 
-**VIZ-R107 — Change classification (Model/Realization).** Transition information shall distinguish
-meaningful canonical change from refinement, stale retained content, simulation evolution, and
-presentation-only change.
+**VIZ-R107 — Change and presentation classification (Model/Realization).** Transition information
+shall distinguish a directly presentable canonical step, a certified exceptional residual, an
+optional presentation residual, and a blocked or unresolved step, as well as meaningful canonical
+change, refinement, stale retained content, simulation evolution, and presentation-only change.
 
-**VIZ-R108 — Retained-history sufficiency (Cross-cutting).** Enough local realization history
-shall be identifiable to reconcile already encountered or nearby content with newly encountered
-content without reinterpreting history as the current Model State.
+**VIZ-R108 — Prepared-next-state and bounded-history sufficiency (Cross-cutting).** Before a step
+is published, the host shall prepare the new state's Model- or profile-defined minimum observation
+or fallback closure. The old state shall remain canonical and displayed until publication can
+atomically switch the Traveler, interaction and contact semantics, canonical presentation,
+inspection and picking, and Impression-bearing generation. Any history retained for residual
+presentation shall be bounded and identifiable; ordinary Egress shall not require regional history
+to stand in for missing current-state content.
 
 **VIZ-R109 — Canonical-state authority (Cross-cutting).** Continuity treatments shall preserve one
 authoritative current Possibility point and shall not feed blended presentation values back into
 the Model as a new canonical state.
 
-**VIZ-R110 — Address preservation (Cross-cutting).** Blending, morphing, preservation, relocation,
-or replacement used for continuity shall not silently change the Traveler's canonical World Space
-location or the address of an Impression.
+**VIZ-R110 — Address preservation (Cross-cutting).** Blending, morphing, correspondence-seeded
+simulation, relocation, or replacement used for residual continuity shall not silently change the
+Traveler's canonical planetary World Space location or the address of an Impression.
 
-**VIZ-R111 — Domain-specific reconciliation (Visualization).** Geometry, water, atmosphere,
-vegetation, ecology, organisms, simulation, and Builds may require different continuity treatment,
-but their combined presentation shall not assert mutually contradictory canonical states.
+**VIZ-R111 — Direct-state presentation and domain-specific residuals (Visualization).** At an
+ordinary published step, inspectable and capturable geometry, water, atmosphere, vegetation,
+ecology, organisms, and Builds shall use the active canonical state. Domain-specific residual
+treatments may operate only where the negotiated profile permits them; they shall remain
+source-tagged, use direct current-state presentation as their fallback, and shall not make the
+combined presentation assert mutually contradictory canonical states.
 
 **VIZ-R112 — Topology-change handling (Cross-cutting).** When correspondence cannot preserve a
 feature through a split, merge, appearance, disappearance, or topology change, the transition shall
-remain deterministic and shall expose enough provenance to avoid a false identity claim.
+remain deterministic and expose enough provenance to avoid a false identity claim. The Model may
+isolate and describe the event, block or redirect Egress, or invoke a separately certified
+exceptional class; it shall not require an unbounded or semantically authoritative blend.
 
 **VIZ-R113 — Reachability and Resonance authority (Model/Realization).** Information about
 Reachable Possibility, local continuation support, or Resonance shall originate from the Model and
 Traveler interaction, and Visualization choice or hardware shall not alter it.
 
 **VIZ-R114 — Exploration/Egress separation (Cross-cutting).** A continuous experience may
-coordinate World Space travel with Egress, but transition information shall preserve their separate
-paths, progress, rates, and arrival conditions.
+coordinate planetary World Space travel with Egress, but transition information shall preserve
+their separate paths, metrics, progress, rates, and arrival conditions. View motion and rendered
+frame subdivision shall not fund, select, enlarge, or skip canonical Egress steps.
 
-**VIZ-R115 — Reproducible transition history (Cross-cutting).** When retained history affects the
-observable presentation, its canonical provenance and deterministic transition inputs shall be
-sufficient to reproduce that presentation under the same Visualization definition and parameters.
+**VIZ-R115 — Reproducible residual history (Cross-cutting).** When retained endpoint history or a
+residual effect affects the observable presentation, its canonical provenance, bounded lifetime,
+progress rule, interruption policy, and deterministic transition inputs shall be sufficient to
+reproduce that presentation under the same Visualization definition and parameters. Such history
+shall never become the source state of a later canonical step.
 
 ### Illustrative approaches (non-normative)
 
-- Terrain might preserve a previously traversed corridor, vegetation might change gradually by
-  cohorts, and transient organisms might disperse or be replaced according to separate policies.
-- Stable identities could support direct feature tracking; fields without identity could use
-  correspondence confidence over shared spatial support.
+- A host could prepare the next state's canonical interaction and Impression neighborhood
+  off-screen, then atomically switch every authoritative generation while refining additional
+  current-state detail afterward.
+- Stable identities could support direct feature tracking and seed new-state simulation; fields
+  without identity could use correspondence confidence over shared spatial support.
 - The Model could flag a drainage bifurcation, biome threshold, or lineage replacement as a
-  high-risk transition so the Visualization allocates a longer reconciliation interval.
-- Newly encountered content could follow later states on the Egress path while a bounded nearby
-  history region preserves what the Traveler has already seen.
+  high-risk transition so it is isolated in one small step, blocked, or assigned a separately
+  certified exceptional presentation class.
+- An optional outer annulus could show source-tagged ecological transport while the interactive and
+  Impression-bearing neighborhood presents the published state directly; an exceptional bounded
+  two-endpoint wake could expose its canonical endpoint and capture status explicitly.
 - A dual-space journey could coordinate rates so World Space and Possibility arrival feel related
   without converting one distance into the other.
 
@@ -609,8 +668,8 @@ sufficient to reproduce that presentation under the same Visualization definitio
 ### Normative requirements
 
 **VIZ-R116 — Distinct information states (Model/Realization).** Canonical absence, uncertainty,
-approximation, unresolved refinement, stale transition content, unsupported capability,
-out-of-domain location, and generation failure shall be distinguishable.
+approximation, unresolved refinement, prepared-but-unpublished content, stale residual content,
+unsupported capability, out-of-domain location, and generation failure shall be distinguishable.
 
 **VIZ-R117 — Uncertainty source (Model/Realization).** Uncertain information shall identify whether
 the uncertainty is inherent to the Model, caused by finite representation, caused by incomplete
@@ -645,8 +704,10 @@ shall retain material uncertainty and refinement context so a coarse inference c
 become an exact portable fact.
 
 **VIZ-R125 — Fallback separation (Visualization).** Placeholder geometry, generic organisms,
-cached imagery, or other continuity and failure fallbacks shall remain distinguishable from valid
-canonical Realization content.
+cached imagery, prior-state content, or other continuity and failure fallbacks shall remain
+distinguishable from valid current-state canonical Realization content. Direct current-state
+content shall be the deterministic fallback when a residual effect is unavailable, interrupted,
+expired, or evicted; stale residual history shall not displace it.
 
 **VIZ-R126 — Local failure containment (Visualization).** A failure to realize or present one
 region, capability, refinement, or optional phenomenon shall not corrupt unrelated canonical state
@@ -676,8 +737,8 @@ shall be attributable to a distinguishable Visualization definition and version 
 presentation and simulation parameters.
 
 **VIZ-R129 — Model State identity (Model/Realization).** The Realization shall preserve the exact
-Model State or Possibility address needed to identify the complete canonical world, independently
-of regional materialization and continuity history.
+published Model State or Possibility address needed to identify the complete canonical planet,
+independently of regional materialization, prepared-next state, and residual continuity history.
 
 **VIZ-R130 — Semantic vocabulary identity (Model/Realization).** Canonical attribute, category,
 unit, relationship, and capability meanings shall be versioned or otherwise distinguishable when
@@ -700,20 +761,22 @@ Model State, World Space location, relevant model time, and declared quality sha
 Realization meaning and canonical subjects.
 
 **VIZ-R135 — Visualization determinism (Visualization).** Identical Visualization definition and
-version, parameters, Realization, location, simulation time, and required history shall produce the
-same observable presentation and transient state.
+version, parameters, Realization, location, simulation time, and required residual state shall
+produce the same observable presentation and transient state.
 
 **VIZ-R136 — Controlled variation (Cross-cutting).** Randomness or procedural variation that can
 affect reproducible observation shall derive from declared deterministic inputs; unrecorded host or
 execution randomness shall not determine canonical identity or promised presentation.
 
 **VIZ-R137 — Hardware and schedule invariance (Cross-cutting).** Hardware capability, concurrency,
-work completion order, caching, and resource tier shall not alter Model output, Reachable
-Possibility, Resonance, or canonical observations for identical inputs.
+work completion order, caching, and resource tier shall not alter Model output, the selected and
+certified Egress-step sequence, Reachable Possibility, Resonance, or canonical observations for
+identical inputs.
 
 **VIZ-R138 — Content provenance (Model/Realization).** Realized information shall retain enough
-provenance to identify its Model version, Model State or transition source, World Space support,
-relevant model time, and refinement or approximation status.
+provenance to identify its Model version, exact source Model State or residual endpoint,
+planetary World Space support, relevant model-time key, publication status, and refinement or
+approximation status.
 
 **VIZ-R139 — Impression reproduction levels (Cross-cutting).** An Impression shall distinguish the
 guarantee of reproducing canonical Model meaning from the stronger, optional guarantee of
@@ -727,29 +790,32 @@ Impression, Build anchor, or canonical observation.
 
 ### Normative requirements
 
-**VIZ-R141 — Large-world applicability (Cross-cutting).** The information model shall support the
-declared World Space extent, including complete planets or mathematically unbounded worlds, without
-requiring the entire Realization to be simultaneously materialized.
+**VIZ-R141 — Planet-scale applicability (Cross-cutting).** The information model shall support one
+complete finite planet, including global closure and local-to-planetary queries, without requiring
+the entire Realization to be simultaneously materialized.
 
 **VIZ-R142 — Multi-resolution equivalence (Cross-cutting).** Coarse, intermediate, and refined
 representations shall preserve the same canonical interpretation within declared quality bounds
 and shall not define tier-specific worlds.
 
 **VIZ-R143 — Coverage metadata (Model/Realization).** Materialized information shall have known
-World Space and temporal coverage, semantic support, refinement, and freshness sufficient to
-combine it without gaps being mistaken for canonical absence.
+planetary World Space and temporal coverage, semantic support, source Model State, publication
+status, refinement, and freshness sufficient to combine it without gaps being mistaken for
+canonical absence or prepared content being mistaken for current content.
 
 **VIZ-R144 — Scheduling independence (Cross-cutting).** Prioritization, cancellation, batching,
-parallelism, and completion order may affect when detail becomes available but shall not affect its
-settled canonical meaning.
+parallelism, and completion order may affect when detail or a prepared step becomes available but
+shall not affect settled canonical meaning or which eligible step is selected and published next.
 
 **VIZ-R145 — Retention independence (Cross-cutting).** Cache size, eviction, recomputation, and
-streaming history shall not change canonical output or identity, except that explicitly retained
-transition history may affect presentation as governed by `VIZ-R108` and `VIZ-R115`.
+streaming history shall not change canonical output, identity, or the sequence of published Egress
+steps. Explicitly retained residual history may affect only presentation as governed by `VIZ-R108`
+and `VIZ-R115`.
 
 **VIZ-R146 — Resource-tier semantics (Visualization).** Resource tiers may change presentation
 density, audiovisual richness, simulation frequency, and refinement latency, but shall not change
-Model State, Reachable Possibility, Resonance, canonical geometry, or canonical observation.
+the selected Egress capability profile, Model State, Reachable Possibility, Resonance, canonical
+geometry, canonical observation, or certified microstep sequence for identical inputs.
 
 **VIZ-R147 — Aggregate conservation (Cross-cutting).** Scale-dependent aggregation shall preserve
 declared extensive quantities, intensive quantities, categories, identities, and relationships
@@ -759,29 +825,32 @@ according to their semantics rather than applying one aggregation rule to all fi
 shall preserve representative diversity and declared abundance meaning and shall not make resource
 limits appear to cause canonical extinction or habitat change.
 
-**VIZ-R149 — Long-travel stability (Cross-cutting).** Extended movement, coordinate magnitude,
-region turnover, and repeated refinement shall not accumulate unbounded drift in canonical
-location, geometry correspondence, time, or identity.
+**VIZ-R149 — Long-travel stability (Cross-cutting).** Extended planetary movement, repeated seam
+and polar crossings, region turnover, sustained Egress, and repeated refinement shall not
+accumulate unbounded drift in canonical location, geometry correspondence, time, or identity.
 
 **VIZ-R150 — Stable refinement boundaries (Visualization).** Changes in spatial or temporal detail
-shall be reconciled so that partition edges, loading order, and refinement thresholds do not appear
-as canonical environmental boundaries.
+shall be reconciled so that spherical chart or patch edges, poles, partition edges, loading order,
+and refinement thresholds do not appear as canonical environmental boundaries.
 
 **VIZ-R151 — Bounded degradation (Visualization).** When available resources cannot sustain the
 preferred experience, degradation shall preserve canonical meaning and inspection before optional
 presentation detail, and shall make unavailable required fidelity evident.
 
 **VIZ-R152 — Performance/gameplay independence (Cross-cutting).** Performance budgets and
-hardware limits shall not decide which Model States are reachable, how Yearnings resolve, or what
-canonical Resonance the Traveler has.
+hardware limits shall not decide which Model States are reachable, how Yearnings resolve, what
+canonical Resonance the Traveler has, or whether a canonical step is enlarged, skipped, or
+reclassified. Insufficient readiness may delay publication or require an explicit replan from the
+unchanged current state.
 
 ## 14. Compatibility, evolution, and validation
 
 ### Normative requirements
 
 **VIZ-R153 — Determinable compatibility (Cross-cutting).** It shall be possible to determine before
-normal use whether a Model/Visualization pair supports the required geometry, semantic,
-ecological, temporal, observation, transition, identity, and quality meanings.
+normal use whether a Model/Visualization pair supports the required planetary spatial profile,
+geometry, semantic, ecological, temporal, observation, Egress-step, preparation/publication,
+residual-transition, identity, and quality meanings.
 
 **VIZ-R154 — Semantic compatibility (Cross-cutting).** Matching capability names alone shall not
 establish compatibility; the pair shall agree on the material meaning, units, domains, identity
@@ -789,7 +858,8 @@ scope, time basis, quality, and invariants of consumed information.
 
 **VIZ-R155 — Required-capability refusal (Visualization).** A Visualization shall decline or enter
 a clearly identified reduced experience when it cannot preserve a required Model capability,
-rather than silently presenting a contradictory world.
+planetary spatial profile, or Egress-step profile. It shall pause or cancel an uncommitted step
+rather than publish a state whose required current-world closure it cannot present.
 
 **VIZ-R156 — Optional-capability degradation (Visualization).** Absence of an optional capability
 may reduce presentation or simulation richness, but shall not change the canonical interpretation
@@ -804,12 +874,14 @@ identify whether existing Model States, Impressions, canonical observations, tra
 and presentation-reproduction claims remain meaningful.
 
 **VIZ-R159 — Cross-platform compatibility (Cross-cutting).** Compatible native, browser, or future
-platform implementations shall preserve canonical semantics and deterministic guarantees even when
-available presentation features differ.
+platform implementations shall preserve canonical semantics, Egress-step selection and
+certification, and deterministic guarantees even when available presentation features differ.
 
 **VIZ-R160 — Verifiable obligations (Cross-cutting).** Each downstream design shall define evidence
-appropriate to its claimed requirements, including cross-view, cross-scale, cross-time,
-cross-transition, cross-tier, and cross-platform comparisons where applicable.
+appropriate to its claimed requirements, including spherical seam, pole, projection, and
+global/local consistency tests; certified-step density and preparation latency; atomic publication
+and Impression agreement; residual interruption and direct-current fallback; and cross-view,
+cross-scale, cross-time, cross-tier, and cross-platform comparisons where applicable.
 
 ## 15. Builds as optional Visualization content
 
@@ -858,8 +930,8 @@ This requirements document intentionally does not choose or define:
 - user-interface controls, bindings, panels, gestures, camera controls, or screen layout;
 - a single map projection, symbol language, artistic style, asset library, animation system, or
   accessibility implementation;
-- a fixed world topology, planet generator, spatial partition, level-of-detail algorithm, or
-  numerical representation;
+- a specific spherical chart or cell hierarchy, exact planet shape or radius, planet generator,
+  spatial partition, level-of-detail algorithm, or numerical representation;
 - the exact contents of Model State or the metric, topology, and path algorithm for Possibility;
 - the gameplay rule coupling Egress to Exploration, the exact use of Resonance, or the resolution
   algorithm for Yearnings;
@@ -880,16 +952,16 @@ This index is navigational, not a substitute for the full requirements.
 |---|---|
 | `VIZ-R01`–`VIZ-R10` | Responsibility boundaries and traceability |
 | `VIZ-R11`–`VIZ-R17` | Capability and semantic sufficiency |
-| `VIZ-R18`–`VIZ-R33` | World Space and geometry |
+| `VIZ-R18`–`VIZ-R33` | Planetary World Space and geometry |
 | `VIZ-R34`–`VIZ-R48` | Environmental and semantic fields |
 | `VIZ-R49`–`VIZ-R61` | Ecology, species, and organisms |
 | `VIZ-R62`–`VIZ-R73` | Canonical observation and inspection |
-| `VIZ-R74`–`VIZ-R82` | Top-down map experience |
+| `VIZ-R74`–`VIZ-R82` | Top-down planetary map experience |
 | `VIZ-R83`–`VIZ-R91` | Embodied and point-of-view experience |
 | `VIZ-R92`–`VIZ-R100` | Model time and simulation time |
-| `VIZ-R101`–`VIZ-R115` | Egress transition and continuity |
+| `VIZ-R101`–`VIZ-R115` | Canonical Egress steps and residual continuity |
 | `VIZ-R116`–`VIZ-R126` | Uncertainty, error, and refinement |
 | `VIZ-R127`–`VIZ-R140` | Identity, provenance, and determinism |
-| `VIZ-R141`–`VIZ-R152` | Scale and performance semantics |
+| `VIZ-R141`–`VIZ-R152` | Planet scale and performance semantics |
 | `VIZ-R153`–`VIZ-R160` | Compatibility, evolution, and validation |
 | `VIZ-R161`–`VIZ-R168` | Builds |

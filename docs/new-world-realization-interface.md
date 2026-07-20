@@ -15,13 +15,15 @@ Terminology and responsibility boundaries follow
 [`conceptual-model.md`](conceptual-model.md). The compared designs are:
 
 - [Option 1](new-world-model-option-1.md), a latent manifold of procedural
-  planets;
-- [Option 2](new-world-model-option-2.md), an attribute-first manifold with a
-  per-tile effective-coordinate wake;
+  planets with certified canonical microsteps;
+- [Option 2](new-world-model-option-2.md), an attribute-first manifold realized
+  as an audited spherical planet, with direct adjacent steps and an exceptional
+  bounded wake;
 - [Option 3](new-world-model-option-3.md), a statistical manifold of
-  world-laws with a deterministic spatial sample; and
+  world-laws with a deterministic spherical representative and certified
+  mixture-geodesic microsteps; and
 - [Option 4](new-world-model-option-4.md), the World Loom's typed,
-  chunk-backed causal constitutions.
+  chunk-backed causal constitutions and adaptive Egress Step Profiles.
 
 The comparative baseline is the
 [`New World Model Comparison`](new-world-model-comparison.md). This document
@@ -37,38 +39,45 @@ from `VIZ-R01` through `VIZ-R168`.
 ## Decision summary
 
 The largest honest common interface is an **immutable semantic snapshot plus
-bounded, typed queries**. It includes:
+bounded, typed queries and prepared canonical Egress steps**. It includes:
 
 - explicit Model, semantic-vocabulary, Model State, snapshot, spatial-domain,
   and model-time identities;
+- one finite, topologically spherical planetary World Space per Model State,
+  with model-specific chart, reference-surface, metric, altitude, and
+  refinement descriptors;
 - capability and semantic descriptors rich enough to negotiate meaning rather
   than names;
 - geometry, field, tile, entity, ecology, relationship, observation, forcing,
   and transition-summary queries;
+- versioned Egress Step Profiles, deterministic next-step preparation,
+  complete adjacent-step certificates, minimum destination-state observation
+  closures, and an atomic host publication protocol;
 - accuracy, error, uncertainty, provenance, per-datum availability, stable
   ordering, pagination, and deterministic continuation;
 - caller-owned, capacity-bounded output and scratch storage; and
 - execution policy, storage, networking, rendering, and simulation kept
   outside the semantic Model interface.
 
-That contract is large enough for a map, embodied presentation, canonical
-inspection, Impression capture, and continuity planning without assuming a
-particular coordinate system, field representation, planet topology, or model
-ontology. It does **not** claim that the four proposals share a state encoding,
-Possibility geometry, generator DAG, ecology representation, or transition
-mechanism.
+That contract is large enough for a planetary map, embodied presentation,
+canonical inspection, Impression capture, and sustained ordinary Egress. It
+does not select a particular spherical chart, reference surface, field
+representation, or model ontology. It does **not** claim that the four
+proposals share a state encoding, Possibility geometry, generator DAG, ecology
+representation, route solver, or residual-transition mechanism.
 
 Three proposal-specific profiles remain necessary:
 
-1. **Option 2 wake-session profile.** The history-dependent `Xi` field cannot be
-   represented as an ordinary immutable snapshot without making its history,
-   integration, checkpoint, revisit, and eviction semantics explicit. As
-   written, Option 2 cannot promise both wake-dependent presentation and
-   retention-independent reproducibility.
-2. **Option 3 law-and-transport profile.** A sample query alone loses the
-   proposal's canonical distinction between a world-law and the deterministic
-   ground sample. Its WFR/Bures transition data also needs a typed transport
-   contract and an overlapping-transition policy.
+1. **Option 2 exceptional-wake profile.** Ordinary `WithinBudget` steps use the
+   common direct-step path. An indivisible `WakeRequired` event additionally
+   needs Option 2's cycle-safe two-endpoint recipe, integer-odometer progress,
+   camera/contact correction bounds, and Traveler-owned cooldown. It never
+   changes the canonical endpoint or supplies Model query values.
+2. **Option 3 law-and-residual-transport profile.** A ground query alone loses
+   the proposal's distinction between a world-law and its deterministic
+   coupled representative. Optional WFR/Bures/Sinkhorn data outside the
+   coherence aperture also needs typed transport semantics; an unfinished
+   residual is discarded when the next canonical step is published.
 3. **Option 4 Loom profile.** Typed measures, typed relation couplings,
    projective restriction laws, chunk closure, deterministic continuations,
    and rich split/merge/topology events cannot be flattened into generic scalar
@@ -81,8 +90,9 @@ unit; they are not a stable plugin ABI. A separately distributed Model should
 instead use an optional versioned byte protocol or WIT-style component boundary
 whose wire version is explicitly separate from semantic Model versions.
 
-These decisions primarily address `VIZ-R01`–`VIZ-R17`, `VIZ-R116`–`VIZ-R160`,
-and provide the information foundation for `VIZ-R18`–`VIZ-R115`. Builds remain
+These decisions directly address `VIZ-R01`–`VIZ-R33`,
+`VIZ-R101`–`VIZ-R160`, and provide the information foundation for the field,
+ecology, map, embodied, and time requirements between them. Builds remain
 optional Visualization content under `VIZ-R161`–`VIZ-R168` and do not become a
 Model query side effect.
 
@@ -150,7 +160,7 @@ meaning must not reidentify a world.
 | `VIZ-R74`–`VIZ-R82` | **Adapter** | The Model supplies projection-independent planetary data and aggregates; map projection, symbology, history display, and dual-space UI remain Visualization work. |
 | `VIZ-R83`–`VIZ-R91` | **Adapter** | Geometry, materials, affordances, organisms, and inspection are sufficient inputs, but collision-grade geometry and far/near presentation policies must be negotiated rather than inferred from tiles. |
 | `VIZ-R92`–`VIZ-R100` | **Direct** | Integer canonical time, orbital forcing, intervals, and climate envelopes are defined. A transition query must carry the time mapping explicitly to satisfy `VIZ-R100`. |
-| `VIZ-R101`–`VIZ-R115` | **Direct** | `TransitionDescriptor`, lineage/entity matching, channel bounds, topology margins, and risk locations fit the common transition-summary surface. Exact retained-presentation replay remains Visualization state. |
+| `VIZ-R101`–`VIZ-R115` | **Direct** | The fixed Egress witness set, actual-quantized-candidate limits, deterministic dyadic selection, complete `TransitionDescriptor`, prepared Impression horizon, and atomic publication fit the common Egress-step surface. Blending is restricted to source-tagged, noncapturable residual presentation. |
 | `VIZ-R116`–`VIZ-R126` | **Direct** | Accuracy grades, componentwise bounds, unresolved identities, and dependency keys fit directly. The common status vocabulary makes implicit error cases explicit. |
 | `VIZ-R127`–`VIZ-R140` | **Direct** | Model, state, entity, lineage, dependency, and determinism identities are strong. The stated `minor` behavior conflicts with hashes that include full `M`; the adapter must use separate semantic-generation and optional-package identities. |
 | `VIZ-R141`–`VIZ-R152` | **Direct** | Lazy bounded queries, immutable caches, refinement error, and schedule independence fit. Cold global work is a performance risk, not an interface mismatch. |
@@ -158,64 +168,66 @@ meaning must not reidentify a world.
 | `VIZ-R161`–`VIZ-R168` | **Adapter** | The Model validates the attachment state/address and supplies terrain frames; Build schema, authored semantics, loading, continuity, and rendering remain a separate Visualization profile. |
 
 **Overall fit.** Option 1 is the cleanest direct implementation of the common
-snapshot/query contract. It needs no Model-specific Visualization interface for
-ordinary realization. Sensitivity and latent derivatives may be exposed as an
-optional diagnostic profile, but a compatible Visualization must not depend on
-latent coordinates to understand canonical fields.
+snapshot/query/Egress contract. It needs no Model-specific Visualization
+interface for ordinary realization. Sensitivity and latent derivatives may be
+exposed as an optional diagnostic profile, but a compatible Visualization must
+not depend on latent coordinates to understand canonical fields or certify a
+step.
 
-### 2.2 Option 2 — attribute manifold with `Xi` wake
-
-| VIZ range | Fit | Realization/Visualization interface assessment |
-|---|---|---|
-| `VIZ-R01`–`VIZ-R10` | **Gap** | The proposal names one canonical `theta_star`, but the experienced tile is `W(Xi(x,t), x)`. Unless `Xi` is explicitly classified as transition presentation with provenance, the same view contains different effective Model States and weakens the one-world interpretation. |
-| `VIZ-R11`–`VIZ-R17` | **Gap** | Attribute groups are versioned, but fields, units, quality, canonical absence, unsupported meaning, and realization fidelity are mostly schematic. `Xi` also makes materialization/history affect the returned world. |
-| `VIZ-R18`–`VIZ-R33` | **Gap** | The infinite plane is clear, but location precision, boundary behavior, geometry support, water geometry, physical affordances, resolution footprints, and cross-state correspondence are not specified to Visualization-contract depth. Adjacent tiles using different `Xi` buckets may create physical seams. |
-| `VIZ-R34`–`VIZ-R48` | **Adapter/Gap** | A field stack is named and terrain has an equation; most other layers are “analogous.” The attribute chart is not a sufficient substitute for field semantics, dependencies, units, mixtures, and error bounds. |
-| `VIZ-R49`–`VIZ-R61` | **Gap** | Ecology and organism density are asserted without a stable species/entity/observation contract, abundance support, or canonical individual boundary. |
-| `VIZ-R62`–`VIZ-R73` | **Gap** | Impressions capture quantized attributes, but canonical subject resolution and presentation-independent observation are under-specified. A mid-wake observation has no defined rule choosing canonical `theta_star` versus local `Xi`. |
-| `VIZ-R74`–`VIZ-R82` | **Adapter/Gap** | Planar fields can drive a map, but coverage, aggregation, uncertainty, stable subjects, and current-versus-wake history would need new descriptors. |
-| `VIZ-R83`–`VIZ-R91` | **Adapter/Gap** | A streaming field stack could drive an embodied view, but seam-free collision, near/far identity, and wake-transition inspection are not established. |
-| `VIZ-R92`–`VIZ-R100` | **Gap** | Canonical time is not integrated. `Xi` uses travel arclength but its integration cadence and relationship to simulation time are unspecified. |
-| `VIZ-R101`–`VIZ-R115` | **Extension/Gap** | The wake is the proposal's continuity mechanism, but it lacks a reproducible history payload, fixed integrator, frame-subdivision rule, revisit policy, cross-tile reconciliation, and composition semantics. A dedicated wake-session interface is mandatory. |
-| `VIZ-R116`–`VIZ-R126` | **Gap** | Accuracy grades, uncertainty sources, refinement meaning, unresolved classifiers, and failure policy are not fully defined. Wake staleness is not distinguishable from canonical state. |
-| `VIZ-R127`–`VIZ-R140` | **Gap** | Integer ids are portable, but fields, navigation, and `Xi` are same-platform floats. The Q32 representation is internally inconsistent (`i32` cannot hold the stated unsigned range), and sub-bucket canonical-state versus bucketed-realization meaning is contradictory. |
-| `VIZ-R141`–`VIZ-R152` | **Gap** | The claimed bucket bound does not hold for a multidimensional, path-dependent wake. Eviction or looped travel can change revisit results or require unbounded history, conflicting with retention and long-travel invariants. |
-| `VIZ-R153`–`VIZ-R160` | **Gap** | Attribute-group matching is too weak for semantic compatibility; cross-platform canonical realization and navigation are not promised. A reduced experimental profile can still be declared honestly. |
-| `VIZ-R161`–`VIZ-R168` | **Adapter/Gap** | Builds are declared external but have no attachment, compatibility, or continuity contract. |
-
-**Overall fit.** Option 2 can expose `W(hat(theta_star), x)` through the common
-immutable snapshot contract after its numeric address and field semantics are
-repaired. That is not, however, the experienced realization described by the
-proposal. Exposing `W(Xi, x)` requires the unique wake-session profile in
-Section 10.2, and the proposal cannot claim reproducible eviction/revisit
-semantics until it chooses one of that profile's explicit history policies.
-
-### 2.3 Option 3 — world-law plus deterministic sample
+### 2.2 Option 2 — audited attribute manifold
 
 | VIZ range | Fit | Realization/Visualization interface assessment |
 |---|---|---|
-| `VIZ-R01`–`VIZ-R10` | **Direct** | One global law coordinate is authoritative; transition morph state stays in the Visualization. The adapter must keep law, deterministic sample, and transient transport distinct. |
-| `VIZ-R11`–`VIZ-R17` | **Extension** | Snapshot capabilities fit, but semantic completeness requires a law/sample authority descriptor and calibrated bridge rather than treating a ground sample as the law itself. |
-| `VIZ-R18`–`VIZ-R33` | **Adapter** | The generic plane is addressable and local fields are lazy, but planetary topology, water geometry, physical affordances, and feature correspondence are deferred or schematic. |
-| `VIZ-R34`–`VIZ-R48` | **Adapter/Extension** | Matérn-like law parameters and deterministic fBm samples need separate descriptors. Stationarity, asymptotic spectral matching, calibration error, and sample coupling are material quality semantics. |
-| `VIZ-R49`–`VIZ-R61` | **Adapter/Extension** | LGCP intensity, marked samples, and trait laws support ecology, but finite samples only approximate the canonical prevalence law. `lambda_max`, stable species/entity identity, and abundance support require repair or explicit unresolved status. |
-| `VIZ-R62`–`VIZ-R73` | **Adapter** | Canonical mean values and sample subjects can support observation if every value says whether it is a law statistic, deterministic sample fact, or calibrated population estimate. |
+| `VIZ-R01`–`VIZ-R10` | **Direct** | One validated integer attribute state denotes one complete planet. Prepared content and the exceptional wake are explicitly noncurrent; collision, picking, inspection, and capture always use the single published endpoint. |
+| `VIZ-R11`–`VIZ-R17` | **Direct** | Capability schemas, Preview/Interactive/Canonical grades, typed results, complete audits, and direct-current-state fallback supply the required semantic and availability distinctions. |
+| `VIZ-R18`–`VIZ-R33` | **Direct** | The finite round planet, unique fixed-precision point, separate equal-area cell hierarchy, polar ownership/control volumes, spherical metric, centimetre altitude, planetary closure, and cross-state event sets are concrete. |
+| `VIZ-R34`–`VIZ-R48` | **Direct** | The declared spherical terrain-to-ecology graph, field semantics, dependency keys, closures, canonical grades, and AttributeLock audits map to common field and quality descriptors. |
+| `VIZ-R49`–`VIZ-R61` | **Direct** | Stable candidates, state-local manifestations, lineages, abundance, food-web relations, and canonical entity queries fit the common ecology/entity surface when their identity scopes remain distinct. |
+| `VIZ-R62`–`VIZ-R73` | **Direct** | Canonical inspection and Impression audits read exactly `W(q)`; old-looking wake subjects are never current canonical picks. Audited attribute and subject provenance are explicit. |
+| `VIZ-R74`–`VIZ-R82` | **Adapter** | Equal-area cells, global closure, aggregates, coverage, and endpoint tags support a planetary map; projection, symbology, and transition disclosure remain Visualization work. |
+| `VIZ-R83`–`VIZ-R91` | **Adapter** | Canonical contact geometry, movement basis, entities, and observation sets support embodied presentation. The exceptional wake additionally requires certified camera/contact correction handling. |
+| `VIZ-R92`–`VIZ-R100` | **Direct** | Signed integer Model time, finite forcing cycle, exact layer time keys, orbital/tidal forcing, and cycle-wide exceptional bounds distinguish time from Egress. |
+| `VIZ-R101`–`VIZ-R115` | **Direct/Extension** | Adjacent-state selection, complete `StepChangeCertificate`, synchronous observation set, direct `WithinBudget` publication, and typed blocking fit the common surface. Only `WakeRequired` needs the Option 2 exceptional-wake profile. |
+| `VIZ-R116`–`VIZ-R126` | **Direct** | Typed semantic results, bounds, continuations for general queries, complete Egress proof, explicit stale/history status, and direct-current fallback fit. |
+| `VIZ-R127`–`VIZ-R140` | **Direct** | Unsigned lattice words, fixed-point kernels, exact state/time/dependency provenance, and Canonical native/wasm operation paths provide strong identity and determinism contracts. |
+| `VIZ-R141`–`VIZ-R152` | **Direct** | Lazy immutable endpoint queries, equal-area aggregation, fixed caps, retention-independent recomputation, one prepared state, and at most two exceptional endpoints are bounded by design. |
+| `VIZ-R153`–`VIZ-R160` | **Direct/Extension** | Semantic capability and direct-step negotiation fit directly; exact exceptional-wake presentation/replay is negotiated separately, while certified direct destination fallback remains compatible. Evidence remains unimplemented. |
+| `VIZ-R161`–`VIZ-R168` | **Adapter** | Build attachment is external to Model State; the common optional Build boundary supplies the remaining authored-content negotiation. |
+
+**Overall fit.** Option 2 now implements the common immutable snapshot and
+ordinary direct-step contract cleanly. There is no per-tile effective
+coordinate. Its only unique continuity surface is the complete, bounded
+`WakeRequired` recipe for an indivisible structural exception; direct `W(q_i)`
+remains canonical and is always the fallback.
+
+### 2.3 Option 3 — world-law plus deterministic representative
+
+| VIZ range | Fit | Realization/Visualization interface assessment |
+|---|---|---|
+| `VIZ-R01`–`VIZ-R10` | **Direct** | One global law coordinate is authoritative; residual morph state stays in the Visualization. The adapter must keep law, deterministic representative, and transient transport distinct. |
+| `VIZ-R11`–`VIZ-R17` | **Extension** | Snapshot capabilities fit, but semantic completeness requires a law/representative authority descriptor and calibrated bridge rather than treating the ground representative as the law itself. |
+| `VIZ-R18`–`VIZ-R33` | **Direct** | The finite HEALPix-NESTED sphere, unique Q0.48 points, separate cells, exact ownership/neighbor rules, spherical-plus-altitude metric, water closure, and common-innovation correspondence are concrete. |
+| `VIZ-R34`–`VIZ-R48` | **Direct/Extension** | Spherical fields, physical closures, and deterministic representative channels fit common queries; the law means, finite moment ledger, and law-to-representative bounds remain part of the statistical profile. |
+| `VIZ-R49`–`VIZ-R61` | **Direct/Extension** | Bounded hash-thinned candidates, stable slots, post-inhibition living measures, entities, trait laws, and abundance supports fit, while law prevalence and realized local occupancy must remain distinct. |
+| `VIZ-R62`–`VIZ-R73` | **Adapter** | Canonical mean values and representative subjects can support observation if every value says whether it is a law statistic, deterministic representative fact, or calibrated population estimate. |
 | `VIZ-R74`–`VIZ-R82` | **Adapter** | Fields, population intensities, and statistics can drive thematic maps; the Visualization must not display expected law mass as exact local presence. |
-| `VIZ-R83`–`VIZ-R91` | **Adapter** | Sample fields and representative organisms can drive an embodied view, provided manifestation density and law/sample error remain inspectable. |
-| `VIZ-R92`–`VIZ-R100` | **Gap** | Canonical time is explicitly left open. Simulation time and transport progress can be represented, but no canonical temporal forcing contract exists. |
-| `VIZ-R101`–`VIZ-R115` | **Extension/Gap** | WFR living-mass and Bures abiotic transition data require a transport profile. The proposal does not define how a second commit rebases or composes with an unfinished morph, which blocks full transition replay. |
-| `VIZ-R116`–`VIZ-R126` | **Direct/Extension** | Three grades and bounds fit; law/sample calibration, finite-population error, Sinkhorn error, and transport uncertainty need profile-specific quality records. |
-| `VIZ-R127`–`VIZ-R140` | **Direct/Gap** | Fixed addresses and dependency keys are portable; live Egress is portable only in Canonical mode. Shared innovation coupling is ambiguous if `theta` changes field seeds. Law identity and sample identity must be separate. |
+| `VIZ-R83`–`VIZ-R91` | **Adapter** | Representative fields and organisms can drive an embodied view, provided manifestation density and law/representative error remain inspectable. |
+| `VIZ-R92`–`VIZ-R100` | **Direct** | Signed integer SI time, portable phase tables, time-conditioned fields, exact time keys, and fixed statistic-time measures separate canonical forcing from simulation and residual progress. |
+| `VIZ-R101`–`VIZ-R115` | **Direct/Extension** | Mixture-geodesic candidate selection, cell-cover certificates, typed turnover budgets, prepared observation sets, atomic publication, and `ContinuityLimited` fit the common surface. Optional out-of-aperture WFR/Bures/Sinkhorn data uses the residual-transport profile. |
+| `VIZ-R116`–`VIZ-R126` | **Direct/Extension** | Three grades and bounds fit; law/representative calibration, finite-population error, Sinkhorn error, and transport uncertainty need profile-specific quality records. |
+| `VIZ-R127`–`VIZ-R140` | **Direct** | Fixed addresses, Canonical enclosures, minimal dependency closures, state-independent common innovation, and sequence-ordered Egress continuations are explicit. Law identity and representative identity remain separate. |
 | `VIZ-R141`–`VIZ-R152` | **Direct/Extension** | Lazy tiles and bounded annulus transport fit scale requirements, but aggregation must distinguish probability-law means, mass intensities, and realized counts. |
-| `VIZ-R153`–`VIZ-R160` | **Adapter** | Observable and accuracy descriptors can negotiate a reduced plane/time-limited experience; exact law/sample and transport profile versions must participate in compatibility. |
-| `VIZ-R161`–`VIZ-R168` | **Gap** | Build reproduction is explicitly left open; only the common external Build boundary can be claimed. |
+| `VIZ-R153`–`VIZ-R160` | **Adapter/Extension** | Planetary, observable, direct-step, and accuracy descriptors negotiate the base experience; exact law/representative and optional residual-transport profile versions participate in richer compatibility. |
+| `VIZ-R161`–`VIZ-R168` | **Adapter** | Build attachment/reproduction semantics remain an external negotiated profile and do not alter the canonical law or representative. |
 
 **Overall fit.** Option 3 maps cleanly to the common snapshot for ordinary
-sample fields and observations, but doing only that would erase its defining
-canonical object. A conforming Option 3 adapter therefore exposes both the
-common snapshot and the statistical-law profile. A continuity-capable
-Visualization also needs the transport profile and a resolved plan-composition
-policy.
+representative fields and observations, but doing only that would erase its
+defining canonical object. A conforming Option 3 adapter therefore exposes both
+the common snapshot and the statistical-law profile. A continuity-capable
+Visualization needs the transport profile only when it chooses the optional
+out-of-aperture residual. The interruption rule is explicit: publication of a
+new microstep discards the unfinished residual and any new effect starts from
+the exact immediately previous state.
 
 ### 2.4 Option 4 — World Loom
 
@@ -230,7 +242,7 @@ policy.
 | `VIZ-R74`–`VIZ-R82` | **Adapter** | Projective fields, measures, coverage, history provenance, and uncertainty can drive a faithful map; projection and symbology remain Visualization concerns. |
 | `VIZ-R83`–`VIZ-R91` | **Adapter** | Geometry, attachment frames, physical channels, entities, ecology, and event data support an embodied view; current host DTOs would need planetary/model-neutral adaptation. |
 | `VIZ-R92`–`VIZ-R100` | **Direct** | Integer canonical time, orbital/tidal/seasonal forcing, and an explicit complete Visualization replay tuple provide the strongest time separation. |
-| `VIZ-R101`–`VIZ-R115` | **Direct/Extension** | Law couplings, bounded feature correspondence, births/deaths/splits/merges, topology events, margins, and path provenance are rich enough, but require the Loom transition-event profile and pagination. |
+| `VIZ-R101`–`VIZ-R115` | **Direct/Extension** | A selected Step Profile, adaptive next-packet certification, required fallback closure, pure preparation, atomic publication, law couplings, bounded feature correspondence, and explicit events fit the common surface. Loom event detail and typed couplings require its extension profile. |
 | `VIZ-R116`–`VIZ-R126` | **Direct** | `Complete`, `Partial`, `Unresolved`, continuations, intervals, residuals, ambiguity, and fail-closed behavior are first-class. |
 | `VIZ-R127`–`VIZ-R140` | **Direct** | Generation, package, artifact, packet, capability, entity, matching, and transition identities are carefully separated. Canonical numeric operation paths are explicit. |
 | `VIZ-R141`–`VIZ-R152` | **Direct** | Projective summaries, hard caps, pagination, structural sharing, cache independence, and exact aggregation laws fit. Feasibility and resolved rate remain research risks. |
@@ -253,14 +265,18 @@ The common interface answers this question:
 > For one immutable canonical Model State, or for one explicitly named
 > transition between canonical states, what canonical world meaning is
 > available at a requested World Space support and model time, with what
-> quality, identity, and provenance?
+> quality, identity, and provenance; and what is the next certified canonical
+> state that may be prepared for direct publication under a selected Egress
+> Step Profile?
 
 It does not answer how the Model stores its coordinate, schedules its solvers,
-chooses an Egress path, simulates weather, constructs meshes, or renders a
-frame. This preserves the responsibility split in `VIZ-R04`, `VIZ-R09`, and
-`VIZ-R38`.
+solves internally for an Egress path, simulates weather, constructs meshes, or
+renders a frame. It does specify the semantic inputs and complete result of
+next-step selection so a host never invents or enlarges a canonical move. This
+preserves the responsibility split in `VIZ-R04`, `VIZ-R09`, `VIZ-R38`, and
+`VIZ-R101`–`VIZ-R114`.
 
-The shared contract has five conceptual layers:
+The shared contract has six conceptual layers:
 
 1. **Identity and vocabulary** identify the Model generation, canonical State,
    semantic definitions, capability revisions, and optional implementation
@@ -272,7 +288,11 @@ The shared contract has five conceptual layers:
    history.
 4. **Typed queries** return canonical geometry, fields, entities,
    relationships, ecology, observations, forcing, and transition information.
-5. **Quality and control envelopes** report availability, approximation,
+5. **Egress preparation** binds a selected profile, current State, intent,
+   Traveler path credit, World Space context, and model time to at most one
+   complete adjacent State, change certificate, transition closure, and
+   minimum observation closure.
+6. **Quality and control envelopes** report availability, approximation,
    uncertainty, provenance, pagination, bounded work, and failure without
    changing semantic meaning.
 
@@ -305,12 +325,12 @@ presentation fallback labeled canonical. A Visualization attaches its own
 provenance to presentation-only values. This is the enforceable form of
 `VIZ-R04`, `VIZ-R05`, `VIZ-R17`, `VIZ-R38`, `VIZ-R62`, and `VIZ-R67`.
 
-Option 3 uses `CanonicalState` for its law and either `ModelDerived` or
-`RepresentativeSample` for ground realizations according to the channel's
-declared contract. Option 2's `Xi` result cannot be `CanonicalState` unless the
-Model State identity includes the complete history that determines it; the
-preferred classification is `PresentationOnly` or `CanonicalTransition` in a
-named wake session. Option 4's transition matches are
+Option 3 uses `CanonicalState` for law statistics and, according to each
+channel's declared bridge, `CanonicalState`, `ModelDerived`, or
+`RepresentativeSample` for facts about the deterministic coupled
+representative. Option 2's direct endpoint fields are `CanonicalState`; its
+exceptional wake composition is `PresentationOnly`, while its certificate and
+recipe are `CanonicalTransition`. Option 4's transition matches are
 `CanonicalTransition`, never endpoint entity identity.
 
 ### 3.3 Snapshot invariants
@@ -327,8 +347,10 @@ An immutable snapshot obeys all of the following:
 - refinements narrow quality or reveal previously unresolved subjects without
   silently changing already confirmed canonical identity;
 - a snapshot may be unavailable because required immutable closure is missing,
-  but missing bytes do not change the Model State it denotes; and
-- transition presentation never mutates either endpoint snapshot.
+  but missing bytes do not change the Model State it denotes;
+- transition presentation never mutates either endpoint snapshot; and
+- a prepared next snapshot is not current, cannot back picking or an
+  Impression, and becomes current only through one atomic host publication.
 
 These rules discharge `VIZ-R06`, `VIZ-R07`, `VIZ-R10`, `VIZ-R16`,
 `VIZ-R32`, `VIZ-R121`, `VIZ-R129`, `VIZ-R133`, `VIZ-R134`, and
@@ -336,13 +358,15 @@ These rules discharge `VIZ-R06`, `VIZ-R07`, `VIZ-R10`, `VIZ-R16`,
 
 ### 3.4 Minimum common capability set
 
-No universal planet or ecology is mandatory. The minimum interface vocabulary
-is mandatory; individual capabilities are negotiated. A usable experience
-profile declares which of these are required:
+A finite topologically spherical planet is mandatory for every candidate Model
+covered by this contract. A product profile that supports Egress also requires
+direct canonical-step preparation; neither may be reduced to a planar world or
+a sparse-endpoint blend. Environmental and ecological detail remains
+negotiated. A usable experience profile declares which of these are required:
 
 | Common capability family | Minimum semantic promise when claimed |
 |---|---|
-| World domain | Stable point/cell addresses, topology, metric or neighborhood meaning, extent, precision, and boundary behavior. |
+| Planetary World domain | One finite topologically spherical reference domain, stable point/cell addresses, body-fixed frame, surface and altitude metrics, extent, precision, and chart/seam/pole behavior. |
 | Geometry | Canonical physical support, representation kind, material/affordance meaning, resolution footprint, and error. |
 | Fields | Typed continuous, categorical, probability, count, identity, mixture, or structured values with spatial/time support. |
 | Entities | Canonical subjects with identity scope, defining support, attributes, margins, and optional correspondence hints. |
@@ -350,11 +374,14 @@ profile declares which of these are required:
 | Relationships | Directed or undirected typed edges/couplings that cannot be inferred safely from shape or co-location. |
 | Observations | Presentation-independent canonical facts suitable for inspection and, at Canonical grade, Impression capture. |
 | Forcing | Canonical model-time conditions, intervals, cycles, and response envelopes; never live Visualization weather. |
-| Transition summary | Endpoint/path provenance, channel change bounds, correspondence status, risk, and change classification. |
+| Egress step | Versioned profile, deterministic adjacent-state selection, complete covered change certificate, minimum new-state observation closure, direct/optional/exceptional/blocked classification, and publication invariants. |
+| Transition summary | Adjacent endpoint/path provenance, channel change bounds, correspondence status, risk, events, and residual classification. |
 | Attachment | Canonical frame and feature information used by optional Builds without mutating the Realization. |
 
-The first seven support both map and embodied experiences. Forcing and
-transition may be absent in a declared static or non-Egress reduced experience.
+The planetary domain and the geometry-through-observation families support both
+map and embodied experiences. Forcing may be absent only from a declared
+temporally static profile. Egress steps and transition summaries may be absent
+only from a non-Egress experience; they are mandatory when Egress is claimed.
 Attachment may be absent when Builds are unsupported. The compatibility report
 must say so before normal use (`VIZ-R12`, `VIZ-R153`–`VIZ-R157`).
 
@@ -437,11 +464,13 @@ thread must invoke it. The host may invoke the same call:
 - in one of the native lane executor's priority lanes; or
 - in a deterministic headless harness.
 
-The request carries semantic work and item caps. If the model cannot finish
-within them, it returns `Partial` or `Unresolved` with a deterministic
-continuation. It never spawns a thread or waits for I/O. Cancellation is a host
-decision: a canceled invocation publishes no output, and retrying the same
-request/continuation has the same meaning (`VIZ-R137`, `VIZ-R144`).
+General query requests carry semantic work and item caps. If the Model cannot
+finish within them, it returns `Partial` or `Unresolved` with a deterministic
+continuation. Egress uses the selected Step Profile's Model-owned semantic cap;
+a caller may delay or cancel an invocation but cannot submit a cheaper cap that
+changes the chosen step. A canceled invocation publishes no output, and
+retrying the same request/continuation has the same meaning. Neutral code never
+spawns a thread or waits for I/O (`VIZ-R137`, `VIZ-R144`).
 
 Model implementations may internally expose declarative job graphs to a host
 adapter, following the existing `TaskExecutor` pattern. That graph is an
@@ -533,15 +562,15 @@ canonical time in `StateId`, but must declare that choice. It always excludes:
 - `ArtifactId` unless the artifact changes semantics;
 - cache keys that are not semantic dependencies;
 - current refinement residency;
-- current transition-blend state;
+- prepared-next state and residual-presentation state;
 - Traveler location;
 - View Space and camera state; and
 - Visualization resource tier or simulation time.
 
 An Option 4 `StateAddress` maps to `(GenerationId, StateId)` and its envelope
-maps to an explicit state closure. Option 1's `(M, q)`, Option 2's repaired
-fixed-point global coordinate, and Option 3's `(M, hat(theta))` each receive a
-canonical encoding whose digest is `StateId`.
+maps to an explicit state closure. Option 1's `(M, q)`, Option 2's validated
+unsigned attribute lattice point, and Option 3's `(M, hat(theta))` each receive
+a canonical encoding whose digest is `StateId`.
 
 ### 5.3 Capability descriptor
 
@@ -585,6 +614,33 @@ This is the shared answer to `VIZ-R11`, `VIZ-R13`–`VIZ-R15`,
 `VIZ-R34`–`VIZ-R48`, `VIZ-R64`, `VIZ-R72`, `VIZ-R130`, and
 `VIZ-R147`.
 
+Every Egress-capable Model additionally publishes at least one profile:
+
+```rust
+#[derive(Clone, Debug)]
+pub struct EgressStepProfileDescriptor {
+    pub id: EgressStepProfileId,
+    pub revision: u32,
+    pub determinism: DeterminismGrade,
+    pub observation_capability: CapabilityId,
+    pub impression_horizon: SpatialSupportDescriptor,
+    pub contact_support: SpatialSupportDescriptor,
+    pub continuous_bounds: BoundedChangeSchema,
+    pub event_bounds: BoundedEventSchema,
+    pub minimum_closure: RealizationClosureSchema,
+    pub residual_classes: BoundedResidualClassSet,
+    pub semantic_work_cap: WorkLimit,
+    pub semantics_digest: [u8; 32],
+}
+```
+
+The profile fixes what a step covers and bounds, not how many pixels a renderer
+draws. Its witness/cover, change channels, contact rules, topology and entity
+turnover limits, exact time-key policy, result caps, and minimum publishable
+closure are Model semantics. A camera, resource tier, caller work cap, or
+Visualization preference cannot relax them or select a different endpoint
+after planning (`VIZ-R11`, `VIZ-R102`, `VIZ-R137`, `VIZ-R146`).
+
 ### 5.4 Semantic vocabulary records
 
 Names are human-facing metadata, not compatibility keys. A semantic vocabulary
@@ -623,7 +679,7 @@ Examples of incompatible meanings that must receive different descriptors are:
 - species identity versus lineage matching key versus rendered asset id;
 - probability of a category versus mixture mass of categories;
 - per-area flow accumulation versus river entity membership; and
-- Option 3 law expectation versus one deterministic sample value.
+- Option 3 law expectation versus one deterministic representative value.
 
 ### 5.5 Capability and semantic adapters
 
@@ -652,14 +708,17 @@ Impressions (`VIZ-R124`, `VIZ-R154`, `VIZ-R158`).
 
 ### 6.1 Spatial-domain descriptor
 
-No common `x, y` or planet face enum can represent all four proposals honestly.
-World Space is therefore defined by a descriptor and canonical, schema-tagged
-address bytes.
+No common planet-face enum can represent all four proposals honestly. All four
+do share a finite, topologically spherical planetary invariant. World Space is
+therefore defined by a required planetary descriptor and canonical,
+schema-tagged address bytes rather than by common latitude/longitude or planar
+`x, y` coordinates.
 
 ```rust
 #[derive(Clone, Debug)]
 pub struct WorldDomainDescriptor {
     pub id: SpatialDomainId,
+    pub planet: PlanetDescriptor,
     pub address_schema: AddressSchemaId,
     pub cell_schema: Option<AddressSchemaId>,
     pub dimension: u8,
@@ -670,6 +729,17 @@ pub struct WorldDomainDescriptor {
     pub precision: PrecisionDescriptor,
     pub boundary: DomainBoundaryDescriptor,
     pub refinement: Option<SpatialHierarchyDescriptor>,
+}
+
+#[derive(Clone, Debug)]
+pub struct PlanetDescriptor {
+    pub reference_surface: ReferenceSurfaceDescriptor,
+    pub body_frame: BodyFrameDescriptor,
+    pub surface_topology: SurfaceTopology,
+    pub surface_metric: MetricDescriptor,
+    pub altitude: AltitudeDescriptor,
+    pub finite_extent: ExtentDescriptor,
+    pub rotation: RotationDescriptor,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -691,21 +761,24 @@ pub struct CellAddress {
 The fixed capacities are illustrative profile limits, not semantic limits.
 Wire and in-process profiles publish their actual maximum before use.
 
-The descriptor states whether the domain is planar, planetary, bounded,
-periodic, layered, disconnected, volumetric, or model-specific; how distance
-and neighborhoods work; which axes and units addresses represent; where seams,
-poles, or invalid addresses occur; and whether a cell is an aggregate support
-rather than another point encoding. This supports `VIZ-R18`–`VIZ-R23` and
-prevents Option 4's hierarchical cell from being confused with its barycentric
-surface point.
+`surface_topology` is topologically spherical and `finite_extent` is finite for
+every compatible base profile. `reference_surface` may be a sphere, oblate
+spheroid, or another declared spherical surface. The enclosing domain may add
+layered, disconnected, volumetric, inaccessible, or model-specific subdomains,
+but those additions do not turn a projection or tangent plane into canonical
+World Space. The descriptor defines surface and three-dimensional distance,
+neighborhoods, units, address ownership, seams, poles, antipodes, invalid
+altitudes, and whether a cell is aggregate support rather than another point
+encoding. This supports `VIZ-R18`–`VIZ-R23` and prevents any proposal's
+hierarchical cell from being confused with its point address.
 
 Adapters map addresses as follows:
 
 | Proposal | Point address | Aggregate/refinement address |
 |---|---|---|
 | Option 1 | Cube face + two Q2.46 coordinates + centimetre altitude | Cube-map quadtree cell, level, halo |
-| Option 2 | Signed fixed-point planar coordinate; exact format must be added | Planar tile/region index and resolution |
-| Option 3 | Fixed-point coordinate in the declared plane/domain | Field tile/region and sample footprint |
+| Option 2 | Equal-area-grid fixed-precision cell subcoordinate or unique pole variant + centimetre altitude | Separate `(level, nested pixel)` equal-area cell and polar control-volume keys |
+| Option 3 | HEALPix patch + two Q0.48 coordinates + centimetre altitude under canonical seam ownership | HEALPix-NESTED patch/Morton cell and level |
 | Option 4 | Icosahedron face + exact barycentric Q2.46 coordinates + centimetre altitude | Separate nested-icosahedron cell address and level |
 
 ### 6.2 Spatial support
@@ -755,11 +828,14 @@ pub enum TimeSelector {
 ```
 
 Visualization simulation time and wall-clock time never appear in a canonical
-Model query. A Visualization records their mapping separately. Option 1 and
-Option 4 can advertise canonical forcing time. Options 2 and 3 must advertise
-`Timeless` or a temporally limited reduced profile until their designs add
-canonical time. This makes partial compatibility visible under `VIZ-R92`–
-`VIZ-R100` and `VIZ-R157`.
+Model query. A Visualization records their mapping separately. All four
+proposals advertise signed integer SI time from a versioned epoch and canonical
+forcing/time-key semantics. The exact forcing cycles, phase bases, temporal
+field supports, and interval behavior remain capability-specific. Prepared
+steps bind the exact time keys or certified interval to which their change
+bounds and observation closure apply; a time-key change can stale a prepared
+step without changing its source State. This discharges `VIZ-R92`–`VIZ-R100`
+without conflating model time, residual progress, or simulation time.
 
 ## 7. Representative object-safe Rust façade
 
@@ -792,6 +868,20 @@ pub trait RealizationModel: core::fmt::Debug {
         continuation: Option<&ContinuationToken>,
         scratch: &mut ScratchSpace<'_>,
     ) -> Result<QueryStatus<Box<dyn RealizationSnapshot>>, ModelError>;
+
+    fn plan_egress(
+        &self,
+        request: &EgressPlanRequest<'_>,
+        out: &mut EgressPlanOutput<'_>,
+        scratch: &mut ScratchSpace<'_>,
+    ) -> Result<QueryStatus<PageInfo>, ModelError>;
+
+    fn prepare_egress_step(
+        &self,
+        request: &EgressStepRequest<'_>,
+        out: &mut PreparedEgressStepOutput<'_>,
+        scratch: &mut ScratchSpace<'_>,
+    ) -> Result<EgressPreparationStatus, ModelError>;
 
     fn transition(
         &self,
@@ -892,7 +982,141 @@ canonical initialization. In particular, Option 4 may need a deterministic
 continuation or may remain unresolved after its immutable closure has been
 validated.
 
-### 7.2 State input and missing chunks
+### 7.2 Egress planning, preparation, and publication
+
+The proposals use different coordinates and route solvers, but share the same
+transaction boundary. A representative semantic binding is:
+
+```rust
+#[derive(Clone, Debug)]
+pub struct EgressPlanRequest<'a> {
+    pub current: &'a ValidatedState,
+    pub profile: EgressStepProfileId,
+    pub intent: &'a NormalizedIntentSet,
+    pub attractors: &'a NormalizedAttractorSet,
+    pub traveler_policy: &'a TravelerEgressPolicy,
+    pub origin: WorldAddress,
+    pub time: TimeSelector,
+}
+
+#[derive(Clone, Debug)]
+pub struct EgressStepRequest<'a> {
+    pub selected_plan: &'a SelectedEgressPlan,
+    pub current: &'a ValidatedState,
+    pub navigation_sequence: u64,
+    pub traveler_path: &'a CanonicalWorldPath,
+    pub session: &'a EgressSessionState,
+    pub time: TimeSelector,
+    pub continuation: Option<&'a ContinuationToken>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StepPresentationClass {
+    Direct,
+    DirectWithOptionalResidual,
+    CertifiedExceptionalResidual,
+}
+
+#[derive(Clone, Debug)]
+pub struct PreparedEgressStep {
+    pub from: SnapshotIdentity,
+    pub to: PreparedState,
+    pub profile: EgressStepProfileId,
+    pub navigation_sequence: u64,
+    pub exact_time_keys: BoundedTimeKeySet,
+    pub consumed_credit: CanonicalLength,
+    pub next_session: EgressSessionState,
+    pub presentation: StepPresentationClass,
+    pub certificate: StepChangeCertificate,
+    pub minimum_observation: RealizationClosure,
+    pub transition: TransitionClosure,
+    pub provenance: ProvenanceRecord,
+}
+
+#[derive(Clone, Debug)]
+pub enum EgressPreparationStatus {
+    Ready(PageInfo),
+    NoChange {
+        next_session: EgressSessionState,
+        reason: EgressNoChangeReason,
+    },
+    Blocked {
+        next_session: EgressSessionState,
+        reason: EgressBlockReason,
+        bounds: QualityBound,
+        evidence: Option<ReachabilityCertificate>,
+    },
+    Pending {
+        next_session: EgressSessionState,
+        continuation: ContinuationToken,
+    },
+    Unresolved {
+        next_session: EgressSessionState,
+        reason: UnresolvedReason,
+        bounds: QualityBound,
+    },
+    NeedsInput {
+        next_session: EgressSessionState,
+        need: InputNeed,
+        continuation: ContinuationToken,
+    },
+}
+```
+
+`NormalizedIntentSet`, plan modes, navigation accumulators, cooldown state, and
+credit formats are schema-tagged because their mathematical content differs by
+Model. Their common invariants are more important than pretending that they
+share one vector representation:
+
+- a plan binds the exact source State, intent/Attractor digests, selected mode,
+  Step Profile, and applicable Traveler policy;
+- `prepare_egress_step` is pure and returns at most one adjacent canonical
+  State; it does not mutate the Traveler or publish the destination;
+- selection and certification use the profile's Model-owned semantic cap.
+  Caller scheduling may delay work but cannot reduce the cap and thereby
+  choose a different path;
+- `Ready` contains the complete certificate and minimum observation closure
+  needed before publication. No certificate continuation may arrive after the
+  destination becomes current;
+- `Pending`, `NeedsInput`, `Blocked`, `NoChange`, or `Unresolved` leaves the
+  current State authoritative and follows the proposal's explicit credit and
+  session-update rule; and
+- the navigation sequence and source/time/intent bindings prevent a completed
+  stale preparation from racing a newer current State.
+
+A local continuity limit or rejected candidate ray is a local
+`EgressBlockReason`/`EgressNoChangeReason`; exhausted bounded search is
+`Pending` or `Unresolved`. Only proven global unreachability carries a complete
+`ReachabilityCertificate`; the other outcomes must not be promoted to global
+impossibility.
+
+Options 1 and 2 adapt their single compromise direction to one default plan.
+Option 3 exposes its selected statistical regime/Attractor mode, and Option 4
+uses its bounded ordered modes and explicit selection. This common surface does
+not require the four route solvers to manufacture the same kind of plan.
+
+Publication is a host transaction, not a Model method. The host keeps the
+source State canonical and directly displayed while it builds at least
+`minimum_observation` from the destination, plus any negotiated current-view
+Impression-bearing content. A view/layout change may extend or cancel that
+preparation but cannot change its certified endpoint. The host then atomically
+switches the Traveler State, collision/contact generation, canonical
+presentation generation, inspection/picking generation, and Impression-bearing
+generation. Prepared content cannot be inspected or captured as current. After
+publication, missing higher detail refines from the new State or uses a declared
+current-State placeholder; old semantic content never fills the gap as though
+current.
+
+`Direct` is the ordinary path. `DirectWithOptionalResidual` still publishes and
+falls back to the destination directly; any residual is source-tagged,
+nonauthoritative, bounded, and subject to the profile's interaction/capture
+rules. `CertifiedExceptionalResidual` is not ordinary Egress and is available
+only when the negotiated profile supplies a complete bounded recipe before
+publication. A host that cannot present the selected profile pauses or cancels
+the uncommitted preparation; it does not enlarge, skip, merge, or downgrade the
+step (`VIZ-R101`–`VIZ-R115`).
+
+### 7.3 State input and missing chunks
 
 ```rust
 pub struct StateInput<'a> {
@@ -920,7 +1144,7 @@ pub struct ValidatedState {
 is not a wire identity or persisted state. Persisted identity remains the
 canonical state address and its required immutable closure.
 
-### 7.3 Common request header
+### 7.4 Common request header
 
 ```rust
 pub struct QueryHeader<'a> {
@@ -953,7 +1177,7 @@ requests use the same header and add their typed selector. Inputs are
 normalized before hashing. A continuation is valid only for the same snapshot,
 request digest, semantic package, and query revision.
 
-### 7.4 Caller-owned outputs
+### 7.5 Caller-owned outputs
 
 ```rust
 pub struct SampleOutput<'a> {
@@ -1042,6 +1266,22 @@ without conflating them. NaN, zero, an empty batch, `Option::None`, and a generi
 error are not acceptable substitutes (`VIZ-R14`, `VIZ-R17`,
 `VIZ-R116`–`VIZ-R126`).
 
+Publication role is an orthogonal, host-owned tag on materialized pages:
+
+```rust
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PublicationStatus {
+    DetachedSnapshot,
+    PublishedCurrent,
+    PreparedNext,
+    RetainedResidualEndpoint,
+}
+```
+
+Changing `PreparedNext` to `PublishedCurrent` is the atomic transaction in
+Section 7.2; it does not regenerate the datum or alter its Model provenance.
+`RetainedResidualEndpoint` cannot be mistaken for current canonical content.
+
 ### 8.3 Accuracy and quality
 
 ```rust
@@ -1080,7 +1320,7 @@ into one confidence percentage.
 
 Canonical grade means the model's reference semantic/numeric contract, not
 that an approximate physical model has zero modeling error. Option 3's
-law-to-sample calibration and Option 4's approximate SPDE ensemble remain
+law-to-representative calibration and Option 4's approximate SPDE ensemble remain
 declared approximations even when evaluated bit-identically.
 
 ### 8.4 Provenance
@@ -1102,8 +1342,10 @@ pub struct ProvenanceRecord {
 ```
 
 Transition provenance identifies endpoint states and, when material, path,
-checkpoint, or retained-history origin. It never changes the authoritative
-current state. This supports `VIZ-R65`, `VIZ-R80`, `VIZ-R100`,
+checkpoint, or retained-history origin. Together with the host-owned
+`PublicationStatus`, it distinguishes current, prepared, and residual material
+without changing the authoritative current state. This supports `VIZ-R65`,
+`VIZ-R80`, `VIZ-R100`,
 `VIZ-R103`–`VIZ-R110`, `VIZ-R115`, `VIZ-R124`, and `VIZ-R138`.
 
 ### 8.5 Continuation tokens
@@ -1197,24 +1439,47 @@ or wall-clock-driven weather. A Visualization records the mapping from model
 time into its simulator separately (`VIZ-R42`, `VIZ-R46`,
 `VIZ-R92`–`VIZ-R100`).
 
-### 9.7 Transition summary
+### 9.7 Egress step and transition summary
 
-A common `TransitionRequest` identifies:
+A prepared step's `StepChangeCertificate` identifies:
+
+- the exact adjacent source and destination States, Step Profile, planning
+  point or mode, navigation sequence, World Space origin, and model-time keys;
+- the Model-defined covered Impression/contact neighborhood and any sparse
+  wider context;
+- conservative change bounds for every profile-required continuous channel
+  over that coverage, not only at unbounded point samples;
+- terrain/contact bounds and the complete capped classifier, topology, lineage,
+  entity, or relation turnover set required by the profile;
+- known sensitivity, margins, proof residuals, and unresolved or explicit
+  non-correspondence; and
+- the dependency/proof closure that selected the actual representable
+  destination.
+
+The certificate is a proof about one complete adjacent canonical world, not a
+blend curve or a claim that every pixel delta is imperceptible. If no usable
+representable step can satisfy the selected profile, the Model returns a typed
+blocked, limited, pending, or unresolved result. It never asks the Visualization
+to bridge an arbitrary distant endpoint.
+
+A common `TransitionRequest` for additional detail identifies:
 
 - from/to validated State identities;
-- an ordered canonical path or path id when the Model defines one;
+- the Step Profile and ordered canonical path or path id when the Model defines
+  one;
 - requested World Space bounds and model-time relation;
 - channel, entity, ecology, and relationship interests;
-- accuracy, event/correspondence policy, caps, and continuation; and
-- the Visualization history context only when a proposal-specific profile
-  explicitly consumes it.
+- accuracy, event/correspondence policy, caps, and continuation.
 
 The common result can contain channel change bounds, change classification,
 continuity risk, correspondence candidates or explicit non-correspondence,
-affected supports, topology-risk summaries, recommended maximum presentation
-step, and provenance. Correspondence is transition-local evidence. The common
-summary does not imply a spatial deformation, transport velocity, or generic
-blend rule; those belong to profiles (`VIZ-R101`–`VIZ-R115`).
+affected supports, topology-risk summaries, event pages, residual descriptors,
+and provenance. Correspondence is transition-local evidence. It may seed
+new-State simulation but does not keep an old subject canonically alive. The
+common summary does not imply a spatial deformation, transport velocity, or
+generic blend rule; those belong to explicit residual profiles. A host presents
+every required intermediate State in order and cannot coalesce several
+certificates into one transition (`VIZ-R101`–`VIZ-R115`).
 
 ### 9.8 Build attachment
 
@@ -1240,7 +1505,7 @@ Option 1 needs only a mechanical common adapter:
 | Food web and habitat membership | Relationship query |
 | Canonical attribute record | Observation query at Canonical grade |
 | `Sensitivity` | Common transition risk plus optional sensitivity diagnostic profile |
-| `TransitionDescriptor` | Common transition summary |
+| `egress_step` / `TransitionDescriptor` | Single-mode common plan, prepared step, certificate, observation closure, and transition summary |
 
 The adapter must add transactional output, item/work caps, pagination, and
 semantic descriptors that the proposal's short Rust sketch omits. It must also
@@ -1248,97 +1513,71 @@ separate `GenerationId` from optional package/artifact identity and encode
 exact-species identity separately from persistent lineage-slot correspondence.
 No latent coordinate or Jacobian is required by a Visualization.
 
-### 10.2 Option 2 wake-session profile
+### 10.2 Option 2 exceptional-wake profile
 
-The immutable common snapshot for Option 2 is the canonical field
-`W(hat(theta_star), x)`. The experienced wake field `W(Xi(x,s), x)` is a
-different, history-dependent view. It needs a profile such as:
+Option 2's validated lattice state maps directly to `SnapshotIdentity`; its
+unique equal-area point and cell encodings map to the required planetary
+schemas; and `WithinBudget` Egress maps entirely to the common direct-step
+surface. The adapter exposes the Traveler-owned Navigation Accumulator as
+versioned `EgressSessionState`, not as Model State.
+
+Only a `WakeRequired` prepared step uses this extension:
 
 ```rust
-pub trait WakeRealizationSession: core::fmt::Debug {
-    fn identity(&self) -> &WakeSessionIdentity;
-
-    fn advance(
-        &mut self,
-        request: &WakeAdvanceRequest<'_>,
-        out: &mut WakeDeltaOutput<'_>,
-        scratch: &mut ScratchSpace<'_>,
-    ) -> Result<QueryStatus<PageInfo>, ModelError>;
-
-    fn effective_samples(
-        &self,
-        request: &SampleRequest<'_>,
-        out: &mut SampleOutput<'_>,
-        scratch: &mut ScratchSpace<'_>,
-    ) -> Result<QueryStatus<PageInfo>, ModelError>;
-
-    fn checkpoint(
-        &self,
-        out: &mut [u8],
-    ) -> Result<QueryStatus<CheckpointInfo>, ModelError>;
-}
-
 #[derive(Clone, Debug)]
-pub struct WakeSessionIdentity {
-    pub model_state: SnapshotIdentity,
-    pub transition_id: TransitionId,
-    pub integrator_revision: u32,
-    pub initialization_revision: u32,
-    pub bucket_rule_revision: u32,
-    pub seam_policy_revision: u32,
-    pub path_prefix_digest: [u8; 32],
+pub struct ExceptionalWakeDescriptor {
+    pub transition: TransitionId,
+    pub from: SnapshotIdentity,
+    pub to: SnapshotIdentity,
+    pub origin: WorldAddress,
+    pub commit_odometer: CanonicalLength,
+    pub endpoint_roots: [DependencyDigest; 2],
+    pub optional_event_root: Option<DependencyDigest>,
+    pub near_radius: CanonicalLength,
+    pub far_radius: CanonicalLength,
+    pub maximum_delay: CanonicalLength,
+    pub duration: CanonicalLength,
+    pub curve_revision: u32,
+    pub cycle_wide_bounds: QualityBound,
+    pub contact_correction_bounds: QualityBound,
+    pub cooldown: EgressCooldown,
 }
 ```
 
-The profile must define all of the following before it can claim reproducible
-wake presentation under `VIZ-R108` and `VIZ-R115`:
+The complete descriptor and both minimum endpoint observation closures are
+available before publication. `endpoint_roots` identify time-independent State
+closures; each endpoint sample is reevaluated under its exact current layer time
+keys. Wake progress is a fixed function of canonical spherical distance from
+`origin` and integer World Space arclength since `commit_odometer`; standing
+still freezes it and render-frame subdivision cannot change it. Shared canonical
+vertices/edges receive one weight, preventing neighboring spherical cells from
+choosing incompatible transition values.
 
-1. `Xi` initial conditions for resident, unseen, revisited, and evicted cells;
-2. an exact analytic update or a fixed, frame-subdivision-independent integrator;
-3. canonical Traveler path/arclength input, cell-boundary events, rounding, and
-   coordinate bucket rules;
-4. spatial coverage and per-tile `Xi` provenance;
-5. halo/joint-boundary rules for terrain, drainage, climate, water, and ecology
-   when adjacent tiles use different effective coordinates;
-6. checkpoint serialization and replay identity;
-7. what a canonical inspection reads during the wake; and
-8. how a new Egress step composes with an unfinished wake.
+The destination `W(q_i, x, time)` is authoritative immediately after atomic
+publication. Collision, movement, input orientation, inspection, picking,
+Resonance, and Impression audit all use it. The Visualization may stage old/new
+continuous or discrete representations only inside the recipe's bounds, with
+the old endpoint and capture status visibly disclosed. It may apply only the
+certified camera/foot/mesh correction, downstream of canonical movement input.
+Direct destination presentation is the fallback for every missing page, lost
+endpoint tile, disabled effect, revisit, or eviction.
 
-There are only three honest eviction policies:
-
-```rust
-pub enum WakeEvictionPolicy {
-    /// Recompute bit-identically from a bounded checkpoint and canonical path suffix.
-    Reconstructible,
-    /// Retain every authoritative wake cell/history needed for exact revisit.
-    RetainedAuthority,
-    /// Discard it because wake state is explicitly presentation-only.
-    PresentationForgetful,
-}
-```
-
-`Reconstructible` requires a bounded compaction theorem or explicit memory cap;
-an ever-growing travel log is not a cache-independent solution.
-`RetainedAuthority` grows with explored area unless another bound is supplied.
-`PresentationForgetful` is compatible only when canonical observation and
-identity always use `W(theta_star, x)` and exact wake replay is not claimed.
-
-As written, Option 2 selects none of these. Eviction can therefore change
-revisit output, contradicting `VIZ-R134` and `VIZ-R145`; frame cadence can
-change integration and bucket crossings, contradicting `VIZ-R137`; and
-different resident-tile histories can create physical seams, contradicting
-`VIZ-R27`, `VIZ-R32`, and `VIZ-R150`. The compatibility report must mark the
-full wake profile unsupported until those choices are versioned.
-
-The proposal must also separate a continuous navigator accumulator from the
-canonical fixed-point State type. The State consumed by `W`, the value stored in
-an Impression, and the value said to change under sub-bucket movement cannot
-remain three different interpretations of one `Coord`.
+The wake retains at most the immediately previous and current endpoints plus
+bounded event pages. Its Traveler-owned cooldown runs even if the effect is
+disabled, so rendering and cache choices cannot accelerate canonical Egress.
+No third ordinary step is prepared during that cooldown, no per-region history
+becomes a Model query input, and completion releases the old endpoint's
+presentation authority. A direct destination load or Model migration discards
+the wake, resets the session state under the Option 2 rule, prepares the target
+closure, and publishes that State directly. These rules satisfy
+`VIZ-R108`–`VIZ-R115`, `VIZ-R137`, and `VIZ-R145` without treating a blend as a
+world.
 
 ### 10.3 Option 3 statistical-law profile
 
-Option 3's canonical object is a law, while the Traveler encounters one
-deterministic sample. The profile makes both queryable without conflation:
+Option 3's canonical navigable object is a law, while the Traveler encounters
+its one deterministic, mean-closed spherical representative. The profile makes
+both queryable without conflation:
 
 ```rust
 pub trait StatisticalLawSnapshot: core::fmt::Debug {
@@ -1351,10 +1590,10 @@ pub trait StatisticalLawSnapshot: core::fmt::Debug {
         scratch: &mut ScratchSpace<'_>,
     ) -> Result<QueryStatus<PageInfo>, ModelError>;
 
-    fn law_sample_bridge(
+    fn law_representative_bridge(
         &self,
-        request: &LawSampleBridgeRequest,
-        out: &mut LawSampleBridgeOutput<'_>,
+        request: &LawRepresentativeBridgeRequest,
+        out: &mut LawRepresentativeBridgeOutput<'_>,
     ) -> Result<QueryStatus<PageInfo>, ModelError>;
 
     fn transport(
@@ -1366,27 +1605,29 @@ pub trait StatisticalLawSnapshot: core::fmt::Debug {
 }
 ```
 
-`LawDescriptor` identifies the sufficient-statistic schema, sample/applicability
-universe, base-measure semantics, natural and mean coordinates, free-energy
-revision, and which statistics are scalar magnitudes, probabilities,
-prevalences, intensities, or derived values. A `LawSampleBridge` records:
+`LawDescriptor` identifies the sufficient-statistic schema, observation and
+applicability universe, base-measure semantics, natural and mean coordinates,
+free-energy revision, and which statistics are scalar magnitudes, probabilities,
+prevalences, intensities, or derived values. A `LawRepresentativeBridge`
+records:
 
-- law statistic and sample channel ids;
+- law statistic and representative channel ids;
 - whether the relationship is an identity, deterministic transform,
   calibration, asymptotic claim, or estimator;
 - calibration corpus/manifest identity;
 - finite-domain and finite-population support;
 - bias, variance, confidence/error bounds, and ergodic assumptions;
-- sample innovation id/channel revision and common-innovation rule; and
+- representative innovation id/channel revision and common-innovation rule; and
 - whether the value is eligible for canonical observation or only aggregate
   interpretation.
 
 This prevents `mu_a` from being reported as an exact local organism fact and
-makes the LGCP prevalence tolerance visible under `VIZ-R54`–`VIZ-R61`,
-`VIZ-R69`, and `VIZ-R117`–`VIZ-R124`. The deterministic sample must declare a
-state-independent innovation coupling across nearby laws. If `theta` is folded
-into the field seed, statistically close laws may have unrelated ground
-samples; that fact must be exposed as high transition risk rather than hidden.
+makes finite moment-closure and population tolerances visible under
+`VIZ-R54`–`VIZ-R61`, `VIZ-R69`, and `VIZ-R117`–`VIZ-R124`. The deterministic
+representative declares state-independent common innovation across nearby laws;
+the coordinate does not reseed its ground fields. Law identity, representative
+field identity, persistent candidate/slot identity, and state-local
+manifestation identity remain separate.
 
 The transition payload is a tagged plan:
 
@@ -1398,37 +1639,39 @@ pub enum LawTransportBlock {
 }
 ```
 
-A WFR block carries endpoint State ids, nonnegative measure and units, World
-Space support, ground metric, `delta_W`, transport/reaction parameterization,
-mass creation/destruction semantics, endpoint/error bounds, deterministic grade,
-and annulus/pinning applicability. A Bures block carries field-law ids,
-spectral basis and normalization, endpoint means/covariances or spectra,
-common sample phase/innovation, interpolation revision, support, and error. A
-transport block never claims feature identity; that remains a separate
+A WFR block carries endpoint State ids, nonnegative measure and units, spherical
+World Space support, great-circle ground metric, `delta_W`, transport/reaction
+parameterization, mass creation/destruction semantics, endpoint/error bounds,
+deterministic grade, and annulus applicability. A Bures block carries field-law
+ids, spectral basis and normalization, endpoint means/covariances or spectra,
+common representative phase/innovation, interpolation revision, support, and
+error. A transport block never claims feature identity; that remains a separate
 correspondence result.
 
-The profile also requires an overlap policy:
+The residual profile is spatially and semantically constrained. The coherence
+aperture containing the Impression horizon, contact stencil, and interactive
+near field always presents the current State directly. A WFR/Bures/Sinkhorn
+effect may use only the bounded spherical annulus outside it; the far field is
+also direct. Mixed annulus samples are noninteractive and noncapturable, and
+direct current-State content is the fallback.
 
-```rust
-pub enum TransitionChainPolicy {
-    FinishThenStart,
-    RestartFromCurrentCanonical,
-    ComposeInDeclaredRepresentation,
-    UnresolvedOverlap,
-}
-```
-
-The policy states how a new canonical commit interacts with an unfinished WFR
-or Bures morph, what transient state must be recorded for replay, and how
-completion/progress is parameterized. Option 3 currently defines one old/new
-annulus but not this rebase/composition rule; full conformance to
-`VIZ-R100`, `VIZ-R103`, `VIZ-R108`, `VIZ-R111`, and `VIZ-R115` remains open.
+The overlap policy is fixed rather than negotiated: publishing sequence
+`q_2` discards any unfinished optional `q_0 -> q_1` effect. A new effect may
+start only from exact `q_1` toward adjacent `q_2`; it cannot use a synthetic
+mixture as source, keep a third endpoint, coalesce microsteps, or delay Egress.
+The profile records endpoint ids, exact common model-time key, monotone
+publication sequence, bounded duration/progress rule, and Visualization
+parameters needed for optional exact replay (`VIZ-R100`, `VIZ-R103`,
+`VIZ-R108`, `VIZ-R111`, `VIZ-R115`).
 
 ### 10.4 Option 4 Loom profile
 
-The common status and snapshot APIs deliberately accommodate Option 4's
-`Partial`, `Unresolved`, and closure semantics. A Loom-aware Visualization needs
-additional ontology queries:
+The common status, snapshot, plan, and prepared-step APIs deliberately
+accommodate Option 4's `Partial`, `Unresolved`, mode selection, and closure
+semantics. `EgressPlan`, `SelectedEgressPlan`, and `advance` map to the common
+plan/prepare surface; the prepared `StateEnvelope`, Step Profile certificate,
+adjacent Transition Plan, and coarse fallback map to `PreparedEgressStep`.
+A Loom-aware Visualization needs additional ontology queries:
 
 ```rust
 pub trait LoomConstitutionSnapshot: core::fmt::Debug {
@@ -1500,6 +1743,15 @@ event. Law-space couplings are transition evidence, not spatial deformation.
 Exact manifestation ids remain endpoint identities; lineage-basin keys are
 matching features; split/merge ancestry is transition-local.
 
+Ordinary Loom publication uses the common `Direct` class: the Transition Plan
+seeds new-State transient simulation and explains visible events but does not
+keep old canonical subjects resident. An optional cinematic mode maps to
+`DirectWithOptionalResidual`; it retains one bounded interpolation snapshot,
+marks the result noncanonical, disables Impression capture for its duration,
+and requires a `VisualizationReplayBundle` for exact replay. Direct current-
+packet presentation is its fallback, and the interpolated frame can never be a
+later plan source.
+
 State opening has four separate axes: syntactically representable bytes,
 semantic validity, locally available verified closure, and reachability from a
 source. A Merkle root alone is not an open snapshot. Missing chunks produce
@@ -1518,6 +1770,8 @@ pub struct CompatibilityRequest {
     pub optional: BoundedCapabilityRequirements,
     pub accepted_domains: BoundedDomainRequirements,
     pub accepted_time: TemporalCompatibility,
+    pub required_egress: Option<EgressStepProfileRequirements>,
+    pub accepted_residuals: BoundedResidualClassSet,
     pub required_determinism: DeterminismGrade,
     pub accepted_accuracy: AccuracyGradeSet,
     pub known_adapters: BoundedAdapterSet,
@@ -1533,16 +1787,22 @@ pub enum CompatibilityDisposition {
 ```
 
 The report binds every requested semantic to an exact capability/version or
-adapter, records units/domain/time/identity/quality agreement, lists missing or
-degraded optional meanings, and explains every refusal. It separately reports
-map, embodied, inspection, temporal, transition, ecology, and Build support.
-Matching names never establishes compatibility (`VIZ-R153`–`VIZ-R159`).
+adapter, records planetary domain/time/identity/quality agreement, lists
+missing or degraded optional meanings, and explains every refusal. It
+separately reports map, embodied, inspection, temporal, ecology, ordinary
+Egress-step, residual-transition, and Build support. Matching names never
+establishes compatibility (`VIZ-R153`–`VIZ-R159`).
 
-Thus Options 2 and 3 may negotiate static map/embodied profiles while declaring
-canonical time unsupported; Option 2 may support canonical inspection while
-refusing exact wake replay; Option 3 must refuse a consumer that treats law
-prevalence as exact local occupancy; and Option 4 may expose common fields while
-reducing away constitution inspection when the Loom profile is absent.
+A world-presentation profile refuses any Model that does not supply a finite
+topologically spherical domain. An Egress experience refuses a pair without a
+shared direct canonical-step profile and publication closure. Option 2 may
+negotiate its complete Egress profile while a Visualization declines to render
+the exceptional wake and always uses the certified direct destination fallback;
+the Traveler cooldown and selected path remain unchanged. Option 3 must refuse
+a consumer that treats law prevalence as exact local occupancy, but its optional
+residual transport can be disabled without reducing ordinary Egress. Option 4
+may expose common fields and direct steps while reducing away constitution
+inspection when the Loom ontology profile is absent.
 
 Every update also publishes an evolution record covering State addresses,
 observations, Impressions, transition histories, capability semantics,
@@ -1566,11 +1826,14 @@ package closure. They exclude schedule, warm caches, worker count, resource
 tier, frame cadence, and hardware (`VIZ-R134`–`VIZ-R137`,
 `VIZ-R144`–`VIZ-R152`).
 
-Option 1 may claim Canonical fields only after its numeric manifest fixes every
-operation. Option 2 currently claims identity and same-platform content; its
-wake is weaker. Option 3's live navigation is cross-platform only in Canonical
-mode. Option 4 returns `Unresolved` rather than a platform-dependent Canonical
-best effort.
+Option 1 may claim Canonical fields and steps only after its numeric manifest
+fixes every operation. Options 2 and 3 specify Canonical native/wasm query and
+Egress-selection paths with fixed-point/enclosure rules; their required tables,
+kernels, and fixtures remain unimplemented evidence obligations. Option 4
+returns `Unresolved` rather than a platform-dependent Canonical best effort.
+Option 2's wake and Option 3's annulus are Presentation-grade effects whose
+canonical endpoint descriptors and progress inputs may still be reproducible;
+neither effect participates in Model output or step selection.
 
 Exact presentation replay additionally requires Visualization and simulator
 identities, assets, preferences, tier, parameters, seed, canonical initial
@@ -1597,6 +1860,8 @@ negotiate(request bytes) -> compatibility bytes
 validate-state(state + supplied chunks) -> status + needs/handle
 open-snapshot(validated handle) -> snapshot handle
 query-into(snapshot, opcode, request, output capacity)
+plan-egress-into(model, request, output capacity)
+prepare-egress-step-into(model, request, output capacity)
 transition-into(model, request, output capacity)
 drop-handle(handle)
 ```
@@ -1618,19 +1883,19 @@ sandboxed component contract.
 
 | Requirement range | Shared contract element | Proposal-specific qualification |
 |---|---|---|
-| `VIZ-R01`–`VIZ-R10` | Source links, semantic/wire separation, authority classes, one-State snapshots, independent spaces | Option 2 wake requires explicit transition/presentation authority. |
-| `VIZ-R11`–`VIZ-R17` | Capability/vocabulary descriptors, negotiation, datum status, no canonical fallback | Option 3 law/sample and Option 4 typed profiles preserve extra meaning. |
-| `VIZ-R18`–`VIZ-R33` | Domain/address descriptors, point/cell distinction, topology, metric, support, geometry | Option 2 geometry/seams remain gaps; Options 1/4 supply planet schemas. |
-| `VIZ-R34`–`VIZ-R48` | Field schemas, units, aggregation, dependencies, mixtures, refinement quality | Option 3 separates law/sample; Option 4 adds inventories/restrictions. |
-| `VIZ-R49`–`VIZ-R61` | Ecology/entity/relationship queries, abundance support, representative identity | Option 2 is incomplete; Options 3/4 require richer profiles. |
-| `VIZ-R62`–`VIZ-R73` | Canonical observation, ambiguity, capture eligibility, provenance | Wake/transport presentation cannot mint false current subjects. |
+| `VIZ-R01`–`VIZ-R10` | Source links, semantic/wire separation, authority classes, one-State snapshots, independent spaces | Prepared and residual states never become additional current Possibility points. |
+| `VIZ-R11`–`VIZ-R17` | Capability/vocabulary descriptors, negotiation, datum status, no canonical fallback | Option 3 law/representative and Option 4 typed profiles preserve extra meaning. |
+| `VIZ-R18`–`VIZ-R33` | Required finite spherical planet descriptor, model-specific point/cell schemas, body frame, surface/altitude metrics, chart ownership, support, geometry | Cubed spheroid, equal-area sphere, HEALPix sphere, and icosahedral spheroid remain distinct schemas under one planetary invariant. |
+| `VIZ-R34`–`VIZ-R48` | Field schemas, units, aggregation, dependencies, mixtures, refinement quality | Option 3 separates law/representative; Option 4 adds inventories/restrictions. |
+| `VIZ-R49`–`VIZ-R61` | Ecology/entity/relationship queries, abundance support, representative identity | All options map to the common surface; Options 3/4 retain richer law/measure profiles. |
+| `VIZ-R62`–`VIZ-R73` | Canonical observation, ambiguity, capture eligibility, provenance | Exceptional/optional residual presentation cannot mint false current subjects. |
 | `VIZ-R74`–`VIZ-R82` | Projection-independent multi-resolution data, coverage and history provenance | Enables but does not itself satisfy map behavior. |
 | `VIZ-R83`–`VIZ-R91` | Geometry/affordance/ecology inputs, stable addresses, shared observation | Enables but does not itself satisfy embodied behavior. |
-| `VIZ-R92`–`VIZ-R100` | Model-time descriptor, forcing, simulation-time exclusion, transition time | Options 2/3 are temporally reduced; Option 3 overlap remains open. |
-| `VIZ-R101`–`VIZ-R115` | Endpoint/path transition query, bounds, risk, correspondence and provenance | Option 2 needs wake history; Option 3 transport/composition; Option 4 events. |
+| `VIZ-R92`–`VIZ-R100` | Signed integer model-time descriptor, forcing, simulation-time exclusion, prepared-step time keys, residual time/progress separation | All four provide canonical time; their forcing bases and cycle semantics remain capability-specific. |
+| `VIZ-R101`–`VIZ-R115` | Step Profiles, plan/prepare surface, covered certificate, minimum observation closure, atomic publication, transition detail and residual classes | Option 2 adds an exceptional wake, Option 3 optional annular transport, and Option 4 typed events/couplings. |
 | `VIZ-R116`–`VIZ-R126` | Query/datum status, typed bounds, uncertainty source/support, refinement identity | Partial, unresolved, input needs, absence and failure stay distinct. |
-| `VIZ-R127`–`VIZ-R140` | Generation/package/artifact/State/vocabulary ids, identity scope and grades | Option 2 and ordinary Option 3 navigation are not cross-platform Canonical. |
-| `VIZ-R141`–`VIZ-R152` | Bounded pages/work, caller buffers, continuations, aggregation, cache independence | Option 2 lacks bounded wake eviction; Option 4 preserves projective laws. |
+| `VIZ-R127`–`VIZ-R140` | Generation/package/artifact/State/vocabulary ids, identity scope, grades, Egress sequence and proof provenance | Every proposal specifies a Canonical cross-platform step-selection contract; implementation evidence is still required. |
+| `VIZ-R141`–`VIZ-R152` | Bounded pages/work, caller buffers, continuations, aggregation, cache independence, current-plus-prepared residency | Option 2's exceptional history is two-endpoint bounded; Option 3's annulus is bounded and disposable; Option 4 preserves projective laws. |
 | `VIZ-R153`–`VIZ-R160` | Pre-use semantic report, reduced/refused profiles, evolution, native/wasm binding | Evidence remains separate from a design claim. |
 | `VIZ-R161`–`VIZ-R168` | Optional attachment query and separate Build negotiation | Only Option 4 specifies a rich Build profile. |
 
@@ -1648,13 +1913,14 @@ cross-platform evidence remains required by `VIZ-R160`.
    `Send + Sync` policy.
 4. Minimum collision-grade geometry needed for embodied compatibility,
    especially future non-height-field Models.
-5. Whether canonical model time is optional in the base product profile.
-6. Minimum common transition correspondence versus a bounds-only reduced
-   transition capability.
-7. Option 2's authority classification, integrator, seam, and bounded
-   eviction/revisit policy.
-8. Option 3's common innovation, finite LGCP envelope, stable subject identity,
-   and unfinished-transition composition.
+5. Minimum common forcing/cycle detail beyond the mandatory signed time and
+   exact prepared-step time-key contract.
+6. Minimum common adjacent-state correspondence versus a bounds-and-explicit-
+   noncorrespondence reduced transition capability.
+7. Exact common encoding of Option 2's exceptional recipe, event pages,
+   contact-correction bounds, and Traveler cooldown.
+8. Option 3's finite moment/population envelope, stable subject identity, and
+   portable residual-transport descriptor formats.
 9. Option 4's chunk/token caps and whether continuations persist across
    semantically identical artifacts.
 10. Whether typed measures/relations become a general optional profile beyond
@@ -1665,7 +1931,8 @@ cross-platform evidence remains required by `VIZ-R160`.
     `VIZ-R160` without making evidence bytes world identity.
 
 These open choices do not weaken the core decision: commonality lives in the
-immutable semantic snapshot, explicit query meaning, and honest status envelope.
-Proposal-specific history, statistical laws, transport, constitutions, and
-typed relations remain explicit profiles rather than being erased to make the
-interface look universal.
+finite spherical planetary snapshot, explicit query meaning, certified
+prepared canonical step, atomic publication boundary, and honest status
+envelope. Proposal-specific exceptional residuals, statistical laws, optional
+transport, constitutions, and typed relations remain explicit profiles rather
+than being erased to make the interface look universal.
