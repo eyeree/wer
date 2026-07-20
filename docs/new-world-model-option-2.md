@@ -8,15 +8,18 @@ of landed behavior or measured performance. The current implementation remains
 documented in [`world-model.md`](world-model.md); references to it below are
 comparisons and implementation guidance, not compatibility promises.
 
-This revision makes five contracts explicit:
+This revision makes six contracts explicit:
 
 1. one exact integer **Canonical Attribute State** denotes one complete world;
 2. World Space is a finite round planet, not an infinite plane;
 3. every core YearningSteerable attribute is audited against the realized planet;
-4. Canonical Realization and Egress are portable across native and wasm; and
-5. ordinary Egress advances through small, continuity-certified Canonical
+4. Canonical Realization and Egress are portable across native and wasm;
+5. ordinary Egress advances through adjacent, perceptually budgeted Canonical
    states that a Visualization presents directly, so visible content and an
-   Impression made from it share one Possibility address.
+   Impression made from it share one Possibility address; and
+6. an indivisible structural change that exceeds that direct-step budget may
+   commit only with a complete, bounded two-endpoint presentation recipe;
+   continuity history never becomes hidden Model state.
 
 The proposal is intentionally narrower than a general world-program system. Its
 distinctive bet is:
@@ -25,9 +28,10 @@ distinctive bet is:
 > ontology for a smaller promise: every intrinsic axis has public attribute
 > semantics, every named core outcome is audited against the realized sphere,
 > and Egress takes the locally least-cost feasible intrinsic change—under the
-> pullback attribute metric—that reduces the current weighted intent, in
-> continuity-certified adjacent steps whose Realizations are displayed
-> directly.**
+> pullback attribute metric—that reduces the current weighted intent, committed
+> as a walk of certified adjacent worlds that presentation can normally show
+> directly, with an explicit bounded wake only for an unavoidable structural
+> exception.**
 
 The resulting Model is fixed-vocabulary. It cannot acquire a new independent
 physical degree of freedom or a new causal regime without a Model-major change.
@@ -41,7 +45,8 @@ transports realized distributions. The World Loom uses a typed causal program,
 a nested icosahedron, projective solvers, and transport/rewrite navigation.
 Option 2 instead uses a public attribute state, direct attribute-conditioned
 feature synthesis, bounded attribute locks, a compact natural-gradient solve,
-and authoritative small-step Egress. Option 2 and Option 3 may share a
+authoritative small-step Egress, and an exceptional two-endpoint presentation
+wake. Option 2 and Option 3 may share a
 12-patch equal-area addressing primitive without sharing a state ontology,
 metric, generator, or continuity authority.
 
@@ -80,7 +85,7 @@ family and major identity, public family seed, attribute/grid schemas, layer and
 numeric revisions, coefficients, tables, and capability declarations. A bare
 version number is never sufficient provenance.
 
-There are five different kinds of state. They must not be conflated:
+There are six different kinds of state. They must not be conflated:
 
 - \(q_\star\in\widehat{\mathcal U}\) is the one canonical Model State and
   therefore the address of one complete world.
@@ -89,13 +94,18 @@ There are five different kinds of state. They must not be conflated:
 - \(x_\star\in S^2\) plus radial altitude is the Traveler's World Space
   location.
 - A **prepared Egress transaction** contains one adjacent candidate state, its
-  continuity certificate, and the minimum Canonical observation set needed to
-  present the Traveler's current neighborhood directly. It is not current
-  Model State until atomically published.
-- Visualization history may retain caches, simulation state, and image-space
-  filtering data, but it is never a second effective Possibility coordinate
-  and cannot contribute old-world semantic content to the current interactive
-  view.
+  complete change certificate, the minimum Canonical observation set needed to
+  present the Traveler's current neighborhood, and, only when the direct-step
+  budget is exceeded, a complete `TransitionRecipe`. It is not current Model
+  State until atomically published.
+- A Traveler-owned **Transition Cooldown** exists only after such an exceptional
+  wake commit. It consumes a manifest-defined World Space odometer span before
+  another Egress step can accrue, whether or not a Visualization displays the
+  wake.
+- Bounded Visualization history may retain caches, simulation state, a short
+  cosmetic fade, or the one exceptional old/new endpoint pair. None is a second
+  effective Possibility coordinate or an input to \(W\), Resonance, permanent
+  identity, or Canonical Egress.
 
 The canonical pipeline for one navigation epoch is:
 
@@ -106,14 +116,17 @@ active Yearnings
     -> canonical metric/KKT solve and request-specific Resonance
     -> fixed-point Navigation Accumulator advanced by an integer travel quantum
     -> adjacent lattice candidate, feasibility and attribute-lock audit
-    -> direct-step continuity certificate and Canonical observation set
+    -> complete step-change certificate and Canonical observation set
+    -> direct within-budget classification, or a complete exceptional recipe
     -> atomic q0 -> q1 publication, or a typed no-commit result
-    -> direct Visualization of W(q1, spherical address, Model time)
+    -> direct Visualization of W(q1, spherical address, Model time), with an
+       optional short cosmetic fade for an already-small step or the bounded
+       two-endpoint wake for a certified structural exception
 ~~~
 
-A UI may predict the direction or progress of this work, but interactive world
-frames never interpolate between Model States, and rendered frame subdivision
-never chooses a Model State.
+A UI may predict the direction or progress of this work, and a compatible
+Visualization may present the explicit endpoint history described in Section
+9, but rendered frame subdivision never chooses a Model State.
 
 ---
 
@@ -234,12 +247,14 @@ validated lattice contains those multiples; a bounded axis additionally admits
 every stored low bit as a useful world transition. The manifest chooses
 \(h_j\) from both the audited sensitivity and the direct-step continuity
 contract: a quantum must be meaningful at Canonical resolution yet small
-enough that a one-axis neighboring move can satisfy the continuous-channel
-bounds in Section 9. A q-changing Egress step may move at most one \(h_j\)
-interval on any axis (or the shorter final interval to a bounded endpoint), and
-the joint metric, attribute, contact, and structural-event bounds further limit
-simultaneous multi-axis movement. Changing \(h_j\) changes representable
-addresses and therefore changes Model identity.
+enough that a one-axis neighboring move normally satisfies the continuous-
+channel bounds in Section 9. A q-changing Egress step may move at most one
+\(h_j\) interval on any axis (or the shorter final interval to a bounded
+endpoint), and the joint metric and hard contact bounds further limit
+simultaneous multi-axis movement. An indivisible classifier or topology event
+may still exceed the direct-step presentation budget; that fact selects the
+exceptional wake rather than pretending the event is fractional. Changing
+\(h_j\) changes representable addresses and therefore changes Model identity.
 
 Not every \(k\)-word bit pattern is feasible. A public constructor validates
 the \(h_j\) lattice, fixed-point constraints, and constructional AttributeLock
@@ -536,9 +551,9 @@ d_W(x,y;q)^2=d_{S^2}(x,y;q)^2+
 
 where \(\eta_h>0\) is a manifest unit scale. Exploration and Egress credit
 therefore include vertical flight rather than treating it as zero travel.
-Ground neighborhoods and the fixed Egress observation radius use
-\(d_{S^2}\); dual-space arrival uses full \(d_W\). None uses planar Euclidean
-distance.
+Ground neighborhoods, the fixed Egress observation radius, and Transition Wake
+radii use \(d_{S^2}\); dual-space arrival uses full \(d_W\). None uses planar
+Euclidean distance.
 
 ### 4.2 EqualAreaPlanetGrid
 
@@ -719,9 +734,11 @@ The manifest declares a finite integer forcing cycle \(P_\tau\) for all
 periodic Model channels and reduces phases modulo it before table lookup;
 nonperiodic channels must instead provide time-independent global bounds.
 Checked time arithmetic and overflow status are part of \(\mathcal Q\).
-Section 9's direct-step certificate is evaluated at the exact layer time keys
-that will be atomically published; no transition remains alive while the
-forcing phase changes underneath it.
+Section 9's step certificate and observation set use the exact layer time keys
+that will be atomically published. A cosmetic direct-step fade is canceled if
+those keys leave its certified interval. An exceptional recipe instead carries
+cycle-wide base bounds; its endpoint samples remain keyed to the exact current
+layer times while the wake is active.
 
 ---
 
@@ -821,11 +838,13 @@ from one exact manifestation:
   layer time key only if the subject is time-dependent.
 
 Every classified entity carries a margin or interval showing how close its
-identity is to a tie or topology change. A direct-step continuity certificate
-may use equal slot keys to report which candidate persists and enumerates
-changed topology cells in the fixed Egress neighborhood, but it does not claim
-a general lineage/river topology correspondence solve. Exact subjects in
-Impressions use the coordinate-specific manifestation id.
+identity is to a tie or topology change. A step-change certificate may use
+equal slot keys to report which candidate persists and enumerates changed
+topology cells in the fixed Egress neighborhood. An exceptional
+`TransitionRecipe` may expose the same matches and a paged wider-horizon event
+set, but neither mechanism claims a general lineage or river-topology
+correspondence solve. Exact subjects in Impressions use the coordinate-specific
+manifestation id.
 
 ### 5.4 Query grades and failure results
 
@@ -1158,15 +1177,19 @@ quantum \(s_q\). Let
           \varepsilon_{\mathrm{step}})
 \]
 
-be the small intrinsic step. Here \(\Delta_{\mathrm{adj}}\) is the
-Canonically evaluated largest displacement whose joint rounding can move no
-axis farther than its neighboring \(h_j\)-lattice point from the current
-state, accounting for the bounded Navigation Accumulator residual, and
-\(\varepsilon_{\mathrm{step}}\) is the manifest's maximum perceptual metric
-length for one directly displayed world step. Both are upper bounds, not
-targets. If \(d_u=0\), \(\rho=0\), or \(\ell=0\), the defined result is a no-op
-and no normalization occurs. Otherwise, with \(Q_j=2^{32}\) for a cyclic axis
-and \(Q_j=2^{32}-1\) for a bounded axis, the tentative accumulator delta is
+be the small intrinsic step. Here \(\Delta_{\mathrm{adj}}\) is the Canonically
+evaluated largest displacement whose joint rounding can move no axis farther
+than its neighboring \(h_j\)-lattice point from the current state, accounting
+for the bounded Navigation Accumulator residual. The metric cap
+\(\varepsilon_{\mathrm{step}}\), the direct per-channel limits
+\(\varepsilon^{\mathrm{direct}}_a\), and direct structural-event count/byte
+caps form the manifest's **direct-step perceptual budget**. The coordinate caps
+are hard upper bounds. The per-channel and event caps classify presentation:
+they are expected to hold for ordinary adjacent steps, but an indivisible
+discrete event may require Section 9's exceptional wake. If \(d_u=0\),
+\(\rho=0\), or \(\ell=0\), the defined result is a no-op and no normalization
+occurs. Otherwise, with \(Q_j=2^{32}\) for a cyclic axis and
+\(Q_j=2^{32}-1\) for a bounded axis, the tentative accumulator delta is
 
 \[
 \Delta n_j=
@@ -1186,23 +1209,29 @@ then:
    (\Delta n/2^b)\) for \(b=0,1,\ldots,b_{\max}\);
 3. jointly rounds \(n_b\) to the nearest \(h_j\)-lattice candidate using the
    manifest cyclic/bounded tie rules;
-4. filters candidates by the intrinsic equality
-   parameterization, all integer inequalities, per-axis adjacency, the vector
-   trust radius, and the complete required AttributeLock/audit intervals;
-5. for each q-changing candidate, computes Section 9's complete direct-step
-   continuity certificate and Canonical Egress observation set, rejecting any
-   candidate whose continuous, contact, or bounded structural-change limits do
-   not fit the manifest envelope; and
-6. accepts the first q-changing filtered candidate \(q_b\) only when the
-   outward-rounded objective enclosures certify
+4. filters candidates by the intrinsic equality parameterization, all integer
+   inequalities, per-axis adjacency, the vector trust radius, hard contact
+   limits, and the complete required AttributeLock/audit intervals;
+5. for each q-changing candidate, computes Section 9's complete
+   `StepChangeCertificate` and minimum Canonical `EgressObservationSet`;
+6. retains a candidate only when the outward-rounded objective enclosures
+   certify
    \[
    \overline L_{\mathcal U}(u(q_b))
    \le \underline L_{\mathcal U}(u(q))
       -\eta_E\|u(q_b)-u(q)\|_{g_u(u(q))}^2,
    \]
-   where \(\eta_E>0\) is fixed by the manifest; a same-q filtered candidate can
-   update only the session residual and bypasses no future q-change test; and
-7. atomically publishes the new \(q\), its Egress observation set, and the
+   where \(\eta_E>0\) is fixed by the manifest. A passing candidate is
+   `WithinBudget` when every direct continuous/contact/event limit passes. If
+   not, it is `WakeRequired` only when a complete cycle-safe
+   `TransitionRecipe` passes the exceptional hard bounds. All other candidates
+   are continuity-limited;
+7. accepts the first, therefore longest, passing `WithinBudget` candidate. Only
+   when none exists does it accept the shortest passing `WakeRequired`
+   candidate. A same-q filtered candidate can update only the session residual
+   and bypasses no future q-change test; and
+8. prepares for atomic publication the new \(q\), its certificate and
+   observation set, its optional exceptional recipe and cooldown, and the
    bounded error-feedback residual
    \(r=n_b-q\,2^{32}\), represented operationally as the absolute accumulator
    \(n'=q\,2^{32}+r=n_b\). Cyclic residual subtraction uses the shortest
@@ -1215,50 +1244,67 @@ The whole delta is shortened together; axes are never repaired independently.
 The retained residual is bounded to the rounding cell around \(q\), so it
 cannot bank an unbounded future leap. If no lattice word changes, the bounded
 residual alone may commit to the session. If feasibility, overflow, a final
-audit, or the direct-step contract fails, \(q\) and the subcell residual do not
-change. The session's Egress odometer cursor still advances atomically to mark
-that movement epoch consumed. An `Unresolved` epoch therefore retains no
-possibility credit and cannot be resubmitted accidentally.
+audit, hard contact bounds, or required presentation certification fails,
+\(q\) and the subcell residual do not change. The session's Egress odometer
+cursor still advances atomically to mark that movement epoch consumed. An
+`Unresolved` epoch therefore retains no possibility credit and cannot be
+resubmitted accidentally.
 
 The finite candidate set for this epoch is exactly the jointly rounded
-backtracking ray above. If its q-changing candidates are certifiably valid and
-inside the continuity envelope but none meets sufficient decrease, the typed
-no-op is `NoAcceptedRay`; this is explicitly not a proof that no off-ray
-lattice point improves the objective. If otherwise feasible improving
-candidates exceed a certified continuity limit, the no-op is
+backtracking ray above. If its certifiably valid q-changing candidates have a
+usable presentation class but none meets sufficient decrease, the typed no-op
+is `NoAcceptedRay`; this is explicitly not a proof that no off-ray lattice
+point improves the objective. If improving candidates fail the direct budget
+and no complete exceptional recipe satisfies the hard bounds, the no-op is
 `ContinuityLimited`; later movement may try another small ray from the same
-world, but the Model never widens the step merely to force progress. If any
-feasibility, audit, Attractor, continuity, observation-set, or objective
-interval could change the ray conclusion, the result is `Unresolved`, not a
-guessed commit. A same-q residual update is `SubquantumProgress` only when the
-accumulated value has not yet reached any distinct candidate. Once a distinct
-candidate is examined and rejected, a no-accepted/unresolved result leaves the
-prior residual unchanged rather than banking rejected credit.
+world, but the Model never widens the step merely to force progress. This is a
+narrow failure mode for an unpresentable transition, rather than the routine
+discrete-event stall created by rejecting every over-budget adjacent state. If
+any feasibility, audit, Attractor, classification, recipe, observation-set, or
+objective interval could change the ray conclusion, the result is
+`Unresolved`, not a guessed commit. A same-q residual update is
+`SubquantumProgress` only when the accumulated value has not yet reached any
+distinct candidate. Once a distinct candidate is examined and rejected, a
+no-accepted/unresolved result leaves the prior residual unchanged rather than
+banking rejected credit.
 
-Canonical Egress, its audit summary, continuity certificate, and minimum
-observation set are a synchronous, fixed-work semantic state machine at the
-movement boundary. Unlike general spatial queries, an Egress transaction
-cannot return `Continue`: it returns a complete commit/no-op or
-`Unresolved` within the manifest cap before the next canonical movement epoch
-is accepted. Executor speed may delay the host from accepting the next epoch
-but cannot queue a different future path. If the lattice enclosure straddles a
-boundary, the same transaction retries at the manifest's wider precision;
-persistent ambiguity is a no-commit result.
+Canonical Egress, its audit summary, step-change certificate, minimum
+observation set, and any required base recipe are a synchronous, fixed-work
+semantic state machine at the movement boundary. Unlike general spatial
+queries, an Egress transaction cannot return `Continue`: it returns a complete
+ready-to-publish transaction, no-op, or `Unresolved` within the manifest cap
+before the next canonical movement epoch is accepted. Executor speed may delay
+the host from accepting the next epoch but cannot queue a different future
+path. If the lattice enclosure straddles a boundary, the same transaction
+retries at the manifest's wider precision; persistent ambiguity is a no-commit
+result.
 
 That Egress work cap is owned by and versioned with \(M\). A caller may budget
 host time and thereby delay when the transaction runs, but cannot submit a
 smaller semantic cap that changes commit/no-commit behavior or the reachable
 path. Caller-selected `WorkCap`s apply only to resumable general queries.
 
-There is no transition cooldown. After a q-changing transaction and its
-directly renderable observation set are atomically published, the next
-movement quantum may begin accumulating immediately from the new state. The
-physical quantum \(s_q\), the adjacency cap, and the continuity envelope—not a
-Visualization blend duration—set the Egress cadence. If the host cannot
-prepare the next direct state in time, it applies backpressure before accepting
-another movement epoch; it cannot accumulate a navigation backlog. Hardware
-speed may therefore affect wall-clock progress but cannot change the sequence
-of accepted Canonical states or Reachable Possibility.
+After a `WithinBudget` publication there is no transition cooldown. The next
+movement quantum may begin accumulating immediately from the new state; the
+physical quantum \(s_q\), adjacency cap, and Resonance set ordinary Egress
+cadence. A cosmetic fade is canceled or snapped to its canonical new endpoint
+before another publication and cannot delay Egress.
+
+A `WakeRequired` publication instead creates a Traveler-owned cooldown of
+exactly \(\delta_{\max}+D\) centimetres of subsequent World Space odometer,
+using the delay and duration from the complete recipe. Movement during the
+cooldown advances World Space and the wake but does not advance \(n\). At
+completion, the Egress odometer baseline moves to the current odometer, so no
+possibility credit or navigation backlog accumulates. The cooldown exists even
+if a Visualization disables the wake or loses its cached endpoint data; thus
+presentation choice cannot change the Canonical path or rate. Exceptional
+steps are deliberately slower, while subdividing an ordinary path into finer
+within-budget states does not add a presentation-derived floor.
+
+If the host cannot prepare the next atomic transaction in time, it applies
+backpressure before accepting another movement epoch. Hardware speed may affect
+wall-clock progress but cannot change the sequence of accepted Canonical states
+or Reachable Possibility.
 
 ### 8.3 Request-specific Resonance
 
@@ -1319,58 +1365,52 @@ envelope.
 
 ---
 
-## 9. Direct-step continuity — authoritative intermediate worlds
+## 9. Small-step continuity and the exceptional Transition Wake
 
-Option 2 assigns ordinary continuity authority to the Model's step size and
-certificate rather than to a Visualization's cross-world blend. This increases
-Canonical generation turnover, but leaves the Visualization with the narrower
-job of presenting one successive point in Possibility at a time.
+Option 2 assigns ordinary continuity authority to adjacent Canonical steps and
+a complete Model certificate. A Visualization normally presents each new world
+directly. The bounded two-endpoint wake is reserved for the case that a small
+coordinate step contains an indivisible coast, river, classifier, or lineage
+event that cannot satisfy the direct presentation budget.
 
-### 9.1 One displayed Possibility point
+### 9.1 One Canonical state and exact endpoint provenance
 
-Ordinary Egress produces a sequence
+Egress produces a sequence
 
 \[
 q_0,\ q_1,\ \ldots,\ q_m
 \]
 
-of adjacent validated states. At every published step \(i\), the authoritative
-and displayed semantic world is
+of adjacent validated states. At every published step \(i\), the one
+authoritative semantic world is
 
 \[
 W_i(x)=W(q_i,x,\tau_i).
 \]
 
-There is no per-tile effective coordinate \(\Xi\), two-endpoint wake, or scalar
-that interpolates \(W(q_{i-1})\) with \(W(q_i)\). A compatible Visualization
-must tag the interactive world generation with the exact current \(q_i\).
-Terrain, classifications, rivers, species, organisms, and other content that
-looks like Model content in that generation must come from \(q_i\). Inspection,
-collision, movement, picking, capture, Resonance, and Impressions read that
-same state and the same exact layer time keys.
+There is no per-tile effective coordinate \(\Xi\). Every resident semantic tile
+is keyed and tagged with one exact endpoint \(q\) and exact layer time keys. A
+fade or wake may compose presentation from tiles tagged \(q_{i-1}\) and
+\(q_i\), but the composition is explicit Visualization history, not a third
+Model State and not an admissible cache key for a Model query.
 
-“Direct” does not prohibit ordinary image-space antialiasing, exposure, camera
-easing, motion blur, or Visualization simulation, provided every temporal
-buffer that could carry Model-looking content across a q-changing publication
-is reset or restricted to samples tagged with the new \(q_i\). Those effects
-cannot introduce an old-world subject, attribute value, landform, or topology
-into the interactive scene. A Visualization may retain prior-state data for
-cache reuse, prefetch, diagnostics, or simulation reinitialization, but it may
-not display that data as current Model content. Thus an Impression made during
-sustained Egress never records one endpoint while the Traveler is being shown
-a semantic mixture of endpoints.
+The commit changes the Traveler's Canonical state immediately to \(q_i\).
+Inspection, collision, ground contact, movement, canonical picking, Resonance,
+and Impression audits read \(W_i\). During a fade or wake the UI must expose
+that canonical endpoint and transition status; it cannot present an old
+endpoint subject as though that subject were a current canonical pick.
 
 Normalized movement input is interpreted in the current Canonical Traveler
-orientation and tangent/control basis. Presentation-only camera effects are
-downstream of that reducer and cannot rotate, scale, or otherwise reinterpret
-movement input.
+orientation and tangent/control basis. Camera, foot, or mesh corrections used
+to present endpoint history are downstream of that reducer and cannot rotate,
+scale, or otherwise reinterpret movement input or World Space arclength.
 
-### 9.2 Direct-step continuity envelope
+### 9.2 Complete step certificate and presentation class
 
 Small coordinate distance alone does not guarantee a small visible change:
 thresholds can move a coast, reroute a river, or add and remove lineages. Every
-q-changing candidate must therefore complete a
-`StepContinuityCertificate` before it can be published.
+q-changing candidate must therefore complete a `StepChangeCertificate` before
+it can be published.
 
 Let the fixed **Egress observation neighborhood**
 
@@ -1383,82 +1423,195 @@ epoch, evaluated at manifest-fixed Canonical observation levels. It is a Model
 and Traveler rule, not the Visualization's frustum, tile cache, or selected
 LOD. The certificate binds \(q_{i-1}\), \(q_i\), \(x_i\), the movement epoch,
 the exact layer time keys, and the complete dependency roots used by the
-decision. It certifies all of the following:
+decision. It certifies:
 
 - per-axis adjacency and
   \(d_{\mathcal U}(u(q_{i-1}),u(q_i))\le
   \varepsilon_{\mathrm{step}}\);
-- per-attribute change bounds for \(F(u(q))\);
-- analytic or Canonically sampled bounds for each continuous Realization
-  channel in the minimum observation profile over \(H_i\);
-- maximum terrain height, normal, and contact change at the Traveler and over
-  the declared ground-contact stencil; and
+- per-attribute change enclosures for \(F(u(q))\);
+- analytic or Canonically sampled change enclosures for every continuous
+  Realization channel in the minimum observation profile over \(H_i\);
+- terrain height, normal, and contact change at the Traveler and over the
+  declared ground-contact stencil; and
 - the complete ordered set of classifier, coast, river, lineage, and entity
-  changes in \(H_i\), within manifest count and encoded-byte limits.
+  changes in \(H_i\), subject to hard manifest count and encoded-byte caps.
 
-The continuous-channel limits are chosen by perceptual tests, then frozen in
-the manifest. Structural event limits do not pretend that a river or organism
-is fractional; they bound how much can change in one directly displayed
-endpoint. Candidate-slot keys can identify a persisting lineage across the
-step, but the current manifestation id still contains \(q_i\). The complete
-event set is used for validation, direct endpoint preparation, diagnostics,
-and tests—not to blend old content into the new world.
+The certificate assigns exactly one `StepClass`:
 
-The certificate is synchronous and fixed-work. It has no optional event page
-or continuation that can arrive after a commit. If a larger candidate fails a
-limit, Section 8.2 backtracks to a smaller adjacent candidate. If even the
-smallest improving lattice move cannot meet a certified limit at the current
-place and time, Egress returns `ContinuityLimited`; if the decision cannot be
-completed within the manifest cap, it returns `Unresolved`. The Model never
-substitutes Visualization blending for a failed certificate.
+- `WithinBudget` means every continuous, contact, and structural-event value is
+  inside the direct perceptual envelope. The new Canonical endpoint is already
+  suitable for direct presentation.
+- `WakeRequired` means the coordinate and hard contact limits pass, but at
+  least one direct channel or structural-event limit does not. This class is
+  available only if Section 9.4's complete cycle-safe `TransitionRecipe`
+  satisfies its separate hard bounds.
+
+Structural events are never treated as fractional canonical physics. Stable
+slot keys may identify a persisting candidate, but the current manifestation id
+still contains \(q_i\). The fixed-neighborhood event set supports validation,
+endpoint preparation, picking, diagnostics, and tests. A wake may stage the two
+endpoint representations; it does not change their Model meaning.
+
+The certificate, direct event set, and minimum observation set are synchronous
+and fixed-work. They have no continuation that can arrive after commit. If a
+candidate fails the direct envelope, Section 8.2 first looks for a shorter
+within-budget candidate. It uses a `WakeRequired` candidate only when no such
+candidate exists. If neither class can be proved, Egress returns
+`ContinuityLimited`; ambiguous proof returns `Unresolved`.
 
 The cap is centered on where the Traveler can inspect and create an Impression.
-Outside \(H_i\), immutable queries still return \(W(q_i)\) directly; old-state
-content is not retained there. The fixed feature bank and small attribute
-increments make continuous far-field changes related in practice, while a
-distant structural event is encountered later only as part of the then-current
-Canonical world.
+Outside \(H_i\), immutable queries still return \(W(q_i)\) directly. The fixed
+feature bank and small attribute increments make far-field continuous changes
+related in practice; the exceptional recipe supplies a bounded wider-horizon
+presentation mechanism rather than making a global continuity claim.
 
-### 9.3 Atomic direct publication and bounded staging
+### 9.3 Atomic publication and normal direct presentation
 
-Every successful Egress transaction carries an `EgressObservationSet` for
-\(H_i\). It contains the Canonical terrain/contact surface, required semantic
-cells and entities at the manifest's minimum observation profile, exact time
-keys, and a dependency root covering the continuity certificate. This is the
-minimum directly renderable world around the Traveler, not a screenshot or a
-Visualization-specific mesh.
+Every ready Egress transaction carries an `EgressObservationSet` for \(H_i\).
+It contains the Canonical terrain/contact surface, required semantic cells and
+entities at the manifest's minimum observation profile, exact time keys, and a
+dependency root covering the step certificate. This is the minimum renderable
+world around the Traveler, not a screenshot or Visualization-specific mesh.
 
 The host may prepare additional \(q_i\) tiles or higher presentation LOD before
-publication. It then switches the Traveler state, collision generation,
-interactive presentation generation, and Impression/picking generation
-atomically from \(q_{i-1}\) to \(q_i\). Before that switch, \(q_{i-1}\) remains
-both canonical and displayed; after it, every semantic sample is from \(q_i\).
-If the required next-state data are not ready, the host holds the prepared
-transaction and applies Egress backpressure. It may show a status or an
-explicitly non-world loading cover, but it cannot publish \(q_i\) while filling
-the region with \(q_{i-1}\) content.
+publication. It then atomically switches the Traveler state, collision
+generation, canonical presentation endpoint, and Impression/picking generation
+from \(q_{i-1}\) to \(q_i\). If the minimum next-state data are not ready, the
+host holds the prepared transaction and applies Egress backpressure. It may
+show status or an explicitly non-world cover, but it cannot publish \(q_i\)
+while representing \(q_{i-1}\) as current canonical content.
+
+A `WithinBudget` commit is shown as \(W(q_i)\) directly. A compatible
+Visualization may cosmetically smooth that already-small change with one
+uniform endpoint crossfade, provided that:
+
+- every input tile retains its exact old/new endpoint tag;
+- continuous interpolation stays inside the certificate's per-channel bounds,
+  while discrete events are staged from the complete event set or shown
+  immediately;
+- the fade has a fixed, versioned maximum in Visualization simulation ticks,
+  is independent of rendered frame subdivision, and is completed or snapped to
+  \(q_i\) before preparation of the next q-changing transaction; and
+- a layer-time change outside the certificate's validity cancels the fade to
+  the exact current \(W(q_i,\cdot,\tau)\).
+
+There is no Canonical cooldown for this cosmetic fade. Canceling it can reveal
+at most the already-certified direct-step change and cannot alter Egress.
+Ordinary image-space filtering, exposure, motion blur, and simulation obey the
+same endpoint tagging rule: they may smooth presentation but cannot introduce
+an untagged old-world semantic subject.
 
 A prepared transaction is valid only for its bound current state, intent
 digest, movement epoch, observation neighborhood, and exact layer time keys. If
-any of those change before publication, the host discards and recomputes it; it
-cannot publish a stale observation set merely because its candidate \(q_i\)
-still validates in isolation.
+any changes before publication, the host discards and recomputes it; a candidate
+that still validates in isolation is not enough.
 
-There is no cooldown after publication. The next physical movement quantum can
-prepare another adjacent state immediately, so a long Egress toward a Yearning
-is experienced as many directly represented, capturable points in Possibility
-rather than one jump hidden by a long Visualization transition. Current and
-prepared-next data may coexist briefly under fixed byte ceilings, but only one
-generation is interactive. After publication, old endpoint data are ordinary
-evictable cache entries and can never become presentation authority.
+### 9.4 Complete exceptional far-first wake
 
-An exact destination load or Model migration is not ordinary Egress and may
-span more than the direct-step envelope. Its defined behavior is to prepare the
-destination's minimum observation set, atomically install the requested
-Canonical \(q\), reset the Navigation Accumulator to that lattice point, and
-report a direct-load status. A Visualization may cover that operation with
-non-world UI, but it does not fabricate a capturable blended world. Revisit
-likewise shows the one current \(W(q)\) directly.
+Only a `WakeRequired` commit starts a far-first wake. Its Canonical endpoints
+are always
+
+\[
+W_0(x)=W(q_{i-1},x,\tau),
+\qquad
+W_1(x)=W(q_i,x,\tau).
+\]
+
+Both are reevaluated at the current Model time as \(\tau\) advances. The two
+`EndpointStateRoot`s identify only the time-independent
+\((\operatorname{ModelRoot}(M),q)\) dependency closures; each endpoint sample
+still has an ordinary dependency key with its exact layer time key.
+
+Before commit, the fixed-work base `TransitionRecipe` must be `Complete` and
+must contain:
+
+- both endpoint-state roots, the commit World Space point \(x_i\), and integer
+  travel odometer \(s_i\);
+- cycle-wide continuous/contact mismatch enclosures and hard camera/contact
+  correction bounds;
+- cycle-safe fixed-slot match rules plus classifier/topology margin bounds;
+- the certificate provenance covering the complete fixed-neighborhood event
+  set and an optional root for paged wider-horizon events; and
+- manifest near/far radii, maximum delay, duration, and blend curve.
+
+Any datum required for safe composition is time-independent or certified over
+the entire finite forcing cycle. A narrower exact-time event page may improve
+staging but cannot weaken or replace the base enclosure. If the base recipe,
+minimum endpoint observations, or required camera/contact correction cannot be
+certified within the hard limits, the candidate is `ContinuityLimited` and does
+not commit. Thus the exceptional fallback avoids routine discrete-event stalls
+without converting an unpresentable transition into an abrupt guessed commit.
+
+Wider-horizon `TransitionEventPage` queries are deterministic and paged. The
+manifest caps each page by count and encoded bytes and orders it by
+\((\text{layer},\text{cell},\text{event kind},\text{id})\); incomplete pages
+fall back locally to direct \(W_1\) presentation and never change canonical
+picking.
+
+For a sample \(x\), let \(d=d_{S^2}(x,x_i;q_i)\). The delay is largest near the
+commit point and zero in the far field:
+
+\[
+\delta(d)=
+\delta_{\max}
+\left[
+1-\operatorname{smootherstep}
+\left(\frac{d-r_n}{r_f-r_n}\right)
+\right].
+\]
+
+With \(\Delta s\) the integer arclength traveled since the commit,
+
+\[
+\lambda(x,\Delta s)=
+\operatorname{smootherstep}
+\left(
+\frac{\Delta s-\delta(d)}{D}
+\right),
+\]
+
+where `smootherstep` clamps its argument to \([0,1]\). Far content therefore
+begins moving to the new endpoint first; content near the commit point retains
+the old presentation longer. Standing still freezes \(\Delta s\), and each
+fixed point's \(\lambda\) is monotone. The scalar is evaluated at shared
+canonical vertices and edges, so neighboring tiles cannot choose incompatible
+transition weights.
+
+Continuous presentation channels may interpolate endpoint values only within
+the recipe bounds. Rivers, coast classes, species, and food-web edges are
+staged as old/new endpoint representations using stable candidates, available
+event pages, and margins, or fall back locally to \(W_1\). They are never
+fractional canonical entities. Collision, movement, and canonical picking use
+\(W_1\) throughout. A compatible Visualization may offset presentation camera,
+feet, and mesh within the certified correction bounds so the old-looking
+surface meets canonical contact; the offset never feeds movement or Egress.
+
+### 9.5 Bounded history, cooldown, eviction, and revisit
+
+A `WakeRequired` publication atomically starts Section 8.2's
+\(\delta_{\max}+D\) odometer cooldown. Travel advances the wake and cooldown but
+not the Navigation Accumulator. The rule applies even when a Visualization
+chooses immediate \(W_1\), so renderer behavior and cache capacity cannot alter
+the Egress path. At most one exceptional recipe and two endpoint worlds are
+active; there is no per-tile coordinate ODE, multidimensional bucket history,
+or explored-area growth.
+
+The active recipe and progress are bounded Visualization session data. The
+cooldown is Traveler session data. Endpoint tiles remain pure cache entries and
+can be regenerated from their exact roots. If optional event pages or endpoint
+presentation data are unavailable after publication, the deterministic
+semantic fallback is direct \(W_1\) with explicit `HistoryUnavailable` status;
+the Model never substitutes guessed or third-endpoint content. When the wake
+completes, \(q_{i-1}\) and its pages lose presentation authority and become
+ordinary evictable cache data.
+
+An exact destination load or Model migration is not ordinary Egress. It
+discards any cosmetic fade or exceptional wake, prepares the destination's
+minimum observation set, atomically installs the requested Canonical \(q\),
+resets the Navigation Accumulator and cooldown, and reports a direct-load or
+`TransitionInterrupted` status. A Visualization may cover the operation with
+non-world UI, but cannot fabricate a capturable mixed canonical state. Revisit
+likewise shows the one requested \(W(q)\) directly.
 
 ---
 
@@ -1484,18 +1637,28 @@ replaces it with “current time.” The subject id is a coordinate-specific
 manifestation; a lineage-slot candidate key may accompany it as correspondence
 metadata.
 
-An Impression never contains a prepared Egress transaction, continuity
-certificate, cache generation, or Navigation Accumulator. Opening it reproduces
-\(W(M,q,x,\tau)\) immediately and initializes sub-quantum navigation at exactly
-\(q\). A compatible Visualization may then choose its own entry presentation.
+The canonical Impression payload never contains a prepared Egress transaction,
+step certificate, Transition Cooldown, cache generation, or Navigation
+Accumulator. Opening it reproduces \(W(M,q,x,\tau)\) immediately and initializes
+sub-quantum navigation at exactly \(q\). A compatible Visualization may then
+choose its own entry presentation.
 
-During ordinary Egress, Impression creation is available at every published
-step. The interactive scene, canonical subject lookup, and Impression record
-all carry the same \(q\) and exact time keys, so an old-only or blended subject
-cannot be selected accidentally. The record preserves canonical content rather
-than image-space post-processing, but there is no Egress-specific
-content/address mismatch and no blend interval in which exact capture must be
-delayed, downgraded, or refused.
+Impression creation remains available at every published step. Canonical
+subject lookup and the record always use current \(q\) and exact time keys, so
+an old endpoint subject visible in a wake cannot be selected accidentally as a
+current manifestation. Outside a transition, displayed and audited content are
+identical. During an optional `WithinBudget` fade, their difference is bounded
+by the complete step-change certificate. During a `WakeRequired` interval, the
+capture affordance must visibly report that the scene contains endpoint history
+and that the canonical record addresses \(q_i\), not the old-looking endpoint.
+
+A record may additionally carry a noncanonical `PresentationAttachment` with
+the Visualization root, endpoint recipe id, exact capture progress, and View
+Space data needed to reproduce the appearance. That attachment never enters
+the canonical subject, Yearning attributes, Attractor evidence, or Model
+identity; a recipient without the matching Visualization still receives the
+exact canonical Impression. This makes the distinction explicit rather than
+claiming that a mixed exceptional frame and one Model State are identical.
 
 Ordinary Canonical confirmation work may still delay or fail an Impression
 under Section 5.4. That availability cost is independent of Egress and never
@@ -1612,6 +1775,10 @@ remaining times agree:
 This uses the spherical-plus-altitude World Space metric and never merges the
 two metrics. A diffuse Attractor biases a route; only a certified
 single-lattice-point cluster supplies an exact Possibility destination.
+Coordinated arrival follows the same adjacent candidate classification as all
+other Egress. It prefers within-budget final steps, but an indivisible event may
+still require the exceptional wake; the arrival controller cannot bypass the
+certificate merely to pin an exact destination.
 
 ---
 
@@ -1676,11 +1843,18 @@ dependency closure and Impression compatibility are machine-readable. Record
 format versioning is separate from Model identity.
 
 The shareable record contains only canonical integer data. The run-local
-session additionally records the Navigation Accumulator and movement odometer.
+Traveler session additionally records the Navigation Accumulator, movement
+odometer, and optional exceptional Transition Cooldown. A separate bounded
+Visualization snapshot may record an active fade or wake endpoint pair,
+recipe, and presentation progress. None of that history enters a shareable
+canonical Impression unless explicitly attached as the noncanonical
+`PresentationAttachment` from Section 10.1.
+
 A prepared but unpublished Egress transaction may be retained only as a
 dependency-validated host job; after reload it is either revalidated against
-the exact current state, intent, position, movement epoch, and time keys or
-discarded. It is never interpreted as partially current Model State.
+the exact current state, intent, position, movement epoch, time keys, and
+recipe roots or discarded. It is never interpreted as partially current Model
+State.
 
 ---
 
@@ -1690,9 +1864,10 @@ discarded. It is never interpreted as partially current Model State.
 
 Compact attribute navigation is structurally small, but it is not the whole
 cold path. A state commit can require global attribute locks, sea datum,
-coarse climate, audit cells, a direct-step continuity certificate, and the
-minimum Canonical Egress observation set. This proposal therefore makes no
-microsecond claim and no thin-annulus regeneration theorem.
+coarse climate, audit cells, a complete step-change certificate, the minimum
+Canonical Egress observation set, and, exceptionally, a cycle-safe transition
+recipe. This proposal therefore makes no microsecond claim and no thin-annulus
+regeneration theorem.
 
 The bounded work that must appear in one ledger is:
 
@@ -1705,7 +1880,8 @@ The bounded work that must appear in one ledger is:
 | sea and global closure | fixed equal-area level, fixed selection/sweep counts |
 | coarse climate | 12 Model months, fixed graph level and flux iterations |
 | local realization | requested cells, fixed halos, layer work caps and accuracy |
-| direct Egress step | current/candidate comparisons over one fixed spherical cap, capped structural-event set, and one candidate observation set |
+| Egress step | current/candidate comparisons over one fixed spherical cap, capped structural-event set, one candidate observation set, and classification |
+| exceptional wake | two endpoint roots, cycle-wide base bounds, one scalar recipe, and optional paged wider-horizon events |
 | Impression confirmation | complete Canonical audit, subject, topology, and attribute queries |
 
 These are bounds on operation counts, not proof that the product budget is met.
@@ -1720,23 +1896,32 @@ its results.
 ### 12.2 Fixed memory and queues
 
 All caches have explicit byte ceilings. The host uses count-budgeted priority
-lanes for current-near Canonical work, prepared-next direct work,
-current-visible work, and speculative/far work. A state commit may invalidate
-broad composed output; the implementation must report and measure that cost
-rather than claim only a thin annulus changes.
+lanes for current-near Canonical work, prepared-next work, current-visible
+work, transition endpoints, and speculative/far work. A state commit may
+invalidate broad composed output; the implementation must report and measure
+that cost rather than claim only a thin annulus changes.
 
-At most the current and one prepared-next state participate in an ordinary
-Egress publication. They may coexist for staging but are never blended.
-Per-layer generation queues and stale-result tombstones have fixed count/byte
-caps. State-independent feature bases may be shared, but state-dependent
-composed tiles remain separately keyed. When work exceeds a presentation
-budget, the host delays publication or the Visualization stays at the minimum
-current-state observation profile and reports status. It never fills missing
-current-state content with semantic tiles from the prior \(q\).
+At most two endpoint states have presentation authority. A cosmetic fade is
+completed or snapped to its new endpoint before preparation of another
+q-changing transaction; an exceptional cooldown prevents such preparation
+until its wake completes. The current and one prepared-next state may coexist
+for staging, but the prepared state has no authority before atomic publication.
+Per-layer generation queues, event pages, and stale-result tombstones have
+fixed count/byte caps. State-independent feature bases may be shared, but
+state-dependent composed tiles remain separately keyed and endpoint-tagged.
+
+Small-step cadence raises commit frequency, so the ledger must measure
+per-commit regeneration. Shared feature banks and coefficient projections may
+make a within-budget commit's dependent recomputation delta-sized, but that is
+a hypothesis to verify, not an assumed thin-annulus theorem. When work exceeds
+a presentation budget, the host delays publication or stays at the minimum
+current-state observation profile with status. After publication it may fall
+back to direct \(W(q_i)\), but it never represents an old endpoint tile as
+current canonical content.
 
 Long straight travel, rapid travel, loops, turns, tangential travel around a
-cap, revisits, cache eviction, and cancellation of unfinished prepared steps
-must all plateau in memory.
+cap, revisits, cache eviction, canceled preparation, and interrupted fades or
+wakes must all plateau in memory.
 
 ### 12.3 Required decision gates
 
@@ -1746,8 +1931,9 @@ demonstrates:
 1. bit-identical Canonical addresses, Egress commits, audits, fields, topology,
    and entities on native and wasm, including adversarial rounding boundaries;
 2. one cold/warm performance ledger covering navigation, planetary global
-   work, continuity certification, direct observation-set generation, atomic
-   publication, and Canonical Impression confirmation;
+   work, step classification, direct observation-set generation, exceptional
+   recipe generation, atomic publication, and Canonical Impression
+   confirmation;
 3. fixed memory under long, fast, turning, looping, and revisiting travel with
    simultaneous Yearnings and pervasive Scope;
 4. schedule, cancellation, cache-capacity, resource-tier, SIMD, and
@@ -1761,11 +1947,15 @@ demonstrates:
 7. visible continuity tests across state quanta, patch seams, poles, coast and
    river topology, species appearance/disappearance, fixed-slot candidate
    changes, `ContinuityLimited` cases, cache eviction, exact destination loads,
-   and canceled prepared steps; and
-8. an Egress capture-fidelity ledger showing that every semantic item in every
-   interactive frame carries the frame's one current \(q\), and that every
-   successful Impression made during sustained Egress resolves to the same
-   state, subject, and exact time keys that were displayed.
+   canceled preparation, and interrupted fades and wakes;
+8. an Egress capture-fidelity ledger proving endpoint tags and canonical picks:
+   outside a transition displayed and audited content agree; a direct fade
+   stays inside its certificate; and an exceptional wake exposes its canonical
+   endpoint and capture status, with any presentation attachment round-tripping
+   independently of the canonical Impression; and
+9. a per-commit performance ledger showing that within-budget classification is
+   the common case, exceptional wakes are rare, cooldown pacing is stable, and
+   sustained small-step generation meets the native and wasm product budgets.
 
 Additional sphere gates require reciprocal neighbors across every noncollapsed
 patch edge, bounded direct access to the shared polar vertices and polar
@@ -1776,8 +1966,8 @@ geometric-area error/convergence, seam-equal field samples/gradients,
 cross-patch drainage continuity, stable polar forcing, and exact parent/child refinement. Coordinate
 gates cover zero, bounded maximum, cyclic wrap, half-turn ties, every \(h_j\)
 boundary, state separation and constrained-face canonicalization, serialization
-round trips, accumulator overflow/saturation, every direct-step threshold, and
-atomic presentation-generation tagging.
+round trips, accumulator overflow/saturation, every direct/wake classification
+threshold, cooldown expiry, and atomic presentation-generation tagging.
 
 ---
 
@@ -1802,6 +1992,13 @@ pub struct NavigationAccumulator {
     pub subcell: [i128; K],
     pub intent_digest: IntentDigest,
     pub egress_odometer_base_cm: u64,
+}
+
+/// Present only after a `WakeRequired` commit.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TransitionCooldown {
+    pub started_odometer_cm: u64,
+    pub completes_after_cm: u32,
 }
 
 /// Unique angular address. Exact poles have no longitude or chart alias.
@@ -1885,16 +2082,17 @@ pub struct PageRequest {
 #[derive(Clone, Debug)]
 pub struct EgressSessionUpdate {
     pub next_nav: NavigationAccumulator,
+    pub next_cooldown: Option<TransitionCooldown>,
 }
 
-/// Complete bounded proof that one adjacent state is suitable for direct display.
+/// Complete bounded measurement and classification of one adjacent step.
 #[derive(Clone, Debug)]
-pub struct StepContinuityCertificate {
+pub struct StepChangeCertificate {
     pub from: CanonicalAttributeState,
     pub to: CanonicalAttributeState,
     pub origin: WorldPoint,
     pub time: ModelTime,
-    pub bounds: StepContinuityBounds,
+    pub bounds: StepChangeBounds,
     // Complete and manifest-capped; no optional continuation follows commit.
     pub structural_events: Vec<StepStructuralEvent>,
     pub provenance: DepKey,
@@ -1911,14 +2109,48 @@ pub struct EgressObservationSet {
     pub provenance: DepKey,
 }
 
+/// Time-independent root of one `(ModelRoot(M), q)` endpoint closure.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct EndpointStateRoot(pub [u8; 32]);
+
+/// Root of an optional paged wider-horizon topology event set.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct TransitionEventRoot(pub [u8; 32]);
+
+/// Complete base recipe prepared before a `WakeRequired` commit.
+#[derive(Clone, Debug)]
+pub struct TransitionRecipe {
+    pub id: TransitionRecipeId,
+    pub from: CanonicalAttributeState,
+    pub to: CanonicalAttributeState,
+    pub origin: WorldPoint,
+    pub commit_odometer_cm: u64,
+    pub endpoint_state_roots: [EndpointStateRoot; 2],
+    pub event_root: Option<TransitionEventRoot>,
+    pub bounds: TransitionBounds,
+}
+
+/// The type enforces that only an exceptional step carries a wake/cooldown.
+#[derive(Clone, Debug)]
+pub enum StepPresentation {
+    WithinBudget {
+        change: StepChangeCertificate,
+    },
+    WakeRequired {
+        change: StepChangeCertificate,
+        recipe: TransitionRecipe,
+        cooldown: TransitionCooldown,
+    },
+}
+
 /// Ready-to-publish q-changing result; all fields switch generations together.
 #[derive(Clone, Debug)]
 pub struct EgressTransaction {
     pub next_q: CanonicalAttributeState,
     pub next_nav: NavigationAccumulator,
     pub audit: AuditSummary,
-    pub continuity: StepContinuityCertificate,
     pub observation: EgressObservationSet,
+    pub presentation: StepPresentation,
     pub provenance: DepKey,
 }
 
@@ -1980,12 +2212,20 @@ pub trait Model {
         kind: EntityKind,
         page: PageRequest,
     ) -> SemanticResult<Page<CanonicalEntity>>;
+
+    fn transition_events(
+        &self,
+        root: TransitionEventRoot,
+        horizon: SphericalBounds,
+        time: ModelTime,
+        page: PageRequest,
+    ) -> SemanticResult<Page<TopologyEvent>>;
 }
 
-/// Transactional: Ready contains the q, navigation, continuity proof, and
-/// current-neighborhood content that the host publishes atomically.
-/// NoOp/Unresolved publish only the returned session update. The fixed Egress
-/// cap comes from the Model manifest, never the caller.
+/// Transactional: `Ready` contains the q, navigation, change proof, minimum
+/// observation, and any required wake that the host publishes atomically.
+/// `NoOp`/`Unresolved` publish only the returned session update. The fixed
+/// Egress cap comes from the Model manifest, never the caller.
 pub fn egress_epoch(
     model: &impl Model,
     current: CanonicalAttributeState,
@@ -1995,14 +2235,16 @@ pub fn egress_epoch(
     point: WorldPoint,
     time: ModelTime,
     movement: MovementEpoch,
+    cooldown: Option<TransitionCooldown>,
 ) -> EgressResult;
 ```
 
 Every resident semantic tile is keyed and tagged with one exact possibility
-coordinate. There is no effective mixed coordinate. Model caches key immutable
-state results; the Visualization may cache current and prepared-next
-presentation, but its interactive generation accepts content from exactly one
-\(q\).
+endpoint. There is no effective mixed coordinate. Model caches key immutable
+state results; the Visualization may cache current and prepared-next content
+and may explicitly compose the one bounded old/new endpoint pair. Such a
+composition is tagged presentation history, never a Model query result or a
+third \(q\).
 
 ---
 
@@ -2011,17 +2253,17 @@ presentation, but its interactive generation accepts content from exactly one
 | # | Invariant | Option 2 contract |
 |---|---|---|
 | 1 | One point in Possibility is one complete world | one validated \(q\) determines the whole spherical \(W(q,\cdot,\tau)\) |
-| 2 | One canonical point; nearby content keeps history | \(q_\star\) is singular; old data may remain for bounded cache reuse and next-step preparation, but the interactive semantic generation displays only \(W(q_\star)\) |
+| 2 | One canonical point; nearby content keeps history | \(q_\star\) is singular; ordinary steps are direct, while a tagged two-endpoint fade or exceptional wake is bounded Visualization history |
 | 3 | Possibility and World Space have independent metrics | \(d_{\mathcal U}\) is the pullback attribute geodesic; \(d_W\) is spherical |
 | 4 | Egress and Exploration are distinct | \(q_\star\) and \(x_\star\) are separate states and flows |
 | 5 | Travel couples but does not redefine Egress | the Traveler supplies fixed arclength quanta to the Model-owned direction |
 | 6 | Realization has stable meaning | audited attributes, immutable queries, versions, bounds, and canonical entities |
 | 7 | Simulation belongs to Visualization | Model time supplies forcing; weather/behavior/presentation simulation is external |
 | 8 | Identical Model inputs reproduce Realization | Canonical \(W(M,q,x,\tau)\) and statuses are native/wasm bit-identical |
-| 9 | Impressions remain meaningful | every published Egress step is directly displayed and capturable at its integer Model state, sphere point, time, subject, and audited values |
+| 9 | Impressions remain meaningful | the canonical record always names current integer state, sphere point, time, subject, and audited values; transition presentation is surfaced and may be stored only as a separate noncanonical attachment |
 | 10 | Yearnings are weighted and order-independent | id-keyed fixed-point requests use checked exact reduction and one constrained objective |
 | 11 | Scope is destination prevalence | every Scope value has an equal-area/applicable-population denominator |
-| 12 | Visualization does not change reachable Possibility | Egress and Resonance read canonical \(W\), never presentation-generation or GPU state |
+| 12 | Visualization does not change reachable Possibility | Egress and Resonance read canonical \(W\), never fade/wake progress, presentation-generation, cache, or GPU state |
 | 13 | Builds are optional presentation | spherical Build anchors attach to Impressions and never enter \(q\) or \(W\) |
 | 14 | Attractor evidence is historical/removable | id-union evidence, rate limits, removable clusters, certified enclosures |
 
@@ -2063,7 +2305,8 @@ as work-stealing.
   statistics;
 - floating summation and navigation become fixed-point canonical decisions;
 - per-tile \(\Xi\) and its ODE become adjacent Canonical Egress steps with a
-  complete direct-step continuity certificate; and
+  complete change certificate, direct presentation as the norm, and one
+  bounded exceptional recipe when an indivisible event exceeds that norm; and
 - speculative microsecond and thin-annulus claims become explicit benchmark,
   memory, and correctness gates.
 
@@ -2077,8 +2320,9 @@ The proposal retains five connected ideas:
    realized planetary measurements;
 3. one compact constrained least-squares/natural-gradient Egress direction;
 4. historical multimodal KDE Attractors in that same attribute geometry; and
-5. continuity-certified adjacent commits that make each visible intermediate
-   world authoritative and immediately Impression-addressable.
+5. certified adjacent commits that make each intermediate world authoritative
+   and Impression-addressable, with a far-first two-endpoint wake retained only
+   for a completely certified structural exception.
 
 Its spherical domain is shared product scope, not shared ontology. It adopts
 neither Option 1's cubed oblate latent planet, Option 3's statistical
@@ -2094,21 +2338,25 @@ navigation, structural rewrites, and certificate compiler.
 - A state-independent feature bank may produce a recognizable house style.
 - Bounded coupled closure and audit tolerances establish internal synthetic
   coherence, not scientific truth or fun.
-- A canonical commit may cause broad candidate-state generation despite basis
-  reuse.
-- Fixed-point KKT, spherical global closure, and sustained adjacent-state
-  turnover remain performance risks until measured.
+- A canonical commit may cause broad endpoint generation despite basis reuse,
+  and small-step cadence makes commits frequent; delta-sized regeneration is a
+  measured gate, not a given.
+- Fixed-point KKT, spherical global closure, transition certification, and
+  sustained adjacent-state turnover remain performance risks until measured.
 - One compromise direction can average desires that players perceive as
   qualitatively different modes.
 - `NoAcceptedRay` may stall even when an unsearched off-ray lattice move would
   improve the objective; this option deliberately does not add multimode route
   search.
-- `ContinuityLimited` may stall at a place where the smallest improving lattice
-  move changes too many structural features. Finer \(h_j\) quanta reduce that
-  risk but enlarge address depth and generation turnover.
-- Because ordinary Egress never blends worlds, a certified coast, river, or
-  lineage event still appears as a small atomic change. The envelope bounds the
-  event; it cannot guarantee that every structural change is imperceptible.
+- A near-critical discrete flip can exceed every direct perceptual budget. The
+  exceptional wake handles that common mathematical failure honestly, but
+  `ContinuityLimited` can still stall when even its base recipe or hard contact
+  bounds cannot be certified. Finer \(h_j\) quanta reduce some risk while
+  increasing address depth and generation turnover.
+- During an exceptional wake, the visible scene is intentionally not identical
+  to the one current Canonical world. Endpoint tags, canonical picking, capture
+  status, and optional presentation attachments are therefore compatibility
+  obligations, not incidental UI details.
 
 These are the intended research questions for Option 2. They are not papered
-over by the coordinate, direct-step, or real-time claims.
+over by the coordinate, small-step, wake, or real-time claims.

@@ -13,8 +13,9 @@ The design has five goals:
 1. one compact point in Possibility denotes one complete world;
 2. nearby points usually denote perceptually and ecologically related worlds;
 3. Yearnings can be resolved into deterministic, order-independent motion;
-4. Egress advances through small canonical steps that a Visualization can
-   present directly; and
+4. Egress advances through small canonical steps whose realized change a
+   Visualization can present directly, so an Impression matches what the
+   Traveler sees; and
 5. a bounded neighborhood can be queried quickly enough for real-time travel.
 
 The Model is a deterministic, lazy function. It does not materialize a planet,
@@ -23,7 +24,8 @@ Those are Visualization responsibilities. It supplies canonical fields,
 entities, time-independent ecological structure, temporal forcing, derivatives,
 continuity-risk estimates, and locally bounded Egress steps from which a
 Visualization can do those jobs. Cross-state blending is a fallback for the
-remaining discrete changes, not the primary continuity mechanism.
+remaining isolated or distant changes, not the primary continuity mechanism
+and never the source of an Impression.
 
 The name **V1** identifies this proposed contract, not the current value of
 `WORLD_ALGORITHM_VERSION`.
@@ -518,10 +520,15 @@ Quantized movement accumulates a continuous private navigator coordinate and
 rounds to $Q^{32}$ only when committing a new canonical state. Error-feedback
 rounding prevents small requested movement from being lost.
 
-Reachability does not license a host to jump between distant coordinates on a
-reachable path. Egress exposes that path as the sequence of canonical
-microsteps defined in Section 5.5. Travel speed changes how often those steps
-are requested, not how much canonical change may be hidden inside one commit.
+Reachability is a property of a path; it does not license a host to jump
+between distant coordinates on that path. The commit protocol adds the
+location-dependent **presentable-step limit** in Section 5.5. It bounds
+realized per-channel change and discrete turnover around the Traveler using
+canonical Model constants, so it changes neither abstract Reachable
+Possibility nor the result with hardware or Visualization choice. Egress
+exposes the path as the resulting sequence of canonical microsteps. Travel
+speed changes how often progress is requested or how much progress accumulates,
+not how much canonical change may be hidden inside one commit.
 
 ### 5.3 Attribute map for Yearnings
 
@@ -595,24 +602,36 @@ Visualization to interpolate. Each $q_{k+1}$ is a complete Model State and is
 queried and presented on its own.
 
 At the Traveler's current World Space address $x$, the Model constructs a
-versioned **Egress witness set** $X(x)$. It is a fixed multiscale pattern of
-surface and altitude samples covering the **Impression horizon**—the versioned
+versioned **Egress witness set** $X(x)$. It contains a fixed multiscale pattern
+of surface and altitude samples over the **Impression horizon**—the versioned
 World Space volume within which capture is permitted—the near field, and a
-sparse wider context. The horizon and witness construction depend only on the
-Model, gameplay contract, and canonical World Space coordinates, never on a
-camera, viewport, frame rate, hardware tier, or Visualization. Let $E(z;x)$ be
-the normalized vector of continuous fields, fuzzy memberships, productivity,
-lineage traits, and topology margins evaluated over this set.
+sparse wider context. It also contains every canonical classifier and topology
+cell at the Impression accuracy that intersects the horizon. Each continuous
+witness cell carries a conservative spatial-variation envelope derived from
+the field gradients, solver residuals, and truncation error, so the test bounds
+the covered volume rather than only the sampled points. The finite horizon,
+resolutions, sample counts, and wider-context pattern are all part of the
+parameter manifest. They depend only on the Model, gameplay contract, and
+canonical World Space coordinates, never on a camera, viewport, frame rate,
+hardware tier, or Visualization. Let $E(z;x)$ be the normalized vector of
+continuous fields, fuzzy memberships, productivity, lineage traits, topology
+margins, and classifier values evaluated over this set. Let
+$\varepsilon_E(z,\delta;x)$ be the componentwise conservative allowance for
+error in the evaluated change and for variation of that change between witness
+samples within the corresponding cells.
 
 For a candidate displacement $\delta$, define the local realized-change bound
 
 $$
 D_E(z,\delta;x)=
-\left\|W_E\big(E(z+\delta;x)-E(z;x)\big)\right\|_\infty,
+\left\|W_E\left(
+\left|E(z+\delta;x)-E(z;x)\right|
++\varepsilon_E(z,\delta;x)
+\right)\right\|_\infty,
 $$
 
-including the declared query error. A canonical microstep is admissible only
-when
+where the absolute value is componentwise. A canonical microstep is admissible
+only when
 
 $$
 \delta^TG(z)\delta\le\epsilon_P^2,
@@ -626,6 +645,11 @@ $N_E$. Exact state-local ids changing from $(q_k,\operatorname{id})$ to
 $(q_{k+1},\operatorname{id})$ do not consume that budget when the
 correspondence id persists. The constants are perceptual Model constants in the
 parameter manifest, not settings that a Visualization may relax.
+
+Together, the metric, realized-change, risk, and turnover constraints are V1's
+canonical presentable-step limit. A small metric displacement usually predicts
+a small observable change; the explicit witness and turnover tests make that
+promise local, per-channel, and robust at discrete boundaries.
 
 The step selector tests a fixed descending sequence of dyadic scales along
 $v^*$. For each scale it integrates, applies error-feedback rounding, and tests
@@ -720,21 +744,26 @@ For two committed states $z_0,z_1$, a `TransitionDescriptor` contains:
 - conservative bounds on every requested continuous channel; and
 - the exact turnover set in the Impression horizon.
 
-The descriptor does not make regional history part of Model State. A
-Visualization prepares $z_1$ while $z_0$ remains active, then atomically makes
-$z_1$ authoritative once its Impression horizon is ready. Because the
-Model bounds every microstep, the ordinary presentation is a direct succession
-of single-state Realizations; cross-state blending is not required for
-continuous fields and matched lineages.
+The primary continuity mechanism is the presentable-step limit, not post-hoc
+blending. A Visualization prepares $z_1$ while $z_0$ remains active, then
+atomically makes $z_1$ authoritative once its Impression horizon is ready.
+Because each microstep has bounded realized change and stable correspondence
+where the Model claims it, the ordinary presentation is a direct succession of
+single-state Realizations. The descriptor identifies the small residual that
+cannot be made continuous by shrinking a step, such as an isolated topology or
+classification event. This two-snapshot staging does not make regional history
+part of Model State.
 
-A Visualization may still smooth presentation-only effects, reconcile an
-isolated member of the turnover set, or temporarily retain distant detail that
-cannot be inspected or captured. It must not blend Impression-bearing content
-inside the Impression horizon across $z_0$ and $z_1$. If exceptional resource
-pressure causes such a mixture, the affected content remains stamped with its
-source state and Impression capture there is deferred until it agrees with the
-active state. The Traveler is always at one committed $q_k$, never at a
-synthetic blend coordinate between two Model States.
+This division protects Impression fidelity. A cross-state mixture can depict a
+subject that belongs to neither canonical address. The Visualization may smooth
+presentation-only effects, reconcile detail outside the Impression horizon, or
+temporarily mark an isolated turnover subject inside it as unavailable for
+capture. It must not use content from both $z_0$ and $z_1$ as an
+Impression-bearing subject. If exceptional resource pressure causes such a
+mixture, each affected result remains stamped with its source state and capture
+there is deferred until it agrees with the active state. The Traveler is always
+at one committed $q_k$, never at a synthetic blend coordinate between Model
+States.
 
 ## 8. Real-time execution design
 
@@ -782,11 +811,12 @@ surface area.
 
 A 60 Hz Visualization should use the Model asynchronously: complete near-field
 collision data first, then visible terrain, environmental shading, ecology,
-and entity detail. It prepares the next microstate without changing the active
-Model address, then commits it when the Impression horizon is complete.
-A rendering frame may hold the current microstate for several frames; it need
-not interpolate between Possibility points. The navigation cadence may be
-slower than 60 Hz (for example 10 Hz), but every commit must satisfy the Model's
+and entity detail. Model commits are small and staged rather than large and
+sparse: the host prepares the next microstate without changing the active Model
+address, then commits it when the Impression horizon is complete. A rendering
+frame may hold the current microstate for several frames; it need not
+interpolate between Possibility points. The navigation cadence may be slower
+than 60 Hz (for example 10 Hz), but every commit must satisfy the Model's
 microstep bounds. At fast travel speed, the host requests microsteps more often
 or accumulates less Egress per meter rather than increasing the permitted
 change per commit. The requested spatial tolerance may still select fewer
@@ -888,7 +918,7 @@ V1 deliberately changes the underlying semantics:
 | Scope | not represented as global prevalence | smooth planetary/species quantile target |
 | Distance | component differences | observable pullback Riemannian metric |
 | Resonance | realized near-organism and travel gate | model-only intent support and continuity confidence |
-| Continuity | region current/target history in runtime | canonical locally bounded microsteps; two-snapshot staging only |
+| Continuity | region current/target history in runtime | canonical presentable microsteps; atomic two-snapshot staging; blending only for non-capturable residuals |
 | Ecology | habitat-signature roster of at most 12 species | global lineage pool plus bounded local assembly |
 | Species sharing | identity becomes portable at persistence boundary | canonical model identity and lineage correspondence |
 | Time | runtime/presentation concern | canonical orbital and environmental forcing only |
@@ -925,7 +955,8 @@ following without special cases:
     sequence of canonical states, each satisfying the metric, witness, risk,
     and turnover bounds;
 13. the full Impression horizon remains sourced entirely from the active Model
-    address during ordinary Egress, without cross-state content blending; and
+    address during ordinary Egress, and any Impression made there matches the
+    directly presented Realization rather than a cross-state blend; and
 14. measured Interactive queries meet a 60 Hz host's background work budget on
     the supported native and browser reference machines.
 

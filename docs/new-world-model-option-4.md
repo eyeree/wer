@@ -152,7 +152,7 @@ Impressions + Influence + Scope + weight
                  v
       certified constitution path
                  |
-       adaptive canonical step schedule
+       adaptive next canonical step
                  |
        Traveler supplies path-length budget
                  v
@@ -180,7 +180,9 @@ Visualization's impression-bearing content together. A Visualization receives
 immutable adjacent snapshots and transition descriptions. It may use
 correspondence to carry transient simulation forward, but it does not need to
 retain a spatial blend of old and new canonical content to make ordinary Egress
-continuous.
+continuous. The Model chooses only the next authoritative step and replans after
+it commits; any longer route preview is advisory rather than a precommitted
+dense packet schedule.
 
 ## 2. The mathematical object
 
@@ -532,21 +534,44 @@ publishes at least one versioned **Egress Step Profile**. A profile declares:
   coarsest fallback Realization that must be ready before a step can commit.
 
 These are Model-side semantic bounds over canonical queries, not pixel
-differences chosen by one renderer. The compiler must bound unresolved fine
-tail contributions as well as explicit packet channels. If one packet quantum
-can exceed a continuous bound, the format needs more precision and the profile
-is unsupported.
+differences chosen by one renderer. Nor is there one universal presentation
+epsilon: a profile carries a typed vector of limits with declared units,
+supports, and norms. The compiler must bound unresolved fine-tail contributions
+as well as explicit packet channels.
 
-The planner adaptively inserts packet checkpoints until each adjacent pair
-satisfies the selected Egress Step Profile. Discrete ids, active sets, and
-topology cannot satisfy a Lipschitz promise; they instead require margins,
-explicit pre/post event packets, `Unresolved` status, and an adjacent
+Two limits must not be conflated. The packet-quantum bound is a numerical
+representability requirement; the profile's per-step semantic bounds are a
+product continuity contract and will usually be tighter.
+
+The package therefore certifies the largest direct change that one packet
+quantum can induce in every quantized continuous channel or moment. That
+certificate establishes whether a profile is numerically supportable; it does
+not by itself bound derived Realization, active-set crossings, or topology.
+Those endpoint effects remain obligations of each actual step certificate.
+If one packet quantum can exceed a profile's continuous bound, the format needs
+more precision and that profile is unsupported. A family may publish several
+reviewed profiles, but the chosen profile id is explicit canonical request
+input; a runtime cannot silently loosen it when preparation becomes expensive.
+
+For each probe the planner adaptively shortens or subdivides a candidate path
+until it can place one next representable packet checkpoint satisfying the
+selected Egress Step Profile. After that step commits, replanning chooses the
+next checkpoint. Proof subdivisions inside a step and checkpoints in a longer
+route preview do not become a precommitted packet schedule. Discrete ids, active
+sets, and topology cannot satisfy a Lipschitz promise; they instead require
+margins, explicit pre/post event packets, `Unresolved` status, and an adjacent
 Transition Plan. A genuinely discontinuous event may still be perceptible, but
 it cannot be hidden inside a larger step or made capturable only by blending two
-worlds. Failure to construct a bounded representable step returns `Unresolved`.
-The certified continuous path remains useful for solving, rate accounting, and
+worlds. Making a continuous step smaller never manufactures a smaller discrete
+event.
+
+Failure to construct a bounded representable step returns `Unresolved`. The
+certified continuous path remains useful for solving, rate accounting, and
 correspondence, but canonical microsteps—not arbitrary points on that path—are
-what the Traveler successively inhabits.
+what the Traveler successively inhabits. Tighter profiles move cost into more
+planning, packet commits, dependency invalidation, and Realization work; they do
+not make continuity free. Section 13 therefore gates density, readiness, and
+changed work together with semantic step size.
 
 Sub-quantum path length is a `NavigationAccumulator` owned by the Traveler. It
 is movement credit along a named Selected Egress Plan, not a partially realized
@@ -802,9 +827,10 @@ dual lower bound; failure to meet the requested gap returns `Unresolved` for
 that mode.
 
 The Model certifies at most one candidate per normalized path-mode signature.
-Two candidates are mode-equivalent only when their normalized rewrite/control
-signature and canonical checkpoint sequence are equal; equivalent candidates
-deduplicate by `mode_id`. A `mode_id` is derived from the source root, request
+Two next-step candidates are mode-equivalent only when their normalized
+rewrite/control signature, certified path, and endpoint checkpoint are equal;
+equivalent candidates deduplicate by `mode_id`. Advisory later checkpoints do
+not enter that equivalence. A `mode_id` is derived from the source root, request
 digest, normalized signature, endpoint root, and consumed solver revisions—not
 from discovery order.
 
@@ -1449,6 +1475,14 @@ Model promises the profile's observable-delta and event bounds. This handshake
 does not let a renderer alter a path, endpoint, Resonance, or the meaning of an
 observable.
 
+Profile selection may account for a declared product or resource envelope, but
+it happens before planning and becomes part of the request. If the host later
+cannot prepare the selected profile, it pauses or cancels the uncommitted step.
+It may replan from the still-current packet under another explicitly selected
+compatible profile, but may not downgrade the active plan or substitute an
+old/new blend. Comparisons across resource tiers hold the request and profile id
+fixed.
+
 Every canonical capability that a compatible Visualization uses to depict an
 Impression-capturable subject or attribute must be marked impression-eligible
 and covered by the profile. A renderer cannot evade the bound by relabeling
@@ -1714,16 +1748,16 @@ reproduce the same canonical Realization and subject.
 Let $\omega_n$ be the current constitution, $\mathcal Y$ the aggregate Yearning
 energy, $\mathcal A$ an optional Attractor potential, and $S$ the selected
 Egress Step Profile. The manifest declares a hard per-probe directed-length
-horizon $\Delta L_{\rm model}$, while $S$ declares the smaller maximum length of
-one canonical step $\Delta L_S$. The caller may request a smaller horizon but
-never a larger one. For bounded path mode $m$, let
+horizon $\Delta L_{\rm model}$, while $S$ declares its own maximum length for one
+canonical step $\Delta L_S$. The caller may request a smaller horizon but never
+a larger one. For bounded path mode $m$, let
 $\mathcal C_{m,S}(\omega_n)$ be the class of paths that:
 
 - start at $\omega_n$;
 - remain in the continuous law-feasible set for every path parameter, with
   exact inventory/declared-balance constraints and certified derived-solver bounds;
 - obey the mode's directed controls, measure continuity equations, and rewrite
-  preconditions; and
+  preconditions;
 - end at the next certified representable packet whose constrained rounding
   satisfies the packet support/rank cap and exact integer balances; and
 - certify that the adjacent source/destination pair satisfies every continuous-
@@ -1791,7 +1825,8 @@ Runtime path variables use a fixed collocation grid, then interval-check every
 segment. A segment is subdivided up to a manifest ceiling if feasibility, a
 rewrite guard, or an Egress Step Profile bound cannot be enclosed over its whole
 parameter interval. Failure returns `Unresolved`; a feasible endpoint never
-licenses an uncertified interpolation. The result therefore contains the actual
+licenses an uncertified interpolation. These subdivisions are proof partitions,
+not additional inhabited packets. The result therefore contains the actual
 certified piecewise transport/control path
 
 $$
@@ -1802,9 +1837,9 @@ $$
 parameterized by cumulative directed path length, ending at the next canonical
 packet. A longer route preview may accompany the mode, but it is advisory: the
 Model reevaluates the Yearning from the next committed packet before any later
-preview point can become current. A dense transport sidecar within the step is
-allowed, but it is not a State Packet and is never independently presented or
-captured.
+preview point can become current. Neither that preview nor a dense transport
+sidecar within the step is a State Packet, and neither is independently
+presented or captured.
 
 `advance` at an arbitrary cumulative length returns at most this one prepared
 next step when the prefix has earned it, and otherwise reports unchanged current
@@ -2109,7 +2144,9 @@ Presentation uses a prepare/commit protocol:
    certificate, and required coarse fallback closure without changing the
    current packet;
 2. the host realizes at least that fallback off-screen while the Visualization
-   continues to show only the current packet;
+   continues to show only the current packet; preparation is keyed to an
+   active-view epoch, so a material camera/layout change cancels or extends the
+   required closure rather than exposing mixed inputs;
 3. the Traveler atomically commits the packet once the fallback and all
    impression-bearing subjects in the active view are ready; and
 4. the Visualization refines the new packet in place and uses correspondence to
@@ -2122,7 +2159,16 @@ an old-state tile, preserve an old near zone while far regions use the new
 packet, or cross-fade impression-bearing attributes across multiple steps. Thus
 revisiting, cache eviction, resource tier, or a different compatible
 Visualization can change refinement and style, but not which Possibility point
-the Traveler is shown when capture is available.
+the Traveler is shown when capture is available. A newly revealed region after
+commit similarly waits for a current-packet fallback or uses a declared
+current-packet placeholder; an as-yet-unrealized far region is not permission to
+reuse old canonical content.
+
+Direct presentation does not promise an imperceptible pixel delta. Step Profiles
+bound declared semantic observables, while stylistic rendering may vary and a
+flagged birth, death, split, merge, classifier crossing, or topology event may
+remain visible at any step size. The adjacent Transition Plan makes that event
+explicit; it does not pretend that denser stepping erased it.
 
 There is no history-dependent effective-coordinate field in the Model. An
 optional cinematic mode may preserve a short interpolation snapshot for exact
@@ -2491,7 +2537,9 @@ candidate-generation time. The Egress-step ledger also reports step count per
 unit of directed and World Space length, changed-chunk fraction, preparation
 stalls, fallback use, and the maximum certified change in every
 impression-eligible observable. A profile that avoids blending only by producing
-an unplayable number of steps does not meet the gate.
+an unplayable number of steps does not meet the gate. Results are reported per
+profile id and reference resource envelope: small steps move work between
+planning, invalidation, Realization, and presentation rather than deleting it.
 
 No local query cost grows with travel history or explored area. Fixed coarse
 planet work is bounded by the declared canonical base complex. Fine work grows
@@ -2714,9 +2762,10 @@ called compatible.
     impression-eligible observable may require many packets, repeated local
     Realization, and frequent replanning—especially near global bifurcations. A
     step profile must meet density, preparation-latency, and changed-chunk gates;
-    it may not relax into long-lived blended worlds when it misses them. If no
-    useful profile survives, this architecture has failed its central continuity
-    bet.
+    a constrained tier may select a different reviewed profile before planning,
+    but it may not silently loosen the active one or relax into long-lived
+    blended worlds when it misses the gates. If no useful profile survives, this
+    architecture has failed its central continuity bet.
 
 ## 16. Proposed implementation sequence
 
@@ -2726,7 +2775,7 @@ Build a topology-independent two-law kernel in neutral `loom-core` and
 `loom-transport`, with harnesses in `tools`: 64-atom material and trait
 measures, one optional grammar rewrite, sparse/separable fixed-point unbalanced
 transport, State Packet normalization, and one path-constrained
-minimizing-movement step with adaptive canonical checkpointing under a toy
+minimizing-movement step with adaptive next-checkpoint selection under a toy
 Egress Step Profile. Machine-check permutation, quantization, native/wasm,
 step-bound, and certificate replay properties before adding physical world
 generation.
@@ -2906,9 +2955,10 @@ The numbered criteria are:
    only local density, and report zero/uncertain denominators without epsilon;
 10. incompatible requests yield a weighted feasible compromise or explicit no-
     progress result; no invalid packet is emitted;
-11. standing still commits zero Egress, while supplying the same explicit path-
-    length budget commits the same ordered sequence of canonical Egress steps
-    regardless of frame cadence, preparation latency, or resource tier;
+11. standing still commits zero Egress, while supplying the same explicit
+    request, profile id, and path-length budget commits the same ordered sequence
+    of canonical Egress steps regardless of frame cadence, preparation latency,
+    or resource tier;
 12. core Resonance is unchanged across World locations, Visualizations, resource
     tiers, worker counts, cache capacities, and organism simulation densities;
     the optional local factor changes only recommended rate, never Reachability;
