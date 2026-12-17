@@ -8,17 +8,18 @@ fn main() -> ExitCode {
     println!("running World Loom Stage 0A gates...");
     let report = run_loom_harness();
     println!(
-        "exhaustive={} randomized={} ordinary={}/{} adversarial={}/{}",
+        "exhaustive={} randomized={} microsteps={} ordinary={}/{} adversarial={}/{}",
         report.exhaustive_cases,
         report.randomized_cases,
+        report.microstep_cases,
         report.ordinary_complete,
         report.ordinary_total,
         report.adversarial_complete,
         report.adversarial_total,
     );
     println!(
-        "max normalization={:?}; max Egress={:?}",
-        report.max_normalization, report.max_probe
+        "max normalization={:?}; max Egress={:?}; max step certification={:?}",
+        report.max_normalization, report.max_probe, report.max_step_certification
     );
     if report.passed() {
         println!("World Loom Stage 0A native gates passed");

@@ -14,6 +14,19 @@ fn main() {
         "adversarial checks: {}/{}",
         report.adversarial_passed, report.adversarial_total
     );
+    let steps_per_km = if report.traveled_mm == 0 {
+        0.0
+    } else {
+        report.committed_steps as f64 * 1_000_000.0 / report.traveled_mm as f64
+    };
+    println!(
+        "committed steps: {}; traveled mm: {}; steps/km: {:.3}; preparation stalls: {}; max adjacent Q24 delta: {}",
+        report.committed_steps,
+        report.traveled_mm,
+        steps_per_km,
+        report.preparation_stalls,
+        report.max_adjacent_change
+    );
     println!("maximum ordinary case: {:?}", report.max_case);
     if report.passed() {
         println!("ReadyForVisualization: pre-visualization gates passed; Stage 0B remains open");

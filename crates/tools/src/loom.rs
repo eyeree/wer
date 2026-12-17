@@ -6,7 +6,8 @@ use loom_core::{
     AtomEntry, IntentTerm, Mass, MeasureKind, NormalizedIntent, StatePacket, MASS_ONE,
 };
 use loom_transport::{
-    parity_fixture, probe, probe_with_execution, verify_certificate, ProbeOutcome, UnresolvedReason,
+    advance, parity_fixture, probe, probe_with_execution, select, step_profile, verify_certificate,
+    EgressStepProfileId, ProbeOutcome, UnresolvedReason, STAGE_0_STEP_PROFILE_ID,
 };
 
 /// Summary returned by the Stage 0A sign-off harness.
@@ -16,6 +17,8 @@ pub struct LoomReport {
     pub exhaustive_cases: usize,
     /// Randomized permutation/schedule cases checked.
     pub randomized_cases: usize,
+    /// Replanned ordered microstep cadence cases checked.
+    pub microstep_cases: usize,
     /// Ordinary probes producing a complete prefix.
     pub ordinary_complete: usize,
     /// Total ordinary probes.
@@ -28,6 +31,8 @@ pub struct LoomReport {
     pub max_normalization: Duration,
     /// Worst Egress duration in the frozen ordinary corpus.
     pub max_probe: Duration,
+    /// Worst independent profile/certificate check in the ordinary corpus.
+    pub max_step_certification: Duration,
     /// Gate violations.
     pub violations: Vec<String>,
 }
@@ -46,7 +51,8 @@ pub fn run_loom_harness() -> LoomReport {
     let mut violations = Vec::new();
     let exhaustive_cases = exhaustive_small(&mut violations);
     let randomized_cases = randomized_permutations(&mut violations);
-    let (ordinary_complete, ordinary_total, max_normalization, max_probe) =
+    let microstep_cases = ordered_microsteps(&mut violations);
+    let (ordinary_complete, ordinary_total, max_normalization, max_probe, max_step_certification) =
         ordinary_corpus(&mut violations);
     let (adversarial_complete, adversarial_total) = adversarial_corpus(&mut violations);
     if ordinary_complete * 100 < ordinary_total * 99 {
@@ -66,15 +72,23 @@ pub fn run_loom_harness() -> LoomReport {
             max_probe
         ));
     }
+    if max_step_certification >= Duration::from_millis(5) {
+        violations.push(format!(
+            "native step certification {:?} exceeded the 5 ms gate",
+            max_step_certification
+        ));
+    }
     LoomReport {
         exhaustive_cases,
         randomized_cases,
+        microstep_cases,
         ordinary_complete,
         ordinary_total,
         adversarial_complete,
         adversarial_total,
         max_normalization,
         max_probe,
+        max_step_certification,
         violations,
     }
 }
@@ -106,7 +120,9 @@ fn exhaustive_small(violations: &mut Vec<String>) -> usize {
                 ];
                 compare_orders(&source, &terms, violations, "exhaustive");
                 let intent = NormalizedIntent::normalize(terms.to_vec()).unwrap();
-                if let ProbeOutcome::Complete(result) = probe(&source, &intent, u64::MAX) {
+                if let ProbeOutcome::Complete(result) =
+                    probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, u64::MAX)
+                {
                     if let Some(mode) = result
                         .modes
                         .iter()
@@ -181,6 +197,79 @@ fn randomized_permutations(violations: &mut Vec<String>) -> usize {
     10_000
 }
 
+fn ordered_microsteps(violations: &mut Vec<String>) -> usize {
+    let (source, intent, _) = parity_fixture().expect("frozen parity fixture");
+    let profile = step_profile(STAGE_0_STEP_PROFILE_ID).expect("frozen profile");
+    for case in 0..128usize {
+        let mut canonical_packet = source.clone();
+        let mut segmented_packet = source.clone();
+        let mut canonical_roots = Vec::new();
+        let mut segmented_roots = Vec::new();
+        for _ in 0..4 {
+            let ProbeOutcome::Complete(canonical_probe) = probe(
+                &canonical_packet,
+                &intent,
+                STAGE_0_STEP_PROFILE_ID,
+                u64::MAX,
+            ) else {
+                violations.push(format!("microstep {case}: canonical probe unresolved"));
+                return 128;
+            };
+            let selected = select(&canonical_probe, &canonical_probe.default_mode_id)
+                .expect("default is selectable");
+            let total = selected.mode.path_length;
+            let prepared = advance(&canonical_packet, &selected, total)
+                .prepared
+                .expect("exact credit prepares one step");
+            if prepared.certificate.observed_atom_delta > profile.max_atom_delta {
+                violations.push(format!("microstep {case}: atom bound exceeded"));
+                return 128;
+            }
+            canonical_packet = prepared.destination;
+            canonical_roots.push(canonical_packet.root());
+
+            let ProbeOutcome::Complete(segmented_probe) = probe_with_execution(
+                &segmented_packet,
+                &intent,
+                STAGE_0_STEP_PROFILE_ID,
+                u64::MAX,
+                if case & 1 == 0 { &[1, 0] } else { &[0, 1] },
+                (case & 3) as u8,
+            ) else {
+                violations.push(format!("microstep {case}: scheduled probe unresolved"));
+                return 128;
+            };
+            let selected = select(&segmented_probe, &segmented_probe.default_mode_id)
+                .expect("scheduled default is selectable");
+            let split = selected.mode.path_length / (2 + case as u64 % 3);
+            if advance(&segmented_packet, &selected, split)
+                .prepared
+                .is_some()
+                && split < selected.mode.path_length
+            {
+                violations.push(format!("microstep {case}: partial credit prepared a step"));
+                return 128;
+            }
+            let prepared = advance(
+                &segmented_packet,
+                &selected,
+                split + selected.mode.path_length - split,
+            )
+            .prepared
+            .expect("equal cumulative credit prepares one step");
+            segmented_packet = prepared.destination;
+            segmented_roots.push(segmented_packet.root());
+        }
+        if canonical_roots != segmented_roots {
+            violations.push(format!(
+                "microstep {case}: cadence or schedule changed ordered roots"
+            ));
+            break;
+        }
+    }
+    128
+}
+
 fn compare_orders(
     source: &StatePacket,
     terms: &[IntentTerm],
@@ -190,9 +279,16 @@ fn compare_orders(
     let forward = NormalizedIntent::normalize(terms.to_vec()).expect("valid harness intent");
     let reverse = NormalizedIntent::normalize(terms.iter().rev().copied().collect())
         .expect("valid reversed harness intent");
-    let a = probe(source, &forward, u64::MAX);
-    let b = probe(source, &reverse, u64::MAX);
-    let scheduled = probe_with_execution(source, &forward, u64::MAX, &[1, 0], 0b11);
+    let a = probe(source, &forward, STAGE_0_STEP_PROFILE_ID, u64::MAX);
+    let b = probe(source, &reverse, STAGE_0_STEP_PROFILE_ID, u64::MAX);
+    let scheduled = probe_with_execution(
+        source,
+        &forward,
+        STAGE_0_STEP_PROFILE_ID,
+        u64::MAX,
+        &[1, 0],
+        0b11,
+    );
     if forward != reverse || a != b || a != scheduled {
         violations.push(format!(
             "{label}: permutation or schedule changed canonical result"
@@ -208,10 +304,11 @@ fn compare_orders(
     }
 }
 
-fn ordinary_corpus(violations: &mut Vec<String>) -> (usize, usize, Duration, Duration) {
+fn ordinary_corpus(violations: &mut Vec<String>) -> (usize, usize, Duration, Duration, Duration) {
     let mut complete = 0;
     let mut max_normalization = Duration::ZERO;
     let mut max_probe = Duration::ZERO;
+    let mut max_step_certification = Duration::ZERO;
     for index in 0..128u32 {
         let started = Instant::now();
         let source = packet([2 + index % 3, 3, 3 - index % 3], 8);
@@ -236,20 +333,30 @@ fn ordinary_corpus(violations: &mut Vec<String>) -> (usize, usize, Duration, Dur
         ])
         .expect("ordinary intent");
         let started = Instant::now();
-        let outcome = probe(&source, &intent, u64::MAX);
+        let outcome = probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, u64::MAX);
         max_probe = max_probe.max(started.elapsed());
         if let ProbeOutcome::Complete(result) = outcome {
             complete += 1;
-            if result
-                .modes
-                .iter()
-                .any(|mode| verify_certificate(&source, &intent, mode).is_err())
-            {
-                violations.push(format!("ordinary {index}: invalid certificate"));
+            for mode in &result.modes {
+                let started = Instant::now();
+                let checked = verify_certificate(&source, &intent, mode);
+                max_step_certification = max_step_certification.max(started.elapsed());
+                if checked.is_err() {
+                    violations.push(format!("ordinary {index}: invalid certificate"));
+                }
+                if mode.certificate.observed_atom_delta > mode.certificate.max_atom_delta {
+                    violations.push(format!("ordinary {index}: step profile bound exceeded"));
+                }
             }
         }
     }
-    (complete, 128, max_normalization, max_probe)
+    (
+        complete,
+        128,
+        max_normalization,
+        max_probe,
+        max_step_certification,
+    )
 }
 
 fn adversarial_corpus(violations: &mut Vec<String>) -> (usize, usize) {
@@ -264,7 +371,7 @@ fn adversarial_corpus(violations: &mut Vec<String>) -> (usize, usize) {
     };
     check(
         matches!(
-            probe(&source, &intent, 0),
+            probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, 0),
             ProbeOutcome::Unresolved(UnresolvedReason::LengthLimit)
         ),
         "zero length",
@@ -328,14 +435,27 @@ fn adversarial_corpus(violations: &mut Vec<String>) -> (usize, usize) {
         "dual witness tamper",
     );
     check(
-        probe_with_execution(&source, &intent, u64::MAX, &[1, 0], 0b11)
-            == probe(&source, &intent, u64::MAX),
+        probe_with_execution(
+            &source,
+            &intent,
+            STAGE_0_STEP_PROFILE_ID,
+            u64::MAX,
+            &[1, 0],
+            0b11,
+        ) == probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, u64::MAX),
         "schedule and cancellation",
     );
-    if passed != 8 {
-        return (passed, 8);
+    check(
+        matches!(
+            probe(&source, &intent, EgressStepProfileId::new(999), u64::MAX),
+            ProbeOutcome::Unresolved(UnresolvedReason::UnsupportedStepProfile)
+        ),
+        "unknown step profile",
+    );
+    if passed != 9 {
+        return (passed, 9);
     }
-    (passed, 8)
+    (passed, 9)
 }
 
 fn packet(material: [u32; 3], total: u32) -> StatePacket {

@@ -12,14 +12,24 @@ fn loom_stage_zero_a_probe_meets_wasm_interaction_gate() {
     let (source, intent, _) = loom_transport::parity_fixture().unwrap();
     for _ in 0..10 {
         assert!(matches!(
-            loom_transport::probe(&source, &intent, u64::MAX),
+            loom_transport::probe(
+                &source,
+                &intent,
+                loom_transport::STAGE_0_STEP_PROFILE_ID,
+                u64::MAX
+            ),
             loom_transport::ProbeOutcome::Complete(_)
         ));
     }
     let started = js_sys::Date::now();
     for _ in 0..100 {
         assert!(matches!(
-            loom_transport::probe(&source, &intent, u64::MAX),
+            loom_transport::probe(
+                &source,
+                &intent,
+                loom_transport::STAGE_0_STEP_PROFILE_ID,
+                u64::MAX
+            ),
             loom_transport::ProbeOutcome::Complete(_)
         ));
     }
@@ -35,15 +45,20 @@ fn loom_stage_zero_b_host_contract_matches_on_wasm() {
     assert!(loom_world::frozen_parity_vector_matches());
     let (packet, position, intent) = loom_world::fixture().unwrap();
     let mut host = loom_world::LoomHost::new(packet, position);
-    let complete = host.plan(&intent, None).unwrap();
+    let complete = host
+        .plan(&intent, None, loom_transport::STAGE_0_STEP_PROFILE_ID)
+        .unwrap();
     assert_eq!(complete.modes.len(), 2);
-    let frame = host
+    let prepared = host
         .update(loom_world::TravelerPathSegment {
             start: position,
             end: position,
             distance_mm: complete.modes[0].path_length,
         })
         .unwrap();
+    assert!(prepared.transition.is_none());
+    assert!(prepared.prepared.is_some());
+    let frame = host.commit_prepared().unwrap();
     assert_eq!(frame.map.state_root, frame.pov.state_root);
     assert_eq!(frame.map.traveler, frame.pov.traveler);
     assert!(!frame.transition.unwrap().canonical_bytes().is_empty());

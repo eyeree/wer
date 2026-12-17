@@ -1,8 +1,9 @@
 //! Canonical, topology-independent State Packets for World Loom Stage 0A.
 //!
 //! This is the bounded kernel described by
-//! `docs/new-world-model-option-4-implemenation.md`: integers and canonical
-//! bytes are authoritative, while hosts own clocks, storage, and execution.
+//! `docs/new-world-model-option-4-implementation-update.md`: integers and
+//! canonical bytes are authoritative, while hosts own clocks, storage, and
+//! execution.
 
 use core::fmt;
 use sha2::{Digest, Sha256};

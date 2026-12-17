@@ -17,10 +17,56 @@ pub const MAX_MODES: usize = 8;
 /// Maximum alternatives in addition to the default.
 pub const MAX_ALTERNATIVES: usize = 2;
 /// Canonical solver/checker revision.
-pub const SOLVER_REVISION: u16 = 1;
+pub const SOLVER_REVISION: u16 = 2;
 /// Positive cost of activating the optional trait law.
 pub const REWRITE_LENGTH: u64 = 1_000;
+/// Toy Stage 0 Egress Step Profile shared by the mathematical and world gates.
+pub const STAGE_0_STEP_PROFILE_ID: EgressStepProfileId = EgressStepProfileId(1);
 const BIRTH_DEATH_COST: u64 = 8;
+
+/// Canonical identity of a reviewed adjacent-step contract.
+#[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct EgressStepProfileId(u16);
+
+impl EgressStepProfileId {
+    /// Construct an id for decoding or an explicit fail-closed request.
+    pub const fn new(raw: u16) -> Self {
+        Self(raw)
+    }
+
+    /// Canonical integer representation.
+    pub const fn raw(self) -> u16 {
+        self.0
+    }
+}
+
+/// Bounded packet-side portion of an Egress Step Profile.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct EgressStepProfile {
+    /// Stable profile identity committed by requests and certificates.
+    pub id: EgressStepProfileId,
+    /// Greatest directed length of one adjacent canonical packet step.
+    pub max_path_length: u64,
+    /// Greatest absolute Q24 change of one packet atom.
+    pub max_atom_delta: u32,
+    /// Greatest number of adaptive binary subdivisions.
+    pub max_subdivisions: u8,
+}
+
+/// Resolve a supported profile without silently substituting another one.
+#[must_use]
+pub const fn step_profile(id: EgressStepProfileId) -> Option<EgressStepProfile> {
+    if id.0 == STAGE_0_STEP_PROFILE_ID.0 {
+        Some(EgressStepProfile {
+            id,
+            max_path_length: 5_000_000,
+            max_atom_delta: MASS_ONE / 32,
+            max_subdivisions: 16,
+        })
+    } else {
+        None
+    }
+}
 
 /// One normalized path signature. Alternatives differ in control magnitude,
 /// never solver traversal order.
@@ -63,6 +109,10 @@ pub enum UnresolvedReason {
     LengthLimit,
     /// Packet normalization rejected the generated endpoint.
     InvalidEndpoint,
+    /// The requested Egress Step Profile is not supported by this package.
+    UnsupportedStepProfile,
+    /// No representable subdivision met every declared adjacent-step bound.
+    StepProfileBound,
 }
 
 /// A compact independently replayable Stage 0A segment witness.
@@ -80,6 +130,14 @@ pub struct SegmentCertificate {
     pub path_length: u64,
     /// Request length limit.
     pub length_limit: u64,
+    /// Selected adjacent-step contract.
+    pub step_profile: EgressStepProfileId,
+    /// Binary subdivision depth used for this next step.
+    pub subdivision_depth: u8,
+    /// Declared maximum Q24 change of one packet atom.
+    pub max_atom_delta: u32,
+    /// Observed maximum Q24 change of one packet atom.
+    pub observed_atom_delta: u32,
     /// Exact material residual (always zero when accepted).
     pub material_residual: i64,
     /// Lower objective bound.
@@ -105,6 +163,10 @@ impl SegmentCertificate {
         bytes.push(self.signature as u8);
         bytes.extend_from_slice(&self.path_length.to_be_bytes());
         bytes.extend_from_slice(&self.length_limit.to_be_bytes());
+        bytes.extend_from_slice(&self.step_profile.raw().to_be_bytes());
+        bytes.push(self.subdivision_depth);
+        bytes.extend_from_slice(&self.max_atom_delta.to_be_bytes());
+        bytes.extend_from_slice(&self.observed_atom_delta.to_be_bytes());
         bytes.extend_from_slice(&self.material_residual.to_be_bytes());
         bytes.extend_from_slice(&self.objective_lower.to_be_bytes());
         bytes.extend_from_slice(&self.objective_upper.to_be_bytes());
@@ -124,6 +186,8 @@ pub struct EgressMode {
     pub mode_id: [u8; 32],
     /// Normalized route signature.
     pub signature: PathSignature,
+    /// Adjacent-step contract used to construct this endpoint.
+    pub step_profile: EgressStepProfileId,
     /// Canonical endpoint packet.
     pub endpoint: StatePacket,
     /// Quantized directed length.
@@ -137,6 +201,8 @@ pub struct EgressMode {
 /// Complete Stage 0A top-three mode prefix.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CompleteProbe {
+    /// Explicit profile shared by every returned next-step mode.
+    pub step_profile: EgressStepProfileId,
     /// Globally least certified lexicographic mode id.
     pub default_mode_id: [u8; 32],
     /// Default followed by at most two structurally distinct alternatives.
@@ -152,10 +218,50 @@ pub enum ProbeOutcome {
     Unresolved(UnresolvedReason),
 }
 
+/// One explicitly selected, profile-bound next-step plan.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SelectedEgressPlan {
+    /// Stable identity of the selected plan and its profile.
+    pub selected_plan_id: [u8; 32],
+    /// Certified candidate chosen from a complete prefix.
+    pub mode: EgressMode,
+}
+
+/// Purely prepared transport segment; callers still own authoritative state.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PreparedSegment {
+    /// Current packet root that must still be authoritative at commit.
+    pub source_root: StateRoot,
+    /// Next complete canonical packet.
+    pub destination: StatePacket,
+    /// Selected plan that earned the segment.
+    pub selected_plan_id: [u8; 32],
+    /// Profile certified by the segment.
+    pub step_profile: EgressStepProfileId,
+    /// Independently checkable adjacent-step witness.
+    pub certificate: SegmentCertificate,
+    /// Exact Possibility length to debit only on commit.
+    pub consumed_path_length: u64,
+}
+
+/// Result of pure next-step preparation at a cumulative credit prefix.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AdvanceResult {
+    /// At most one next canonical step.
+    pub prepared: Option<PreparedSegment>,
+    /// Mathematical remainder after the prepared step, if any.
+    pub unused_credit: u64,
+}
+
 /// Probe one path-constrained minimizing-movement step.
 #[must_use]
-pub fn probe(source: &StatePacket, intent: &NormalizedIntent, length_limit: u64) -> ProbeOutcome {
-    probe_with_execution(source, intent, length_limit, &[0, 1], 0)
+pub fn probe(
+    source: &StatePacket,
+    intent: &NormalizedIntent,
+    profile: EgressStepProfileId,
+    length_limit: u64,
+) -> ProbeOutcome {
+    probe_with_execution(source, intent, profile, length_limit, &[0, 1], 0)
 }
 
 /// Execute the same immutable mode jobs in a caller-supplied completion order.
@@ -166,10 +272,14 @@ pub fn probe(source: &StatePacket, intent: &NormalizedIntent, length_limit: u64)
 pub fn probe_with_execution(
     source: &StatePacket,
     intent: &NormalizedIntent,
+    profile_id: EgressStepProfileId,
     length_limit: u64,
     completion_order: &[u8],
     cancel_once: u8,
 ) -> ProbeOutcome {
+    let Some(profile) = step_profile(profile_id) else {
+        return ProbeOutcome::Unresolved(UnresolvedReason::UnsupportedStepProfile);
+    };
     if intent
         .terms()
         .iter()
@@ -187,6 +297,11 @@ pub fn probe_with_execution(
     } else {
         &[PathSignature::Direct, PathSignature::Reverse]
     };
+    let subdivision_depth =
+        match find_subdivision_depth(source, intent, length_limit, profile, signatures[0]) {
+            Ok(depth) => depth,
+            Err(reason) => return ProbeOutcome::Unresolved(reason),
+        };
     let mut modes = Vec::with_capacity(signatures.len());
     let mut scheduled = Vec::with_capacity(signatures.len());
     for &index in completion_order {
@@ -205,11 +320,24 @@ pub fn probe_with_execution(
         if cancel_once & (1 << job) != 0 {
             // A canceled immutable job publishes nothing. Its cold retry below
             // consumes the same inputs and is therefore the only accepted result.
-            let _discarded = solve_mode(source, intent, length_limit, signature);
+            let _discarded = solve_mode(
+                source,
+                intent,
+                length_limit,
+                profile,
+                subdivision_depth,
+                signature,
+            );
         }
-        match solve_mode(source, intent, length_limit, signature) {
+        match solve_mode(
+            source,
+            intent,
+            length_limit,
+            profile,
+            subdivision_depth,
+            signature,
+        ) {
             Ok(mode) => modes.push(mode),
-            Err(UnresolvedReason::LengthLimit) => {}
             Err(reason) => return ProbeOutcome::Unresolved(reason),
         }
     }
@@ -227,15 +355,38 @@ pub fn probe_with_execution(
     modes.truncate(1 + MAX_ALTERNATIVES);
     let default_mode_id = modes[0].mode_id;
     ProbeOutcome::Complete(CompleteProbe {
+        step_profile: profile_id,
         default_mode_id,
         modes,
     })
+}
+
+fn find_subdivision_depth(
+    source: &StatePacket,
+    intent: &NormalizedIntent,
+    length_limit: u64,
+    profile: EgressStepProfile,
+    full_signature: PathSignature,
+) -> Result<u8, UnresolvedReason> {
+    let mut last_bound = UnresolvedReason::StepProfileBound;
+    for depth in 0..=profile.max_subdivisions {
+        match solve_mode(source, intent, length_limit, profile, depth, full_signature) {
+            Ok(_) => return Ok(depth),
+            Err(reason @ (UnresolvedReason::LengthLimit | UnresolvedReason::StepProfileBound)) => {
+                last_bound = reason;
+            }
+            Err(reason) => return Err(reason),
+        }
+    }
+    Err(last_bound)
 }
 
 fn solve_mode(
     source: &StatePacket,
     intent: &NormalizedIntent,
     length_limit: u64,
+    profile: EgressStepProfile,
+    subdivision_depth: u8,
     signature: PathSignature,
 ) -> Result<EgressMode, UnresolvedReason> {
     let mut masses = [[[0u32; MAX_ATOMS as usize]; MAX_ACTIVE_LEVELS as usize]; 2];
@@ -250,7 +401,7 @@ fn solve_mode(
         let weighted = i64::from(term.delta)
             .checked_mul(i64::from(term.weight))
             .and_then(|value| value.checked_mul(signature.numerator()))
-            .map(|value| value / 2)
+            .map(|value| value / (2i64 << subdivision_depth))
             .ok_or(UnresolvedReason::ArithmeticOverflow)?;
         let slot = &mut desired[term.kind as usize][term.level as usize][term.atom as usize];
         let next = i64::from(*slot)
@@ -288,6 +439,10 @@ fn solve_mode(
     let endpoint =
         StatePacket::normalize(entries, source.material_total(), source.trait_capacity())
             .map_err(|_| UnresolvedReason::InvalidEndpoint)?;
+    let observed_atom_delta = maximum_atom_delta(source, &endpoint);
+    if observed_atom_delta > profile.max_atom_delta {
+        return Err(UnresolvedReason::StepProfileBound);
+    }
     let (transport, dual_potentials) = transport_cost_and_dual(&masses, &desired)?;
     let rewrite = if signature.uses_rewrite() && endpoint.trait_rewrite_active() {
         REWRITE_LENGTH
@@ -300,6 +455,9 @@ fn solve_mode(
     if path_length > length_limit {
         return Err(UnresolvedReason::LengthLimit);
     }
+    if path_length > profile.max_path_length {
+        return Err(UnresolvedReason::StepProfileBound);
+    }
     let yearning_cost = yearning_cost(&desired, intent)?;
     let certificate = SegmentCertificate {
         source_root: source.root(),
@@ -308,21 +466,50 @@ fn solve_mode(
         signature,
         path_length,
         length_limit,
+        step_profile: profile.id,
+        subdivision_depth,
+        max_atom_delta: profile.max_atom_delta,
+        observed_atom_delta,
         material_residual: 0,
         objective_lower: transport,
         objective_upper: transport,
         solver_revision: SOLVER_REVISION,
         dual_potentials,
     };
-    let mode_id = mode_id(source, intent, &endpoint, signature);
+    let mode_id = mode_id(
+        source,
+        intent,
+        &endpoint,
+        signature,
+        profile.id,
+        subdivision_depth,
+    );
     Ok(EgressMode {
         mode_id,
         signature,
+        step_profile: profile.id,
         endpoint,
         path_length,
         yearning_cost,
         certificate,
     })
+}
+
+fn maximum_atom_delta(source: &StatePacket, endpoint: &StatePacket) -> u32 {
+    let mut maximum = 0;
+    for kind in [MeasureKind::Material, MeasureKind::Trait] {
+        for level in 0..MAX_ACTIVE_LEVELS {
+            for atom in 0..MAX_ATOMS {
+                maximum = maximum.max(
+                    source
+                        .mass(kind, level, atom)
+                        .raw()
+                        .abs_diff(endpoint.mass(kind, level, atom).raw()),
+                );
+            }
+        }
+    }
+    maximum
 }
 
 fn restore_total(
@@ -478,12 +665,16 @@ fn mode_id(
     intent: &NormalizedIntent,
     endpoint: &StatePacket,
     signature: PathSignature,
+    profile: EgressStepProfileId,
+    subdivision_depth: u8,
 ) -> [u8; 32] {
     let mut digest = Sha256::new();
-    digest.update(b"loom-mode-v1");
+    digest.update(b"loom-mode-v2");
     digest.update(source.root());
     digest.update(intent.digest());
     digest.update([signature as u8]);
+    digest.update(profile.raw().to_be_bytes());
+    digest.update([subdivision_depth]);
     digest.update(endpoint.root());
     digest.update(SOLVER_REVISION.to_be_bytes());
     digest.finalize().into()
@@ -496,16 +687,31 @@ pub fn verify_certificate(
     mode: &EgressMode,
 ) -> Result<(), CertificateError> {
     let certificate = &mode.certificate;
+    let profile = step_profile(certificate.step_profile).ok_or(CertificateError::Mismatch)?;
     if certificate.solver_revision != SOLVER_REVISION
         || certificate.source_root != source.root()
         || certificate.destination_root != mode.endpoint.root()
         || certificate.request_digest != intent.digest()
         || certificate.signature != mode.signature
+        || certificate.step_profile != mode.step_profile
+        || certificate.max_atom_delta != profile.max_atom_delta
+        || certificate.subdivision_depth > profile.max_subdivisions
+        || certificate.observed_atom_delta != maximum_atom_delta(source, &mode.endpoint)
+        || certificate.observed_atom_delta > certificate.max_atom_delta
         || certificate.path_length != mode.path_length
         || certificate.path_length > certificate.length_limit
+        || certificate.path_length > profile.max_path_length
         || certificate.material_residual != 0
         || certificate.objective_lower != certificate.objective_upper
-        || mode.mode_id != mode_id(source, intent, &mode.endpoint, mode.signature)
+        || mode.mode_id
+            != mode_id(
+                source,
+                intent,
+                &mode.endpoint,
+                mode.signature,
+                mode.step_profile,
+                certificate.subdivision_depth,
+            )
     {
         return Err(CertificateError::Mismatch);
     }
@@ -519,7 +725,12 @@ pub fn verify_certificate(
     {
         return Err(CertificateError::InvalidDualWitness);
     }
-    let replay = probe(source, intent, certificate.length_limit);
+    let replay = probe(
+        source,
+        intent,
+        certificate.step_profile,
+        certificate.length_limit,
+    );
     let ProbeOutcome::Complete(replay) = replay else {
         return Err(CertificateError::ReplayUnresolved);
     };
@@ -602,27 +813,53 @@ impl fmt::Display for CertificateError {
 
 impl std::error::Error for CertificateError {}
 
-/// Purely select one returned mode.
-pub fn select<'a>(probe: &'a CompleteProbe, mode_id: &[u8; 32]) -> Option<&'a EgressMode> {
-    probe.modes.iter().find(|mode| &mode.mode_id == mode_id)
+/// Purely select one returned mode and commit its profile to a plan id.
+pub fn select(probe: &CompleteProbe, mode_id: &[u8; 32]) -> Option<SelectedEgressPlan> {
+    let mode = probe
+        .modes
+        .iter()
+        .find(|mode| &mode.mode_id == mode_id)?
+        .clone();
+    let mut digest = Sha256::new();
+    digest.update(b"loom-selected-plan-v2");
+    digest.update(mode.certificate.source_root);
+    digest.update(mode.certificate.request_digest);
+    digest.update(mode.mode_id);
+    digest.update(mode.step_profile.raw().to_be_bytes());
+    digest.update(mode.path_length.to_be_bytes());
+    Some(SelectedEgressPlan {
+        selected_plan_id: digest.finalize().into(),
+        mode,
+    })
 }
 
-/// Commit a selected segment only when cumulative credit reaches its complete
-/// quantized length. Stage 0A has one checkpoint, so a smaller or zero budget
-/// remains exactly at the source and is retained as unused credit.
+/// Prepare at most one selected segment without changing authoritative state.
+/// A smaller or zero budget yields no step and retains all supplied credit.
 #[must_use]
 pub fn advance(
     source: &StatePacket,
-    selected: &EgressMode,
+    selected: &SelectedEgressPlan,
     cumulative_credit: u64,
-) -> (StatePacket, u64) {
-    if cumulative_credit < selected.path_length {
-        (source.clone(), cumulative_credit)
+) -> AdvanceResult {
+    if source.root() != selected.mode.certificate.source_root
+        || cumulative_credit < selected.mode.path_length
+    {
+        AdvanceResult {
+            prepared: None,
+            unused_credit: cumulative_credit,
+        }
     } else {
-        (
-            selected.endpoint.clone(),
-            cumulative_credit - selected.path_length,
-        )
+        AdvanceResult {
+            prepared: Some(PreparedSegment {
+                source_root: source.root(),
+                destination: selected.mode.endpoint.clone(),
+                selected_plan_id: selected.selected_plan_id,
+                step_profile: selected.mode.step_profile,
+                certificate: selected.mode.certificate.clone(),
+                consumed_path_length: selected.mode.path_length,
+            }),
+            unused_credit: cumulative_credit - selected.mode.path_length,
+        }
     }
 }
 
@@ -664,84 +901,46 @@ pub fn parity_fixture() -> Result<(StatePacket, NormalizedIntent, CompleteProbe)
             weight: 2,
         },
     ])?;
-    let ProbeOutcome::Complete(probe) = probe(&source, &intent, u64::MAX) else {
+    let ProbeOutcome::Complete(probe) = probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, u64::MAX)
+    else {
         return Err(FixtureError::Unresolved);
     };
     Ok((source, intent, probe))
 }
 
+/// Digest of frozen packet, intent, profile, modes, endpoints, and witnesses.
+pub fn parity_digest() -> Result<[u8; 32], FixtureError> {
+    let (source, intent, probe) = parity_fixture()?;
+    let mut digest = Sha256::new();
+    digest.update(b"loom-stage-0a-parity-v2");
+    digest.update((source.canonical_bytes().len() as u32).to_be_bytes());
+    digest.update(source.canonical_bytes());
+    digest.update((intent.canonical_bytes().len() as u32).to_be_bytes());
+    digest.update(intent.canonical_bytes());
+    digest.update(probe.step_profile.raw().to_be_bytes());
+    digest.update(probe.default_mode_id);
+    digest.update([probe.modes.len() as u8]);
+    for mode in probe.modes {
+        digest.update(mode.mode_id);
+        digest.update(mode.endpoint.root());
+        digest.update((mode.endpoint.canonical_bytes().len() as u32).to_be_bytes());
+        digest.update(mode.endpoint.canonical_bytes());
+        let certificate = mode.certificate.canonical_bytes();
+        digest.update((certificate.len() as u32).to_be_bytes());
+        digest.update(certificate);
+    }
+    Ok(digest.finalize().into())
+}
+
 /// Check the frozen Stage 0A cross-platform byte vector.
 #[must_use]
 pub fn frozen_parity_vector_matches() -> bool {
-    let Ok((source, intent, probe)) = parity_fixture() else {
-        return false;
-    };
-    let expected_source = [
-        0x84, 0x76, 0x32, 0x7a, 0x4b, 0xb6, 0x79, 0xa9, 0xe0, 0x54, 0x31, 0x32, 0x07, 0x61, 0x56,
-        0xa7, 0x33, 0x9c, 0x3c, 0x63, 0x0c, 0xf4, 0xe3, 0x02, 0xb2, 0x26, 0x04, 0xd7, 0x5f, 0x8d,
-        0xab, 0xfc,
-    ];
-    let expected_intent = [
-        0x7a, 0x19, 0x7c, 0x64, 0x30, 0xd5, 0x2e, 0xa7, 0x68, 0xbb, 0x8f, 0xa9, 0x63, 0x80, 0x14,
-        0xed, 0x28, 0x49, 0x79, 0x50, 0x12, 0x3d, 0xac, 0x08, 0xb7, 0x94, 0x40, 0x48, 0x64, 0xa7,
-        0x32, 0x93,
-    ];
-    let expected_modes = [
-        [
-            0x83, 0xbd, 0x9a, 0x31, 0xec, 0xb8, 0xb8, 0x4a, 0x17, 0x12, 0x8c, 0x8a, 0x65, 0x2d,
-            0xcb, 0xcd, 0x09, 0xf5, 0x3e, 0x61, 0xe0, 0xd1, 0x39, 0xc3, 0x43, 0xd6, 0x81, 0x14,
-            0x48, 0x0d, 0xe1, 0x22,
-        ],
-        [
-            0x9f, 0x41, 0x2d, 0xda, 0xf2, 0x7d, 0x39, 0xac, 0x13, 0x0d, 0xbf, 0x7a, 0xee, 0x62,
-            0x04, 0x15, 0x0e, 0x5b, 0x35, 0x07, 0xa6, 0x13, 0xee, 0x1d, 0xe5, 0xfe, 0xf4, 0x42,
-            0x80, 0x2f, 0x89, 0xef,
-        ],
-    ];
-    let expected_endpoints = [
-        [
-            0x74, 0x88, 0x47, 0x32, 0xa1, 0xfb, 0x5e, 0xd7, 0xb4, 0xbc, 0x70, 0x88, 0x64, 0x6c,
-            0x38, 0xbd, 0x00, 0x97, 0x25, 0xdd, 0x80, 0xc1, 0x5e, 0x13, 0x0c, 0xcf, 0x71, 0x65,
-            0x5c, 0xe6, 0xa9, 0xf7,
-        ],
-        [
-            0xbb, 0x54, 0xf4, 0xee, 0x8f, 0x75, 0xcd, 0x49, 0x68, 0x75, 0xde, 0x0e, 0x70, 0xfe,
-            0x6e, 0xea, 0x99, 0x85, 0x8c, 0x0c, 0x23, 0xf9, 0xa7, 0xe6, 0xff, 0x0b, 0x5d, 0xb4,
-            0x69, 0xac, 0xe2, 0x2e,
-        ],
-    ];
-    let expected_certificates = [
-        [
-            0x57, 0xda, 0x88, 0x91, 0xc3, 0x8b, 0x6f, 0xf4, 0x51, 0x78, 0x49, 0xfd, 0x88, 0xbe,
-            0x31, 0x08, 0xbb, 0x23, 0x53, 0xd8, 0xb8, 0x7e, 0x17, 0x14, 0xaf, 0x9b, 0x0c, 0x1b,
-            0x87, 0x30, 0xe7, 0x9f,
-        ],
-        [
-            0x04, 0x2e, 0x9d, 0x27, 0x4a, 0x07, 0x14, 0x7b, 0xca, 0x30, 0xdb, 0x6f, 0x17, 0x3a,
-            0x28, 0xc5, 0x2c, 0x05, 0x43, 0x22, 0x5f, 0x63, 0x25, 0xef, 0x57, 0xd7, 0x5e, 0xeb,
-            0x74, 0x60, 0x21, 0xac,
-        ],
-    ];
-    source.root() == expected_source
-        && intent.digest() == expected_intent
-        && probe.modes.len() == 2
-        && probe
-            .modes
-            .iter()
-            .zip(expected_modes)
-            .all(|(mode, expected)| mode.mode_id == expected)
-        && probe
-            .modes
-            .iter()
-            .zip(expected_endpoints)
-            .all(|(mode, expected)| mode.endpoint.root() == expected)
-        && probe
-            .modes
-            .iter()
-            .zip(expected_certificates)
-            .all(|(mode, expected)| {
-                <[u8; 32]>::from(Sha256::digest(mode.certificate.canonical_bytes())) == expected
-            })
+    parity_digest().ok()
+        == Some([
+            0x5c, 0x17, 0x4f, 0x90, 0xa6, 0xc3, 0x8b, 0xde, 0x07, 0x38, 0x22, 0x4c, 0x69, 0xf3,
+            0x90, 0x4d, 0x5d, 0xe8, 0xa8, 0x8c, 0xd9, 0x5f, 0x9f, 0x4f, 0xed, 0x54, 0x97, 0x01,
+            0xe7, 0xb2, 0xe4, 0x0f,
+        ])
 }
 
 /// Frozen-fixture construction failure.
@@ -775,34 +974,60 @@ mod tests {
     fn fixture_is_complete_and_certificates_replay() {
         let (source, intent, probe) = parity_fixture().unwrap();
         assert_eq!(probe.modes.len(), 2);
+        let profile = step_profile(STAGE_0_STEP_PROFILE_ID).unwrap();
+        assert!(probe
+            .modes
+            .windows(2)
+            .all(|modes| modes[0].certificate.subdivision_depth
+                == modes[1].certificate.subdivision_depth));
         for mode in &probe.modes {
             verify_certificate(&source, &intent, mode).unwrap();
+            assert!(mode.path_length <= profile.max_path_length);
+            assert!(mode.certificate.observed_atom_delta <= profile.max_atom_delta);
         }
+        assert_ne!(
+            probe.modes[0].endpoint.root(),
+            probe.modes[1].endpoint.root()
+        );
     }
 
     #[test]
     fn frozen_native_vector_matches() {
-        assert!(frozen_parity_vector_matches());
+        assert!(
+            frozen_parity_vector_matches(),
+            "actual parity digest: {:02x?}",
+            parity_digest().unwrap()
+        );
     }
 
     #[test]
     fn zero_and_split_credit_are_cadence_independent() {
         let (source, _, probe) = parity_fixture().unwrap();
         let selected = select(&probe, &probe.default_mode_id).unwrap();
-        assert_eq!(advance(&source, selected, 0).0, source);
-        let total = selected.path_length;
-        let one = advance(&source, selected, total);
+        assert!(advance(&source, &selected, 0).prepared.is_none());
+        let total = selected.mode.path_length;
+        let one = advance(&source, &selected, total);
         let staged_credit = total / 3 + total - total / 3;
-        let staged = advance(&source, selected, staged_credit);
+        let staged = advance(&source, &selected, staged_credit);
         assert_eq!(one, staged);
+        assert_eq!(one.prepared.unwrap().source_root, source.root());
     }
 
     #[test]
     fn insufficient_length_is_explicitly_unresolved() {
         let (source, intent, _) = parity_fixture().unwrap();
         assert_eq!(
-            probe(&source, &intent, 0),
+            probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, 0),
             ProbeOutcome::Unresolved(UnresolvedReason::LengthLimit)
+        );
+    }
+
+    #[test]
+    fn unknown_profile_fails_closed() {
+        let (source, intent, _) = parity_fixture().unwrap();
+        assert_eq!(
+            probe(&source, &intent, EgressStepProfileId::new(999), u64::MAX,),
+            ProbeOutcome::Unresolved(UnresolvedReason::UnsupportedStepProfile)
         );
     }
 
@@ -828,7 +1053,9 @@ mod tests {
             weight: 1,
         }])
         .unwrap();
-        let ProbeOutcome::Complete(result) = probe(&source, &intent, u64::MAX) else {
+        let ProbeOutcome::Complete(result) =
+            probe(&source, &intent, STAGE_0_STEP_PROFILE_ID, u64::MAX)
+        else {
             panic!("small exact fixture must resolve");
         };
         let direct = result

@@ -7,7 +7,11 @@ use core::fmt;
 use loom_core::{
     IntentTerm, Mass, MeasureKind, NormalizedIntent, StatePacket, StateRoot, MASS_ONE,
 };
-use loom_transport::{advance, probe, CompleteProbe, EgressMode, ProbeOutcome, UnresolvedReason};
+use loom_transport::{
+    advance, probe, select, step_profile, verify_certificate, CompleteProbe, EgressMode,
+    EgressStepProfileId, ProbeOutcome, SegmentCertificate, SelectedEgressPlan, UnresolvedReason,
+    STAGE_0_STEP_PROFILE_ID,
+};
 use sha2::{Digest, Sha256};
 
 /// Number of triangular faces in the closed Stage 0B planet.
@@ -16,6 +20,12 @@ pub const FACE_COUNT: usize = 20;
 pub const BARYCENTRIC_ONE: u32 = 1 << 16;
 /// Egress micro-length granted by one millimetre of physical travel.
 pub const CREDIT_PER_MILLIMETRE: u64 = 1;
+/// Greatest Stage 0B adjacent change of one impression-eligible Q24 value.
+pub const MAX_OBSERVABLE_DELTA: u32 = MASS_ONE / 64;
+/// Greatest number of faces changed by one toy-profile step.
+pub const MAX_CHANGED_FACES: usize = 9;
+/// Greatest number of threshold events in one toy-profile step.
+pub const MAX_TRANSITION_EVENTS: usize = 4;
 
 // Standard combinatorial icosahedron. Geometry is deliberately deferred.
 const FACE_VERTICES: [[u8; 3]; FACE_COUNT] = [
@@ -151,6 +161,53 @@ pub struct FaceSample {
     pub organism_trait: u32,
 }
 
+/// Complete coarse fallback required before a Stage 0B step can commit.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RealizationClosure {
+    /// Packet realized by this closure.
+    pub state_root: StateRoot,
+    /// All tiny-planet faces in canonical order.
+    pub faces: [FaceSample; FACE_COUNT],
+    /// Content digest of the complete fallback payload.
+    pub closure_root: [u8; 32],
+}
+
+impl RealizationClosure {
+    fn for_packet(packet: &StatePacket) -> Self {
+        let faces = realize(packet);
+        let mut digest = Sha256::new();
+        digest.update(b"loom-world-0b-fallback-v2");
+        digest.update(packet.root());
+        for face in faces {
+            digest.update([face.face.get()]);
+            let mut bytes = Vec::new();
+            encode_sample(&mut bytes, face);
+            digest.update(bytes);
+        }
+        Self {
+            state_root: packet.root(),
+            faces,
+            closure_root: digest.finalize().into(),
+        }
+    }
+
+    fn verify(&self) -> bool {
+        let mut digest = Sha256::new();
+        digest.update(b"loom-world-0b-fallback-v2");
+        digest.update(self.state_root);
+        for (index, face) in self.faces.iter().copied().enumerate() {
+            if usize::from(face.face.get()) != index {
+                return false;
+            }
+            digest.update([face.face.get()]);
+            let mut bytes = Vec::new();
+            encode_sample(&mut bytes, face);
+            digest.update(bytes);
+        }
+        <[u8; 32]>::from(digest.finalize()) == self.closure_root
+    }
+}
+
 /// Realize the complete tiny planet in canonical face order.
 #[must_use]
 pub fn realize(packet: &StatePacket) -> [FaceSample; FACE_COUNT] {
@@ -160,9 +217,9 @@ pub fn realize(packet: &StatePacket) -> [FaceSample; FACE_COUNT] {
 fn realize_face(packet: &StatePacket, face: FaceId) -> FaceSample {
     let material_bias = packet.mass(MeasureKind::Material, 0, face.get() % 8).raw();
     let trait_bias = packet.mass(MeasureKind::Trait, 0, face.get() % 8).raw();
-    let material_noise = sample_q24(packet.root(), b"material", face);
-    let habitat_noise = sample_q24(packet.root(), b"habitat", face);
-    let trait_noise = sample_q24(packet.root(), b"organism-trait", face);
+    let material_noise = sample_q24(b"material", face);
+    let habitat_noise = sample_q24(b"habitat", face);
+    let trait_noise = sample_q24(b"organism-trait", face);
     let material = average_q24(material_bias, material_noise);
     let habitat_a = average_q24(trait_bias, habitat_noise);
     let organism_trait = average_q24(trait_bias, trait_noise);
@@ -178,11 +235,13 @@ fn average_q24(a: u32, b: u32) -> u32 {
     ((u64::from(a) + u64::from(b)) / 2) as u32
 }
 
-fn sample_q24(root: StateRoot, channel: &[u8], face: FaceId) -> u32 {
+fn sample_q24(channel: &[u8], face: FaceId) -> u32 {
     let mut digest = Sha256::new();
-    digest.update(b"loom-world-0b-field-v1");
+    // The innovation thread is constitution-independent. Packet measures bias
+    // these fixed samples smoothly, so a small certified packet step cannot
+    // resample unrelated faces merely because the State root changed.
+    digest.update(b"loom-world-0b-innovation-v2");
     digest.update(channel);
-    digest.update(root);
     digest.update([face.get()]);
     let bytes: [u8; 32] = digest.finalize().into();
     u32::from_be_bytes(bytes[..4].try_into().expect("four digest bytes")) & (MASS_ONE - 1)
@@ -306,7 +365,11 @@ pub struct TransitionPlan {
     pub source_root: StateRoot,
     pub destination_root: StateRoot,
     pub mode_id: [u8; 32],
+    pub step_profile: EgressStepProfileId,
+    pub step_certificate: SegmentCertificate,
     pub total_length: u64,
+    pub max_observable_delta: u32,
+    pub fallback_root: [u8; 32],
     pub correspondences: [(FaceId, FaceId); FACE_COUNT],
     pub changes: Vec<FaceChange>,
     pub events: Vec<TransitionEvent>,
@@ -321,9 +384,18 @@ impl TransitionPlan {
         bytes.extend_from_slice(&self.source_root);
         bytes.extend_from_slice(&self.destination_root);
         bytes.extend_from_slice(&self.mode_id);
+        bytes.extend_from_slice(&self.step_profile.raw().to_be_bytes());
+        let certificate = self.step_certificate.canonical_bytes();
+        bytes.extend_from_slice(&(certificate.len() as u32).to_be_bytes());
+        bytes.extend_from_slice(&certificate);
         bytes.extend_from_slice(&self.total_length.to_be_bytes());
+        bytes.extend_from_slice(&self.max_observable_delta.to_be_bytes());
+        bytes.extend_from_slice(&self.fallback_root);
         bytes.push(self.changes.len() as u8);
         bytes.push(self.events.len() as u8);
+        for (before, after) in self.correspondences {
+            bytes.extend_from_slice(&[before.get(), after.get()]);
+        }
         for change in &self.changes {
             bytes.push(change.face.get());
             encode_sample(&mut bytes, change.before);
@@ -339,12 +411,18 @@ impl TransitionPlan {
     }
 }
 
-fn transition(source: &StatePacket, mode: &EgressMode) -> TransitionPlan {
+fn transition(source: &StatePacket, mode: &EgressMode) -> Result<TransitionPlan, WorldError> {
+    if mode.step_profile != STAGE_0_STEP_PROFILE_ID || step_profile(mode.step_profile).is_none() {
+        return Err(WorldError::UnsupportedStepProfile);
+    }
     let before = realize(source);
-    let after = realize(&mode.endpoint);
+    let fallback = RealizationClosure::for_packet(&mode.endpoint);
+    let after = fallback.faces;
     let mut changes = Vec::new();
     let mut events = Vec::new();
+    let mut observed_delta = 0;
     for index in 0..FACE_COUNT {
+        observed_delta = observed_delta.max(sample_delta(before[index], after[index]));
         if before[index] != after[index] {
             changes.push(FaceChange {
                 face: before[index].face,
@@ -361,15 +439,34 @@ fn transition(source: &StatePacket, mode: &EgressMode) -> TransitionPlan {
         }
     }
     events.sort();
-    TransitionPlan {
+    if observed_delta > MAX_OBSERVABLE_DELTA
+        || changes.len() > MAX_CHANGED_FACES
+        || events.len() > MAX_TRANSITION_EVENTS
+    {
+        return Err(WorldError::StepProfileBound);
+    }
+    Ok(TransitionPlan {
         source_root: source.root(),
         destination_root: mode.endpoint.root(),
         mode_id: mode.mode_id,
+        step_profile: mode.step_profile,
+        step_certificate: mode.certificate.clone(),
         total_length: mode.path_length,
+        max_observable_delta: observed_delta,
+        fallback_root: fallback.closure_root,
         correspondences: core::array::from_fn(|index| (FaceId(index as u8), FaceId(index as u8))),
         changes,
         events,
-    }
+    })
+}
+
+fn sample_delta(before: FaceSample, after: FaceSample) -> u32 {
+    before
+        .material
+        .abs_diff(after.material)
+        .max(before.habitat[0].abs_diff(after.habitat[0]))
+        .max(before.habitat[1].abs_diff(after.habitat[1]))
+        .max(before.organism_trait.abs_diff(after.organism_trait))
 }
 
 fn encode_sample(bytes: &mut Vec<u8>, sample: FaceSample) {
@@ -403,12 +500,45 @@ pub struct PovSnapshot {
     pub neighborhood: [FaceSample; 4],
 }
 
+/// Impression-eligible canonical observable in the tiny world.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Observable {
+    Material,
+    Habitat0,
+    Habitat1,
+    OrganismTrait,
+}
+
+/// Minimal canonical capture proving displayed-packet alignment.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Impression {
+    pub state_root: StateRoot,
+    pub face: FaceId,
+    pub observable: Observable,
+    pub value: u32,
+}
+
+/// One complete but not yet authoritative adjacent world step.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PreparedEgressStep {
+    pub source_root: StateRoot,
+    pub destination: StatePacket,
+    pub selected_plan_id: [u8; 32],
+    pub step_profile: EgressStepProfileId,
+    pub step_certificate: SegmentCertificate,
+    pub transition: TransitionPlan,
+    pub fallback: RealizationClosure,
+    pub consumed_path_length: u64,
+}
+
 /// Outputs of one authoritative host update.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct HostFrame {
     pub map: MapSnapshot,
     pub pov: PovSnapshot,
     pub transition: Option<TransitionPlan>,
+    /// Off-screen next step, if one is ready; Map/POV still name the old root.
+    pub prepared: Option<PreparedEgressStep>,
     pub unused_credit: u64,
 }
 
@@ -417,7 +547,8 @@ pub struct HostFrame {
 pub struct LoomHost {
     packet: StatePacket,
     traveler: PlanetPosition,
-    selected: Option<EgressMode>,
+    selected: Option<SelectedEgressPlan>,
+    prepared: Option<PreparedEgressStep>,
     credit: u64,
 }
 
@@ -428,6 +559,7 @@ impl LoomHost {
             packet,
             traveler,
             selected: None,
+            prepared: None,
             credit: 0,
         }
     }
@@ -439,62 +571,149 @@ impl LoomHost {
     pub const fn credit(&self) -> u64 {
         self.credit
     }
+    /// Prepared next step, which is not yet the current or displayed packet.
+    pub const fn prepared(&self) -> Option<&PreparedEgressStep> {
+        self.prepared.as_ref()
+    }
     /// Probe and select one mode by id.
     pub fn plan(
         &mut self,
         intent: &NormalizedIntent,
         mode_id: Option<[u8; 32]>,
+        profile: EgressStepProfileId,
     ) -> Result<CompleteProbe, WorldError> {
-        let ProbeOutcome::Complete(complete) = probe(&self.packet, intent, u64::MAX) else {
-            return Err(WorldError::Unresolved(UnresolvedReason::Infeasible));
+        let outcome = probe(&self.packet, intent, profile, u64::MAX);
+        let ProbeOutcome::Complete(complete) = outcome else {
+            let ProbeOutcome::Unresolved(reason) = outcome else {
+                unreachable!()
+            };
+            return Err(WorldError::Unresolved(reason));
         };
+        for mode in &complete.modes {
+            verify_certificate(&self.packet, intent, mode)
+                .map_err(|_| WorldError::InvalidStepCertificate)?;
+            if mode.endpoint.root() != self.packet.root() {
+                transition(&self.packet, mode)?;
+            }
+        }
         let selected_id = mode_id.unwrap_or(complete.default_mode_id);
-        self.selected = complete
-            .modes
-            .iter()
-            .find(|mode| mode.mode_id == selected_id)
-            .cloned();
-        if self.selected.is_none() {
-            return Err(WorldError::UnknownMode);
+        let selected = select(&complete, &selected_id).ok_or(WorldError::UnknownMode)?;
+        // Replacing a plan also cancels its prepared work and plan-specific
+        // accumulated credit. The current packet remains unchanged.
+        let replaces_active_plan = self.selected.is_some() || self.prepared.is_some();
+        self.selected = Some(selected);
+        self.prepared = None;
+        if replaces_active_plan {
+            self.credit = 0;
         }
         Ok(complete)
     }
-    /// Apply travel once, commit at most one selected route, then build both DTOs.
+    /// Apply travel once and prepare at most one step without committing it.
     pub fn update(&mut self, segment: TravelerPathSegment) -> Result<HostFrame, WorldError> {
         segment.validate()?;
         if segment.start != self.traveler {
             return Err(WorldError::TravelerDiscontinuity);
         }
-        self.credit = self
-            .credit
-            .checked_add(
-                segment
-                    .distance_mm
-                    .checked_mul(CREDIT_PER_MILLIMETRE)
-                    .ok_or(WorldError::CreditOverflow)?,
-            )
-            .ok_or(WorldError::CreditOverflow)?;
-        self.traveler = segment.end;
-        let mut transition_plan = None;
-        if let Some(selected) = self.selected.take() {
-            let (packet, remainder) = advance(&self.packet, &selected, self.credit);
-            if packet.root() != self.packet.root() {
-                transition_plan = Some(transition(&self.packet, &selected));
-                self.packet = packet;
-            } else {
-                self.selected = Some(selected);
-            }
-            self.credit = remainder;
+        if self.selected.is_some() || self.prepared.is_some() {
+            self.credit = self
+                .credit
+                .checked_add(
+                    segment
+                        .distance_mm
+                        .checked_mul(CREDIT_PER_MILLIMETRE)
+                        .ok_or(WorldError::CreditOverflow)?,
+                )
+                .ok_or(WorldError::CreditOverflow)?;
         }
-        Ok(self.frame(transition_plan))
+        self.traveler = segment.end;
+        if self.prepared.is_none() {
+            if let Some(selected) = self.selected.as_ref() {
+                let result = advance(&self.packet, selected, self.credit);
+                if let Some(segment) = result.prepared {
+                    if segment.destination.root() == self.packet.root() {
+                        self.selected = None;
+                        self.credit = 0;
+                    } else {
+                        let fallback = RealizationClosure::for_packet(&segment.destination);
+                        let transition = transition(&self.packet, &selected.mode)?;
+                        if transition.fallback_root != fallback.closure_root {
+                            return Err(WorldError::InvalidFallback);
+                        }
+                        self.prepared = Some(PreparedEgressStep {
+                            source_root: segment.source_root,
+                            destination: segment.destination,
+                            selected_plan_id: segment.selected_plan_id,
+                            step_profile: segment.step_profile,
+                            step_certificate: segment.certificate,
+                            transition,
+                            fallback,
+                            consumed_path_length: segment.consumed_path_length,
+                        });
+                    }
+                }
+            }
+        }
+        Ok(self.frame(None, None))
+    }
+    /// Atomically publish one prepared packet and its impression-bearing DTOs.
+    pub fn commit_prepared(&mut self) -> Result<HostFrame, WorldError> {
+        let prepared = self.prepared.as_ref().ok_or(WorldError::NoPreparedStep)?;
+        if prepared.source_root != self.packet.root()
+            || prepared.destination.root() != prepared.transition.destination_root
+            || prepared.transition.source_root != self.packet.root()
+            || prepared.transition.step_profile != prepared.step_profile
+            || prepared.transition.step_certificate != prepared.step_certificate
+            || prepared.transition.fallback_root != prepared.fallback.closure_root
+            || prepared.fallback.state_root != prepared.destination.root()
+            || !prepared.fallback.verify()
+            || self.credit < prepared.consumed_path_length
+            || self
+                .selected
+                .as_ref()
+                .is_none_or(|selected| selected.selected_plan_id != prepared.selected_plan_id)
+        {
+            return Err(WorldError::InvalidPreparedStep);
+        }
+        let prepared = self.prepared.take().expect("checked prepared step");
+        self.credit -= prepared.consumed_path_length;
+        self.packet = prepared.destination;
+        self.selected = None;
+        Ok(self.frame(Some(prepared.transition), Some(prepared.fallback.faces)))
+    }
+    /// Cancel all uncommitted plan work and its plan-specific credit.
+    pub fn cancel_prepared(&mut self) {
+        self.prepared = None;
+        self.selected = None;
+        self.credit = 0;
+    }
+    /// Capture one canonical value from the currently displayed packet.
+    #[must_use]
+    pub fn capture(&self, observable: Observable) -> Impression {
+        let sample = realize_face(&self.packet, self.traveler.face);
+        let value = match observable {
+            Observable::Material => sample.material,
+            Observable::Habitat0 => sample.habitat[0],
+            Observable::Habitat1 => sample.habitat[1],
+            Observable::OrganismTrait => sample.organism_trait,
+        };
+        Impression {
+            state_root: self.packet.root(),
+            face: self.traveler.face,
+            observable,
+            value,
+        }
     }
     /// Read presentation inputs without mutating Model or travel state.
     #[must_use]
     pub fn snapshot(&self) -> HostFrame {
-        self.frame(None)
+        self.frame(None, None)
     }
-    fn frame(&self, transition_plan: Option<TransitionPlan>) -> HostFrame {
-        let faces = realize(&self.packet);
+    fn frame(
+        &self,
+        transition_plan: Option<TransitionPlan>,
+        prepared_faces: Option<[FaceSample; FACE_COUNT]>,
+    ) -> HostFrame {
+        let faces = prepared_faces.unwrap_or_else(|| realize(&self.packet));
         let current = usize::from(self.traveler.face.get());
         let adjacent = neighbors(self.traveler.face);
         let neighborhood = [
@@ -519,6 +738,7 @@ impl LoomHost {
                 neighborhood,
             },
             transition: transition_plan,
+            prepared: self.prepared.clone(),
             unused_credit: self.credit,
         }
     }
@@ -536,6 +756,12 @@ pub enum WorldError {
     InvalidIntent,
     CreditOverflow,
     UnknownMode,
+    UnsupportedStepProfile,
+    StepProfileBound,
+    InvalidStepCertificate,
+    InvalidFallback,
+    NoPreparedStep,
+    InvalidPreparedStep,
     Unresolved(UnresolvedReason),
 }
 
@@ -582,14 +808,25 @@ pub fn fixture() -> Result<(StatePacket, PlanetPosition, NormalizedIntent), Worl
 pub fn parity_digest() -> Result<[u8; 32], WorldError> {
     let (packet, position, intent) = fixture()?;
     let mut host = LoomHost::new(packet, position);
-    let complete = host.plan(&intent, None)?;
-    let frame = host.update(TravelerPathSegment {
+    let complete = host.plan(&intent, None, STAGE_0_STEP_PROFILE_ID)?;
+    let prepared_frame = host.update(TravelerPathSegment {
         start: position,
         end: position,
         distance_mm: complete.modes[0].path_length,
     })?;
+    let capture = host.capture(Observable::OrganismTrait);
+    let prepared = host.prepared().ok_or(WorldError::NoPreparedStep)?.clone();
+    let frame = host.commit_prepared()?;
     let mut digest = Sha256::new();
-    digest.update(b"loom-world-0b-parity-v1");
+    digest.update(b"loom-world-0b-parity-v2");
+    digest.update(STAGE_0_STEP_PROFILE_ID.raw().to_be_bytes());
+    digest.update(prepared_frame.map.state_root);
+    digest.update(prepared.destination.root());
+    digest.update(prepared.fallback.closure_root);
+    digest.update(prepared.transition.canonical_bytes());
+    digest.update(capture.state_root);
+    digest.update([capture.face.get(), capture.observable as u8]);
+    digest.update(capture.value.to_be_bytes());
     for face in frame.map.faces {
         digest.update([face.face.get()]);
         let mut bytes = Vec::new();
@@ -617,9 +854,9 @@ pub fn parity_digest() -> Result<[u8; 32], WorldError> {
 pub fn frozen_parity_vector_matches() -> bool {
     parity_digest().ok()
         == Some([
-            0xbb, 0x9e, 0x7b, 0x7c, 0xf5, 0xed, 0xef, 0x53, 0xb8, 0x03, 0x2a, 0xda, 0x4f, 0x55,
-            0xdc, 0xc9, 0x37, 0xb2, 0xef, 0x0d, 0x5e, 0x63, 0x2f, 0x2c, 0xf8, 0xbb, 0x24, 0xdf,
-            0xdd, 0xb9, 0x95, 0x53,
+            0x5d, 0xcd, 0xed, 0x27, 0xb7, 0x64, 0x99, 0xff, 0x86, 0xd1, 0xa4, 0x60, 0x8d, 0xec,
+            0xe3, 0xc5, 0x49, 0x53, 0x83, 0x4b, 0xf8, 0xea, 0x87, 0x59, 0x14, 0x49, 0x50, 0x97,
+            0xdb, 0x15, 0x6b, 0xcd,
         ])
 }
 
@@ -645,29 +882,133 @@ mod tests {
     }
 
     #[test]
-    fn one_update_keeps_map_and_pov_on_one_state() {
-        let (packet, position, intent) = fixture().unwrap();
+    fn travel_without_a_selected_plan_never_mints_egress_credit() {
+        let (packet, position, _) = fixture().unwrap();
         let mut host = LoomHost::new(packet, position);
-        let complete = host.plan(&intent, None).unwrap();
+        let frame = host
+            .update(TravelerPathSegment {
+                start: position,
+                end: position,
+                distance_mm: 10_000,
+            })
+            .unwrap();
+        assert_eq!(host.credit(), 0);
+        assert_eq!(frame.unused_credit, 0);
+        assert!(frame.prepared.is_none());
+    }
+
+    #[test]
+    fn prepare_keeps_old_authority_then_commit_switches_both_views() {
+        let (packet, position, intent) = fixture().unwrap();
+        let source_root = packet.root();
+        let mut host = LoomHost::new(packet, position);
+        let complete = host.plan(&intent, None, STAGE_0_STEP_PROFILE_ID).unwrap();
         assert_eq!(complete.modes.len(), 2);
         assert_ne!(
             complete.modes[0].endpoint.root(),
             complete.modes[1].endpoint.root()
         );
         let distance = complete.modes[0].path_length;
-        let frame = host
+        let prepared_frame = host
             .update(TravelerPathSegment {
                 start: position,
                 end: position,
                 distance_mm: distance,
             })
             .unwrap();
+        assert_eq!(prepared_frame.map.state_root, source_root);
+        assert_eq!(prepared_frame.pov.state_root, source_root);
+        assert!(prepared_frame.transition.is_none());
+        let prepared = prepared_frame.prepared.unwrap();
+        assert_ne!(prepared.destination.root(), source_root);
+        let capture = host.capture(Observable::Material);
+        assert_eq!(capture.state_root, source_root);
+        assert_eq!(
+            capture.value,
+            prepared_frame.map.faces[usize::from(position.face.get())].material
+        );
+        for _ in 0..3 {
+            let stalled = host.snapshot();
+            assert_eq!(stalled.map.state_root, source_root);
+            assert_eq!(stalled.pov.state_root, source_root);
+            assert!(stalled.prepared.is_some());
+        }
+
+        let frame = host.commit_prepared().unwrap();
         assert_eq!(frame.map.state_root, frame.pov.state_root);
         assert_eq!(frame.map.traveler, frame.pov.traveler);
+        assert_eq!(
+            host.capture(Observable::Material).state_root,
+            frame.map.state_root
+        );
         let plan = frame.transition.unwrap();
         assert_eq!(plan.correspondences.len(), FACE_COUNT);
         assert!(!plan.changes.is_empty());
         assert_eq!(plan.destination_root, frame.map.state_root);
+        assert!(plan.max_observable_delta <= MAX_OBSERVABLE_DELTA);
+    }
+
+    #[test]
+    fn cancel_discards_only_uncommitted_plan_state() {
+        let (packet, position, intent) = fixture().unwrap();
+        let source_root = packet.root();
+        let mut host = LoomHost::new(packet, position);
+        let complete = host.plan(&intent, None, STAGE_0_STEP_PROFILE_ID).unwrap();
+        host.update(TravelerPathSegment {
+            start: position,
+            end: position,
+            distance_mm: complete.modes[0].path_length,
+        })
+        .unwrap();
+        assert!(host.prepared().is_some());
+        host.cancel_prepared();
+        assert_eq!(host.packet().root(), source_root);
+        assert_eq!(host.credit(), 0);
+        assert!(host.prepared().is_none());
+        assert_eq!(host.snapshot().map.state_root, source_root);
+    }
+
+    #[test]
+    fn replanning_reaches_the_same_ordered_steps_across_travel_cadence() {
+        let (packet, position, intent) = fixture().unwrap();
+        let mut single = LoomHost::new(packet.clone(), position);
+        let mut split = LoomHost::new(packet, position);
+        let mut single_roots = Vec::new();
+        let mut split_roots = Vec::new();
+        for _ in 0..3 {
+            let complete = single.plan(&intent, None, STAGE_0_STEP_PROFILE_ID).unwrap();
+            let distance = complete.modes[0].path_length;
+            single
+                .update(TravelerPathSegment {
+                    start: position,
+                    end: position,
+                    distance_mm: distance,
+                })
+                .unwrap();
+            single_roots.push(single.commit_prepared().unwrap().map.state_root);
+
+            let complete = split.plan(&intent, None, STAGE_0_STEP_PROFILE_ID).unwrap();
+            let distance = complete.modes[0].path_length;
+            let first = distance / 3;
+            split
+                .update(TravelerPathSegment {
+                    start: position,
+                    end: position,
+                    distance_mm: first,
+                })
+                .unwrap();
+            assert!(split.prepared().is_none());
+            split
+                .update(TravelerPathSegment {
+                    start: position,
+                    end: position,
+                    distance_mm: distance - first,
+                })
+                .unwrap();
+            assert!(split.prepared().is_some());
+            split_roots.push(split.commit_prepared().unwrap().map.state_root);
+        }
+        assert_eq!(single_roots, split_roots);
     }
 
     #[test]
